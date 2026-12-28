@@ -2,6 +2,7 @@
   "case": "kebab",
   "ext": ".ts",
   "fakeable": "fakeable.json",
+  "evals": "evals",
   "journeys": "journeys.yml",
   "moduleRoot": "src/{module}",
   "notModules": ["shared"],

@@ -35,7 +35,7 @@ Read first: `docs/seams/specifications.md`, `docs/seams/vocabulary.md`.
    - no answer, if the call crosses a network
    - the same request twice, if it changes something
 
-   If the need should have a fake, propose its entry for `fakeable.json`; the human adds it.
+   If the need should have a fake, propose its entry for `fakeable.json`, which also says if an AI model answers it (`aiModel`); the human adds it.
 
    If an AI model answers the need, draft its eval too (see `docs/seams/evals.md`): the cases with their expected answers, the goal, and the mistakes that are dangerous. Ask which ones those are.
 7. **Present them for approval.** Show the feature file in full, each contract suite as its list of behaviors, and each eval's cases and goal. Point out every assumption you couldn't confirm, and say which scenarios to read first: the ones where another behavior was just as reasonable. If the change makes an approved spec shorter, list each check that is lost. Revise until the human says it is approved.

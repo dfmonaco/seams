@@ -6,13 +6,15 @@
       "interface": "payments/PaymentGateway",
       "fake": "FakePaymentGateway",
       "reason": "Third-party service we don't own; real calls cost money and need network.",
-      "real": "StripePaymentGateway"
+      "real": "StripePaymentGateway",
+      "aiModel": false
     },
     {
       "interface": "orders/Clock",
       "fake": "FakeClock",
       "reason": "Time must be deterministic in tests.",
-      "real": "SystemClock"
+      "real": "SystemClock",
+      "aiModel": false
     }
   ]
 }

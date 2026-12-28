@@ -26,7 +26,14 @@ def complete_use_case(root, name="process-payment", module="payments"):
     touch(root, f"src/{module}/use-cases/{name}.ts")
 
 
-ALLOWED = [{"interface": "payments/PaymentGateway", "fake": "FakePaymentGateway", "reason": "third party"}]
+ALLOWED = [
+    {
+        "interface": "payments/PaymentGateway",
+        "fake": "FakePaymentGateway",
+        "reason": "third party",
+        "aiModel": False,
+    }
+]
 CONTRACT_IMPORT = 'import { suite } from "../../interfaces/outbound/%s.contract.ts";\n'
 
 
@@ -236,6 +243,21 @@ class ConventionsGate(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("reason", out)
 
+    def test_fails_when_an_entry_does_not_say_if_an_ai_model_answers(self):
+        for answer in ({}, {"aiModel": "no"}):
+            entry = {key: value for key, value in ALLOWED[0].items() if key != "aiModel"}
+            write_fakeable(self.root, [{**entry, **answer}])
+            self.assert_fails("'aiModel' must be true or false")
+
+    def test_a_need_that_an_ai_model_answers_has_an_eval(self):
+        write_fakeable(self.root, [{**ALLOWED[0], "aiModel": True}])
+        self.assert_fails("needs an eval in evals/payment-gateway/")
+        (self.root / "evals/payment-gateway").mkdir(parents=True)
+        self.assert_fails("needs an eval in evals/payment-gateway/")
+        touch(self.root, "evals/payment-gateway/cases.json")
+        code, out = run(self.root)
+        self.assertEqual(code, 0, out)
+
     def test_fails_when_journey_has_no_e2e_test(self):
         write_journeys(self.root, ["checkout"])
         code, out = run(self.root)
@@ -287,7 +309,7 @@ class ConventionsGate(unittest.TestCase):
         touch(self.root, f"{orders}/interfaces/outbound/clock.rb")
         touch(self.root, "spec/orders/contracts/clock_contract.rb")
         reason = "deterministic time"
-        write_fakeable(self.root, [{"interface": "orders/Clock", "fake": "FakeClock", "reason": reason}])
+        write_fakeable(self.root, [{"interface": "orders/Clock", "fake": "FakeClock", "reason": reason, "aiModel": False}])
         for adapter in ("fake_clock", "system_clock"):
             touch(self.root, f"{orders}/adapters/outbound/{adapter}.rb")
             test = f"spec/orders/adapters/outbound/{adapter}_spec.rb"

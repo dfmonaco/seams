@@ -9,7 +9,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["interface", "fake", "reason"],
+        "required": ["interface", "fake", "reason", "aiModel"],
         "additionalProperties": false,
         "properties": {
           "interface": {
@@ -19,7 +19,8 @@
           },
           "fake": { "type": "string", "pattern": "^Fake[A-Z][A-Za-z0-9]*$" },
           "reason": { "type": "string", "minLength": 10 },
-          "real": { "type": "string", "description": "The production adapter the fake stands in for." }
+          "real": { "type": "string", "description": "The production adapter the fake stands in for." },
+          "aiModel": { "type": "boolean", "description": "Does an AI model answer this need? If true, it needs an eval in evals/<need>/." }
         }
       }
     }

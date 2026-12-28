@@ -11,4 +11,4 @@ A contract suite proves that an AI model's answer has the right form, and that e
 - **Code checks the answer whenever it can.** Another model judges only what code can't, and a person compares a sample of its verdicts with their own.
 - **It runs again when the prompt, the model or its settings change,** with one command. The pull request shows the result against the goal, before and after.
 
-An eval is a report, not a gate: it costs money, and the same code can get a different result. When it misses the goal, the human decides.
+An eval is a report, not a gate: it costs money, and the same code can get a different result. When it misses the goal, the human decides. The conventions gate only checks that the eval exists: each entry of `fakeable.json` says in `aiModel` if an AI model answers the need, and if it is `true`, `evals/<need>/` can't be empty.
