@@ -37,7 +37,7 @@ Read first: `docs/seams/specifications.md`, `docs/seams/vocabulary.md`.
 
    If the need should have a fake, propose its entry for `fakeable.json`; the human adds it.
 
-   If an AI model answers the need, draft its eval too (see `docs/seams/testing.md`): the cases with their expected answers, the goal, and the mistakes that are dangerous. Ask which ones those are.
+   If an AI model answers the need, draft its eval too (see `docs/seams/evals.md`): the cases with their expected answers, the goal, and the mistakes that are dangerous. Ask which ones those are.
 7. **Present them for approval.** Show the feature file in full, each contract suite as its list of behaviors, and each eval's cases and goal. Point out every assumption you couldn't confirm, and say which scenarios to read first: the ones where another behavior was just as reasonable. If the change makes an approved spec shorter, list each check that is lost. Revise until the human says it is approved.
 8. **Commit the approved spec on its own,** before any implementation, so a later edit to it is easy to see. The pre-commit hook accepts a spec without code; the gates command, which runs before a push, doesn't until the code exists. Leave the inbound interface for later: it tells the gate that the use case has been started. If the spec adds an operation to an interface that already has adapters, the code no longer compiles: add the operation to each adapter, the fake too, with a body that only throws "not built yet", and commit it with the spec. Then stop, unless the human asked you to go on with `seams-implement`.
 

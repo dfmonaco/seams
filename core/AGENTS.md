@@ -72,6 +72,7 @@ Existing code is migrated, never rewritten: `seams-assess` writes a migration pl
 - `docs/seams/architecture.md`: folders, what each may import, names, data, events and calls to the outside
 - `docs/seams/specifications.md`: feature files, contract suites, the sets of four
 - `docs/seams/testing.md`: one test per part, fakes, wiring
+- `docs/seams/evals.md`: only if an AI model answers a need, how to measure its answers
 - `docs/seams/gates.md`: what each gate checks, when it runs, what is protected
 - `docs/seams/workflow.md`: phases, scaling to risk, focused tasks, parallel work
 - `docs/seams/migration.md`: bringing an existing application under seams, one slice at a time

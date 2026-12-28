@@ -37,7 +37,7 @@ The gates already prove types, lint, imports, the sets of four, tests and mutati
 9. **Scope.** Did the change leave its module, or touch a shared rule, a transaction, a migration or security? If so, flag it for human review regardless of the risk column.
 10. **Break it on purpose, in a throwaway copy.** Make the mistakes that mutation doesn't: swap two results, skip a step, answer with somebody else's data, make a call hang or fail late. A mistake that no test notices is a finding.
 11. **Test honesty.** Assertions that cannot fail, steps that assert nothing, tests that mirror the implementation instead of the rule.
-12. **Evals.** If the change adds or alters what an AI model answers: is there an eval, did its cases or its goal change after the human approved them, is a case copied into the prompt, and does the pull request show the result against the goal? Do the cases include the mistakes that would do the most harm?
+12. **Evals** (`docs/seams/evals.md`). If the change adds or alters what an AI model answers: is there an eval, did its cases or its goal change after the human approved them, is a case copied into the prompt, and does the pull request show the result against the goal? Do the cases include the mistakes that would do the most harm?
 13. **Excess code.** Hand-rolled code that the codebase, the standard library or a dependency the project already has does; a dependency used outside its adapter; a clever one-liner where a named concept or interface would be clearer. The list in `seams-implement` is the yardstick. Interfaces, contract suites, fakes and wiring that `docs/seams/architecture.md` requires are never excess, and never suggest cutting validation, error handling or security.
 
 ## The note for the pull request
