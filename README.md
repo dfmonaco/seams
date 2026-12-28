@@ -200,7 +200,7 @@ The boundaries come before the code they protect, in a new project and in an exi
 
 ![New project: install the rules and skills; the agent asks you about the application and proposes the modules in a brief; you approve the brief; the gates go in, with an example module to copy; then the agent builds one use case at a time, after you approve its spec, and you approve each change. Existing project: install the rules and skills; the agent assesses the code and proposes the modules; you approve the plan; the gates go in, strict for modules only; then the agent moves one slice at a time, after you approve its spec, and you approve each change.](docs/images/install.svg)
 
-In a new project, the agent first interviews you and writes a one-page brief: the modules, what each one owns, and the order of the use cases. Modules are the most expensive decision to change later, and no gate can tell if they are the right ones. So you approve them before the first spec.
+In a new project, the agent first interviews you and writes a short brief: a diagram of the modules, with what each one does and owns, and the slices to build them in. Modules are the most expensive decision to change later, and no gate can tell if they are the right ones. So you approve them before the first spec.
 
 In an existing project, old code keeps working under relaxed rules. Each slice pins its current behavior with tests, moves into a module, and from then on follows every rule. The tests pin the bugs too, because while the code moves, every difference is a mistake. The fixes come after the move, as changes you approve.
 

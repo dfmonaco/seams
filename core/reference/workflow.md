@@ -78,7 +78,7 @@ Add a boundary early; add an abstraction only when it isolates something. An int
 
 ## New applications
 
-A new application starts with `seams-brief`, once. It interviews the human and writes one page with the modules and the order of the use cases, for the human to approve. Then each use case goes through the phases above.
+A new application starts with `seams-brief`, once. It interviews the human and writes a short brief with a diagram of the modules and the slices to build them in, for the human to approve. A slice is one to three use cases that end in something to try. Each use case goes through the phases above, with its own spec and pull request.
 
 ## Existing applications
 
