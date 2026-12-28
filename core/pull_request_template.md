@@ -15,7 +15,8 @@ marker lines when you edit the description.
 
 <!--
 The last commit the reviewer saw, what it broke on purpose and whether a test noticed, and the
-mistakes from the mutation report that no test noticed. If there was no review, say so.
+mistakes from the mutation report that no test noticed. If an AI model's answers could change, each
+eval's result against its goal, before and after. If there was no review, say so.
 -->
 
 ## Needs the human's eyes

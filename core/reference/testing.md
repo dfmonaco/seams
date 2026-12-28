@@ -26,6 +26,8 @@ The human decides what may be faked, in `fakeable.json`.
 - **A fake must fail the way the real thing fails**, and come back empty the way it does. A fake that always succeeds hides every rule about failure.
 - **A fake is a working stand-in**, not a mock with scripted expectations. Never replace a module with a mocking library.
 
+**If an AI model answers a need, read `evals.md`.** These tests can check the form of its answer, not whether it is right.
+
 ## Fast and full wiring
 
 Step definitions call the inbound interface, so they can't tell what sits behind the module. The same feature files run twice:

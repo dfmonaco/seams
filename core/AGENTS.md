@@ -13,7 +13,7 @@ Prompts guide; gates decide. This file holds only what is never negotiable. The 
 ## Never
 
 - Edit an approved spec: a feature file or a contract suite. If it looks wrong, stop and ask.
-- Weaken a gate: tool configs, thresholds, `fakeable.json`, `journeys.yml`, contract suites, end-to-end tests, `scripts/gates/`, CI workflows.
+- Weaken a gate: tool configs, thresholds, `fakeable.json`, `journeys.yml`, contract suites, end-to-end tests, the cases and goals in `evals/`, `scripts/gates/`, CI workflows.
 - Change a test expectation to make code pass.
 - Fake anything that is not in `fakeable.json`, or anything inside the module under test. The one exception is the use case behind an inbound adapter test.
 - Write another module's tables.
@@ -72,6 +72,7 @@ Existing code is migrated, never rewritten: `seams-assess` writes a migration pl
 - `docs/seams/architecture.md`: folders, what each may import, names, data, events and calls to the outside
 - `docs/seams/specifications.md`: feature files, contract suites, the sets of four
 - `docs/seams/testing.md`: one test per part, fakes, wiring
+- `docs/seams/evals.md`: only if an AI model answers a need, how to measure its answers
 - `docs/seams/gates.md`: what each gate checks, when it runs, what is protected
 - `docs/seams/workflow.md`: phases, scaling to risk, focused tasks, parallel work
 - `docs/seams/migration.md`: bringing an existing application under seams, one slice at a time
