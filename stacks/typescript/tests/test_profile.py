@@ -16,8 +16,6 @@ import unittest
 PROFILE = pathlib.Path(__file__).resolve().parents[1] / "files"
 CORE = PROFILE.parents[2] / "core"
 
-FAKE = "adapters/outbound/fake-payment-gateway.ts"
-
 # What the bad file does, the rule that must reject it, the bad file, and its content.
 BAD_IMPORTS = [
     (
@@ -66,7 +64,7 @@ BAD_IMPORTS = [
         "an index file exports an adapter",
         "index-exports-only-what-the-module-offers",
         "src/orders/index.ts",
-        'export * from "./adapters/outbound/stripe-orders.ts";',
+        'export * from "../payments/adapters/outbound/stripe-payment-gateway.ts";',
     ),
     (
         "shared code imports a module",
@@ -78,13 +76,13 @@ BAD_IMPORTS = [
         "production code imports a fake",
         "no-fakes-in-production",
         "src/bad.ts",
-        f'import "./payments/{FAKE}";',
+        'import "./payments/adapters/outbound/fake-payment-gateway.ts";',
     ),
     (
-        "the full wiring uses a fake",
+        "the full wiring reaches a fake through another file",
         "full-wiring-is-real",
         "src/orders/features/support/wiring/full.ts",
-        f'import "../../../../payments/{FAKE}";',
+        'import "../../../../payments/features/support/wiring/fast.ts";',
     ),
     (
         "an end-to-end test imports source code",
@@ -149,7 +147,7 @@ class TypeScriptProfile(unittest.TestCase):
     def test_lint_rejects_a_built_in_that_reaches_outside(self):
         path = "src/payments/use-cases/bad.ts"
         text = 'export const bad = () => fetch("https://example.com");'
-        status, output = self.run_with_file(path, text, "npx", "eslint", path)
+        status, output = self.run_with_file(path, text, "npm", "run", "lint")
         self.assertNotEqual(status, 0, output)
         self.assertIn("'fetch' is not defined", output)
 
