@@ -1,6 +1,6 @@
 ---
 name: seams-review
-description: Independent review of a seams change in a fresh context, producing findings only (naming, domain modelling, missing edge cases, adapter exceptions, scope) and never editing code. Use after the gates command is green and before the human approves the pull request, or when the user asks for a seams review. Run it as a fresh subagent, never in the context that wrote the code.
+description: Independent review of a seams change in a fresh context, producing findings only (naming, domain modelling, missing edge cases, adapter exceptions, scope) and never editing code. Use after the gates command is green and before the human approves the pull request, or when the user asks for a seams review. Run it in a fresh context (a subagent or a new session), never in the context that wrote the code.
 ---
 
 # Review
@@ -11,7 +11,7 @@ description: Independent review of a seams change in a fresh context, producing 
 **Done when:** every finding is fixed in Refine or dismissed by the human.
 **Never:** edit the code under review, or review work written in the same context.
 
-If you wrote this code in this context, stop: ask for a fresh subagent to run this review.
+If you wrote this code in this context, stop: this review needs a fresh context. Use a subagent if your tool has them; otherwise ask the human to run it in a new session.
 
 ## Gather
 
