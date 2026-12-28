@@ -16,7 +16,7 @@ import unittest
 PROFILE = pathlib.Path(__file__).resolve().parents[1] / "files"
 CORE = PROFILE.parents[2] / "core"
 
-# What the bad file does, the rule that must reject it, the bad file, and its content.
+# What the bad file does, the rule that must reject it, the file, and the line it adds.
 BAD_IMPORTS = [
     (
         "the domain imports a package",
@@ -63,8 +63,8 @@ BAD_IMPORTS = [
     (
         "an index file exports an adapter",
         "index-exports-only-what-the-module-offers",
-        "src/orders/index.ts",
-        'export * from "../payments/adapters/outbound/stripe-payment-gateway.ts";',
+        "src/payments/index.ts",
+        'export * from "./adapters/outbound/stripe-payment-gateway.ts";',
     ),
     (
         "shared code imports a module",
@@ -124,14 +124,18 @@ class TypeScriptProfile(unittest.TestCase):
         return result.returncode, result.stdout
 
     def run_with_file(self, path, text, *command):
+        """Adds the text to the file, or creates it, only while the command runs."""
         file = self.project / path
-        self.assertFalse(file.exists(), f"{path} is part of the profile")
+        before = file.read_text() if file.exists() else None
         file.parent.mkdir(parents=True, exist_ok=True)
-        file.write_text(text + "\n")
+        file.write_text((before or "") + text + "\n")
         try:
             return self.run_in_project(*command)
         finally:
-            file.unlink()
+            if before is None:
+                file.unlink()
+            else:
+                file.write_text(before)
 
     def test_the_reference_module_passes_the_fast_gates(self):
         status, output = self.run_in_project("npm", "run", "gates")
