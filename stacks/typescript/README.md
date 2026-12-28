@@ -1,6 +1,6 @@
 # seams · TypeScript profile
 
-Node 22+, TypeScript 6.0, ESM. `files/` mirrors a project root: `seams-init` copies it over the project in stage 2, after `core/`.
+Node 22+, TypeScript 6.0, ESM. `files/` mirrors a project root: `seams-init` copies it over the project in stage 2, after `core/`, except `src/`.
 
 ## What gets installed
 
@@ -9,14 +9,14 @@ Node 22+, TypeScript 6.0, ESM. `files/` mirrors a project root: `seams-init` cop
 | `files/package.json` | `package.json` | Merge `scripts`, `lint-staged`, `dependencies` and `devDependencies` into an existing one. The pre-commit hook fails without the `lint-staged` part |
 | `files/tsconfig.json`, `eslint.config.js`, `.prettierrc.json`, `.prettierignore`, `.dependency-cruiser.cjs`, `vitest.config.ts`, `stryker.config.json`, `playwright.config.ts` | project root | One config per gate |
 | `files/seams.json` | project root | Path templates for `scripts/gates/conventions.py` (TypeScript defaults) |
-| `files/.github/workflows/seams.yml` | `.github/workflows/` | Jobs `fast-lane`, `merge-lane`, `nightly` |
+| `files/.github/workflows/seams.yml` | `.github/workflows/` | Jobs `fast-lane`, `merge-lane`, `nightly`. `STRIPE_TEST_KEY` belongs to the example: put the keys of your own services there |
 | `files/.husky/` | `.husky/` | Hooks: `pre-commit` (types, lint on the changed files, architecture, conventions) and `pre-push` (the fast lane, then the map of an open pull request). `npm install` turns them on |
 | `files/scripts/list-imports.mjs` | `scripts/` | Lists the imports with dependency-cruiser, for the architecture map |
 | `files/CODEOWNERS.append` | appended to `.github/CODEOWNERS` | Protects this profile's configs and the test wiring |
-| `files/fakeable.json`, `journeys.yml` | project root | Replace `core/decisions` examples: the reference module's fake is allowlisted; no journeys until there is a UI |
+| `files/fakeable.json`, `journeys.yml` | project root | Replace `core/decisions` examples. The entry in `fakeable.json` belongs to the reference module, so a new project starts with an empty list; no journeys until there is a UI |
 | `files/scripts/gates/mutate-changed.mjs` | `scripts/gates/` | Mutation before merge, on the modules that changed |
 | `files/scripts/gates/every-test-runs.mjs` | `scripts/gates/` | Fails a test run in which a test did not run |
-| `files/src/` | `src/` | The payments reference module and composition root |
+| `files/src/` | not copied | The payments reference module and its composition root, to read. The first module brings the project's own `src/main.ts`, which `npm start` runs |
 | `files/tests/e2e/` | `tests/e2e/` | Empty until there is a journey; the architecture gate reads the folder |
 | `files/.gitignore` | merged into `.gitignore` | |
 
@@ -27,7 +27,7 @@ Then: `npm install`, `npm run gates`.
 | Purpose | Command |
 |---|---|
 | Gates, fast lane | `npm run gates` |
-| Gates, merge lane | `npm run gates:merge` (needs `STRIPE_TEST_KEY`) |
+| Gates, merge lane | `npm run gates:merge` (needs the test key of each real service, such as `STRIPE_TEST_KEY` in the example) |
 | Domain, adapter and use case tests | `npm test` (one Vitest run: `*.test.ts` and the feature files) |
 | Map of a change | `npm run arch:map` (compares with `origin/main`, writes `architecture-map.svg`) |
 | Map in the pull request | `npm run pr:map` (the pre-push hook runs it) |
@@ -64,7 +64,7 @@ Then: `npm install`, `npm run gates`.
 
 ## Reference module
 
-`src/payments/` is a complete module to imitate: one use case (process payment) with its set of four, one need (payment gateway) with a Stripe adapter and a fake that run the same contract suite, an HTTP adapter with its test, the domain with its tests, and fast and full wiring. The Stripe adapter has a time limit and reports a lost answer as `unknown`, because the card may have been charged. `src/main.ts` is the composition root, on a plain `node:http` server, so no framework is assumed.
+`files/src/payments/` is a complete module to imitate. It stays in the seams repository: agents read it there for the first module, and then that module takes its place. It has one use case (process payment) with its set of four, one need (payment gateway) with a Stripe adapter and a fake that run the same contract suite, an HTTP adapter with its test, the domain with its tests, and fast and full wiring. The Stripe adapter has a time limit and reports a lost answer as `unknown`, because the card may have been charged. `src/main.ts` is the composition root, on a plain `node:http` server, so no framework is assumed.
 
 ## Framework overlays
 

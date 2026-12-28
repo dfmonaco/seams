@@ -78,4 +78,6 @@ Existing code is migrated, never rewritten: `seams-assess` writes a migration pl
 - `docs/seams/migration.md`: bringing an existing application under seams, one slice at a time
 - `docs/seams/stacks.md`: language profiles, framework overlays and the setup questions
 - `docs/seams/brief.md`: the approved brief, if this project started with seams
+- `docs/seams/setup-decisions.md`: the answers to the setup questions, if this project started with seams
 - `docs/seams/migration-plan.md`: the approved migration plan, if this project is being migrated
+- The reference module, the one to imitate: `TODO` (filled in by `seams-init`). The project's first module takes its place here, in the pull request that adds it
