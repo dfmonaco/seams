@@ -1,0 +1,33 @@
+# Tests seams itself. The workflow that seams installs in a project is in its stack profile.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python3 -m unittest discover -s core/scripts/gates/tests
+      - run: python3 -m unittest discover -s core/scripts/tests
+
+  typescript-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Fresh install, fast gates, and a bad file for each main architecture rule
+        run: python3 -m unittest discover -v -s stacks/typescript/tests
