@@ -25,7 +25,7 @@ A phase ends when something proves it is done, not when the agent says so.
 | Layer | Where | Job |
 |---|---|---|
 | Constitution | `AGENTS.md` | What is never negotiable |
-| Skills | `.claude/skills/seams-*` | How to do each phase |
+| Skills | `.agents/skills/seams-*` | How to do each phase |
 | Gates | The gates command and CI | Proof that it was done |
 
 Anything that matters moves into a gate as soon as it can be checked. When an agent fails, fix the guard, not only the code: the same mistake should not be possible twice.

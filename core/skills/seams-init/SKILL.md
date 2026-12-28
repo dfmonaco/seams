@@ -27,9 +27,9 @@ Each stage ends in its own commit (or pull request), so the installation can be 
 2. **Copy the agent layer** from the seams repository:
    - `core/AGENTS.md` → `AGENTS.md`
    - `core/CLAUDE.md` → `CLAUDE.md` (it imports `AGENTS.md`)
-   - `core/skills/*` → `.claude/skills/` (also `.agents/skills/` if the team uses other agents that read that path)
+   - `core/skills/*` → `.agents/skills/`, plus one relative link per skill in `.claude/skills/` for Claude Code, which reads only that folder: `ln -s ../../.agents/skills/<name> .claude/skills/<name>`. On Windows, Git needs `core.symlinks` on to make links; if the team can't turn it on, copy the skills to both folders and say in the report that there are two copies to keep equal
    - `core/reference/*` → `docs/seams/`
-   If the project already has an `AGENTS.md` or `CLAUDE.md`, merge: keep the project's content and add the seams sections (or an import of `AGENTS.md`). Show the merge before writing. Leave the `Commands` table with its `TODO` entries; stage 2 fills it.
+   If the project already has an `AGENTS.md` or `CLAUDE.md`, merge: keep the project's content, put the seams sections in `AGENTS.md`, and make `CLAUDE.md` import it. Show the merge before writing. Leave the `Commands` table with its `TODO` entries; stage 2 fills it.
 3. **Stop here and hand over** to `seams-brief` in a new project, or to `seams-assess` in an existing application. Report what was installed and that no gates run yet.
 
 ## Stage 2: gates

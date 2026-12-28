@@ -216,6 +216,8 @@ Then open your project with your coding agent and ask:
 
 > Read `../seams/core/skills/seams-init/SKILL.md` and use it to install seams in this project.
 
+Seams is not tied to one AI tool: the rules live in `AGENTS.md` and the skills in `.agents/skills/`, with links for Claude Code. That fits Claude Code, OpenCode and Codex; other tools that read those two places should work too.
+
 In a new project, two or three sentences about what you want to build are enough to start.
 
 In an existing application, this first step changes none of your code.
