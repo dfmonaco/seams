@@ -19,6 +19,7 @@ Run it once, after stage 1 of `seams-init`. An existing application uses `seams-
 
 1. **Ask about the business,** in one batch, only what the description doesn't answer. Ask a second time only about what the answers opened.
    - Who uses it, and what do they do today without it?
+   - Which language do its users read and write, and in what tone?
    - What is the first result that would already be useful to someone?
    - Tell me one real case, from beginning to end. What goes wrong in it?
    - What must never happen?
@@ -32,14 +33,14 @@ Run it once, after stage 1 of `seams-init`. An existing application uses `seams-
    - A screen, a table or a technology is not a module. An outside service is a need of the module that uses it.
    - A test suite is not a module either, and neither are the evals that measure an AI model's answers: they are tools for whoever builds the application.
    - When you doubt between one module and two, keep one, and say what would make you split it. One module can be the right answer for the whole application.
-3. **Group the use cases of the first version into slices, in order.** A slice is one to three use cases that end in something the human can try. Each use case is still small enough for its own spec and pull request, and leaves the application working. Start with the shortest path to the first useful result. A use case comes after the ones whose data it needs. Between two that could go next, take the one you know less about, such as one that depends on an outside service. When a slice depends on an AI model's answers, that same slice measures them.
+3. **Group the use cases of the first version into slices, in order.** A slice is one to three use cases that end in something the human can try. Each use case is still small enough for its own spec and pull request, and leaves the application working. Start with the shortest path to the first useful result. A use case comes after the ones whose data it needs. Between two that could go next, take the one you know less about, such as one that depends on an outside service. When a slice depends on an AI model's answers, that same slice measures them. For everything the application does alone, ask what happens when it can't do it or gets it wrong, and which use case lets a person fix it.
 4. **Draw the modules** with the diagram in the template. Change the names, never the format:
    - A box has, in this order: the module's name, the question it answers, its use cases, the data it owns, and the outside services it uses, if any.
    - Every use case of the first version is in one box. `▸` means that a person starts it, `⚙` that it runs on its own.
    - A dotted arrow goes from a person to each module they use. A solid arrow goes from a module to each module it needs. Write the dotted arrows first, and list them all in `linkStyle`, counted from 0.
    - Under the diagram, write the real case as a line of use cases. The arrows show who needs whom, not what happens first.
 5. **Write the brief** with the template below. Keep it short: the details of each rule belong in the feature files.
-6. **Present it for approval.** Show it in full. Say which cut between modules you are least sure of, the closest alternative, and why you didn't choose it. List every assumption the human hasn't confirmed. Revise until the human says it is approved, set the status, and commit it on its own.
+6. **Present it for approval.** Show it in full. Say which cut between modules you are least sure of, the closest alternative, and why you didn't choose it. Write every assumption the human hasn't confirmed in the brief, under `To confirm`, and move each answer to the section it belongs to. Revise until that list is empty and the human says it is approved, remove the section, set the status, and commit it on its own.
 
 Then go on with stage 2 of `seams-init`, and `seams-specify` for the first use case.
 
@@ -100,6 +101,9 @@ flowchart TB
 
 ## Not in the first version
 - <What is left out, and why>
+
+## To confirm
+- <Each assumption the human hasn't confirmed. Empty before approval>
 ````
 
 ## Example
