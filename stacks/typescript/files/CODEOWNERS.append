@@ -1,0 +1,14 @@
+
+# TypeScript profile: tool configs and wiring
+/package.json                   @OWNER
+/package-lock.json              @OWNER
+/tsconfig.json                  @OWNER
+/eslint.config.js               @OWNER
+/.prettierrc.json               @OWNER
+/.prettierignore                @OWNER
+/.dependency-cruiser.cjs        @OWNER
+/vitest.config.ts               @OWNER
+/stryker.config.json            @OWNER
+/playwright.config.ts           @OWNER
+/.husky/                        @OWNER
+/scripts/list-imports.mjs       @OWNER

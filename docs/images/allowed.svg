@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 342" width="880" height="342" role="img" aria-labelledby="title desc">
+<title id="title">Say what is allowed, not what is forbidden</title>
+<desc id="desc">The same rule written in two ways. Say what is forbidden: a use case can&#x27;t import adapters or tests. An adapter is stopped, a test is stopped, and the database library gets through, because nobody thought of it. Say what is allowed: a use case may import only the domain and the interfaces. An adapter, a test and the database library are all stopped.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.m { font-size: 14px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#477fc3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker></defs>
+<rect x="1" y="1" width="878" height="340" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<text class="h" x="228" y="34" text-anchor="middle">Say what is forbidden</text>
+<rect x="24" y="48" width="408" height="62" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="228.0" y="74.0" text-anchor="middle">A use case can’t import</text>
+<text class="m" x="228.0" y="94.0" text-anchor="middle">adapters or tests</text>
+<text class="c" x="24" y="138" text-anchor="start">IT TRIES TO IMPORT</text>
+<rect x="24" y="150" width="220" height="42" rx="10" fill="#ffffff" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="134.0" y="176.0" text-anchor="middle">an adapter</text>
+<path d="M245 171H274" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="276" y="150" width="156" height="42" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="354.0" y="176.0" text-anchor="middle">stopped</text>
+<rect x="24" y="200" width="220" height="42" rx="10" fill="#ffffff" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="134.0" y="226.0" text-anchor="middle">a test</text>
+<path d="M245 221H274" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="276" y="200" width="156" height="42" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="354.0" y="226.0" text-anchor="middle">stopped</text>
+<rect x="24" y="250" width="220" height="42" rx="10" fill="#ffffff" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="134.0" y="276.0" text-anchor="middle">the database library</text>
+<path d="M245 271H274" fill="none" stroke="#a52b32" stroke-width="2.2" marker-end="url(#r)"/>
+<rect x="276" y="250" width="156" height="42" rx="10" fill="#fbdcda" stroke="#a52b32" stroke-width="1.8"/>
+<text class="m" x="354.0" y="276.0" text-anchor="middle">gets through</text>
+<text class="h" x="652" y="34" text-anchor="middle">Say what is allowed</text>
+<rect x="448" y="48" width="408" height="62" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="652.0" y="74.0" text-anchor="middle">A use case may import only</text>
+<text class="m" x="652.0" y="94.0" text-anchor="middle">the domain and the interfaces</text>
+<text class="c" x="448" y="138" text-anchor="start">IT TRIES TO IMPORT</text>
+<rect x="448" y="150" width="220" height="42" rx="10" fill="#ffffff" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="558.0" y="176.0" text-anchor="middle">an adapter</text>
+<path d="M669 171H698" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="700" y="150" width="156" height="42" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="778.0" y="176.0" text-anchor="middle">stopped</text>
+<rect x="448" y="200" width="220" height="42" rx="10" fill="#ffffff" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="558.0" y="226.0" text-anchor="middle">a test</text>
+<path d="M669 221H698" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="700" y="200" width="156" height="42" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="778.0" y="226.0" text-anchor="middle">stopped</text>
+<rect x="448" y="250" width="220" height="42" rx="10" fill="#ffffff" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="558.0" y="276.0" text-anchor="middle">the database library</text>
+<path d="M669 271H698" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="700" y="250" width="156" height="42" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="778.0" y="276.0" text-anchor="middle">stopped</text>
+<text class="s" x="228" y="322" text-anchor="middle">Nobody thought of it, and nothing tells you.</text>
+<text class="s" x="652" y="322" text-anchor="middle">Nobody thought of it either, and it fails.</text>
+</svg>

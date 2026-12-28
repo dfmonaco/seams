@@ -1,0 +1,9 @@
+__pycache__/
+
+# Installed only to verify the profile locally
+stacks/typescript/files/package-lock.json
+stacks/typescript/files/node_modules/
+
+# Settings and rules of one person, not of the project
+CLAUDE.local.md
+.claude/settings.local.json

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 378" width="880" height="378" role="img" aria-labelledby="title desc">
+<title id="title">What a test may fake</title>
+<desc id="desc">What is real and what is faked in a test. External services, such as payments, email or an AI model: faked, because they are slow, cost money or change their answer. The clock and randomness: faked, because every run would be different. Your database and files: real, because a fake would hide real mistakes, such as a wrong query. Your other modules: real, because a fake would hide that the two don&#x27;t fit. The use case: faked only in the test of its inbound adapter, because its own scenarios already prove it.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.m { font-size: 14px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#477fc3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker></defs>
+<rect x="1" y="1" width="878" height="376" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<text class="c" x="40" y="36" text-anchor="start">WHAT</text>
+<text class="c" x="330" y="36" text-anchor="start">WHY</text>
+<text class="c" x="700" y="36" text-anchor="start">IN A TEST</text>
+<rect x="24" y="50" width="832" height="56" rx="10" fill="#ffebbb" fill-opacity=".35" stroke="#8a520d" stroke-width="1.2"/>
+<text class="m" x="40" y="83" text-anchor="start">External services</text>
+<text class="s" x="330" y="74" text-anchor="start">Payments, email, an AI model: slow, paid,</text>
+<text class="s" x="330" y="93" text-anchor="start">or a different answer each time</text>
+<rect x="700" y="58" width="148" height="40" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="774.0" y="83.0" text-anchor="middle">Fake</text>
+<rect x="24" y="114" width="832" height="56" rx="10" fill="#ffebbb" fill-opacity=".35" stroke="#8a520d" stroke-width="1.2"/>
+<text class="m" x="40" y="147" text-anchor="start">The clock and randomness</text>
+<text class="s" x="330" y="147" text-anchor="start">Every run would be different</text>
+<rect x="700" y="122" width="148" height="40" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="774.0" y="147.0" text-anchor="middle">Fake</text>
+<rect x="24" y="178" width="832" height="56" rx="10" fill="#ccece7" fill-opacity=".35" stroke="#086b63" stroke-width="1.2"/>
+<text class="m" x="40" y="211" text-anchor="start">Your database and files</text>
+<text class="s" x="330" y="202" text-anchor="start">A fake would hide real mistakes,</text>
+<text class="s" x="330" y="221" text-anchor="start">such as a wrong query</text>
+<rect x="700" y="186" width="148" height="40" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="774.0" y="211.0" text-anchor="middle">Real</text>
+<rect x="24" y="242" width="832" height="56" rx="10" fill="#ccece7" fill-opacity=".35" stroke="#086b63" stroke-width="1.2"/>
+<text class="m" x="40" y="275" text-anchor="start">Your other modules</text>
+<text class="s" x="330" y="275" text-anchor="start">A fake would hide that the two don’t fit</text>
+<rect x="700" y="250" width="148" height="40" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="774.0" y="275.0" text-anchor="middle">Real</text>
+<rect x="24" y="306" width="832" height="56" rx="10" fill="#ccece7" fill-opacity=".35" stroke="#086b63" stroke-width="1.2"/>
+<text class="m" x="40" y="339" text-anchor="start">The use case</text>
+<text class="s" x="330" y="330" text-anchor="start">Faked only to test its inbound adapter;</text>
+<text class="s" x="330" y="349" text-anchor="start">its own scenarios prove the real one</text>
+<rect x="700" y="314" width="148" height="40" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="774.0" y="339.0" text-anchor="middle">Almost always real</text>
+</svg>

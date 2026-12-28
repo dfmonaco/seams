@@ -1,0 +1,56 @@
+{
+  "_comment": "Merge these scripts, lint-staged settings, devDependencies and dependencies into the SvelteKit app's package.json (the SvelteKit ones stay). postgres is the client the test-database helper uses; keep the app's own if it has one.",
+  "scripts": {
+    "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && tsc -p tsconfig.strict.json",
+    "gates": "npm run typecheck && npm run lint && npm run arch && npm run conventions && npm run test",
+    "lint": "eslint . --max-warnings 0 && prettier --check .",
+    "format": "prettier --write .",
+    "arch": "depcruise src tests --config .dependency-cruiser.cjs --ignore-known .dependency-cruiser-known-violations.json",
+    "arch:baseline": "depcruise-baseline src tests --config .dependency-cruiser.cjs",
+    "conventions": "python3 scripts/gates/conventions.py",
+    "db:test:prepare": "dbmate --env TEST_DATABASE_URL --migrations-dir db/migrations --no-dump-schema --wait up",
+    "test": "vitest run --coverage",
+    "test:real": "cross-env WIRING=full SEAMS_REAL=1 vitest run",
+    "mutation": "stryker run",
+    "mutation:changed": "node scripts/gates/mutate-changed.mjs",
+    "e2e": "playwright test --pass-with-no-tests",
+    "arch:map": "python3 scripts/architecture_map.py",
+    "pr:map": "python3 scripts/publish_architecture_map.py",
+    "pr:ready": "python3 scripts/publish_architecture_map.py --ready",
+    "prepare": "svelte-kit sync && husky || true",
+    "gates:merge": "npm run test:real && cross-env SEAMS_REAL=1 npm run e2e && npm run mutation:changed"
+  },
+  "lint-staged": {
+    "*.{ts,js,cjs,mjs,svelte}": "eslint --max-warnings 0 --no-warn-ignored",
+    "*": "prettier --check --ignore-unknown"
+  },
+  "devDependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/eslint-plugin": "^1.6.28",
+    "cross-env": "^10.1.0",
+    "dbmate": "^2.39.0",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-svelte": "^3.24.1",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^4.2.0",
+    "quickpickle": "^1.12.0",
+    "svelte-check": "^4.3.4",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "postgres": "^4.3.0"
+  }
+}

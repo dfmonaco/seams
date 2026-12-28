@@ -1,0 +1,27 @@
+## What changes
+
+<!-- One or two sentences, in the words of the spec. -->
+
+## Architecture impact
+
+<!--
+Written by the agent. What is new or different between the parts: a module, a public interface,
+a need, an adapter, a dependency between modules. If nothing is, write "None".
+A script puts the architecture map above this note. The human compares the two. Keep the map's two
+marker lines when you edit the description.
+-->
+
+## Review
+
+<!--
+The last commit the reviewer saw, what it broke on purpose and whether a test noticed, and the
+mistakes from the mutation report that no test noticed. If there was no review, say so.
+-->
+
+## Needs the human's eyes
+
+<!-- Security, transactions, migrations, anything that can't be undone. Or "Nothing". -->
+
+## Not checked
+
+<!-- What the gates didn't cover, such as an adapter that hasn't run against its real provider. -->

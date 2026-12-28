@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 392" width="880" height="392" role="img" aria-labelledby="title desc">
+<title id="title">How seams works</title>
+<desc id="desc">You approve the spec. The agent writes the code, one module at a time, inside architecture boundaries, and gates prove it works. A red gate sends the agent back to fix and retry. When all are green, you approve the pull request. If the agent is stuck or out of scope, it stops and asks you.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker></defs>
+<rect x="1" y="1" width="878" height="390" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<rect x="24" y="130" width="150" height="84" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="h" x="99.0" y="158.0" text-anchor="middle">You approve</text>
+<text class="h" x="99.0" y="178.0" text-anchor="middle">the spec</text>
+<text class="s" x="99.0" y="197.0" text-anchor="middle">what to build</text>
+<rect x="224" y="82" width="432" height="182" rx="14" fill="#eef9f6" stroke="#086b63" stroke-width="1.8"/>
+<text class="c" x="470" y="107" text-anchor="middle" style="fill:#086b63">ARCHITECTURE BOUNDARIES</text>
+<rect x="250" y="130" width="160" height="84" rx="10" fill="#ffffff" stroke="#526677" stroke-width="1.8"/>
+<text class="h" x="330.0" y="159.0" text-anchor="middle">Agent</text>
+<text class="s" x="330.0" y="178.0" text-anchor="middle">writes the code,</text>
+<text class="s" x="330.0" y="196.0" text-anchor="middle">one module at a time</text>
+<rect x="486" y="130" width="144" height="84" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="h" x="558.0" y="168.0" text-anchor="middle">Gates</text>
+<text class="s" x="558.0" y="187.0" text-anchor="middle">prove it works</text>
+<rect x="706" y="130" width="150" height="84" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="h" x="781.0" y="158.0" text-anchor="middle">You approve</text>
+<text class="h" x="781.0" y="178.0" text-anchor="middle">the pull request</text>
+<text class="s" x="781.0" y="197.0" text-anchor="middle">the finished change</text>
+<path d="M174 172H248" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M410 172H484" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M630 172H704" fill="none" stroke="#236b3c" stroke-width="2.2" marker-end="url(#g)"/>
+<text class="s" x="681" y="162" text-anchor="middle" style="fill:#236b3c">green</text>
+<path d="M558 214V240H330V216" fill="none" stroke="#a52b32" stroke-width="2.2" marker-end="url(#r)"/>
+<text class="s" x="444" y="257" text-anchor="middle" style="fill:#a52b32">red: fix and retry</text>
+<path d="M330 130V48H99V128" fill="none" stroke="#8a520d" stroke-width="2.2" marker-end="url(#o)" stroke-dasharray="6 4"/>
+<text class="s" x="214" y="38" text-anchor="middle" style="fill:#8a520d">stuck, or out of scope: stop and ask</text>
+<rect x="24" y="302" width="6" height="66" rx="3" fill="#236b3c"/>
+<text class="h" x="42" y="317" text-anchor="start">The human owns intent</text>
+<text class="s" x="42" y="340" text-anchor="start">You decide what to build</text>
+<text class="s" x="42" y="360" text-anchor="start">and judge the result.</text>
+<rect x="307" y="302" width="6" height="66" rx="3" fill="#086b63"/>
+<text class="h" x="325" y="317" text-anchor="start">Architecture boundaries</text>
+<text class="s" x="325" y="340" text-anchor="start">Changes stay local, and the</text>
+<text class="s" x="325" y="360" text-anchor="start">agent reads only what it needs.</text>
+<rect x="590" y="302" width="6" height="66" rx="3" fill="#8a520d"/>
+<text class="h" x="608" y="317" text-anchor="start">Deterministic gates</text>
+<text class="s" x="608" y="340" text-anchor="start">An agent can ignore a prompt.</text>
+<text class="s" x="608" y="360" text-anchor="start">It can’t ignore a red check.</text>
+</svg>

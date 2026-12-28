@@ -1,0 +1,40 @@
+{
+  "name": "typescript",
+  "detect": {
+    "files": ["tsconfig.json", "package.json"],
+    "dependencies": ["typescript"]
+  },
+  "mapping": {
+    "moduleRoot": "src/{module}",
+    "frameworkFiles": "none: the reference module's composition root is a plain node:http server",
+    "compositionRoots": ["src/main.ts"]
+  },
+  "gates": {
+    "types": { "tool": "tsc --noEmit (strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes)", "files": ["tsconfig.json"] },
+    "lint": { "tool": "ESLint (typescript-eslint strictTypeChecked) + Prettier", "files": ["eslint.config.js", ".prettierrc.json", ".prettierignore"] },
+    "architecture": { "tool": "dependency-cruiser", "files": [".dependency-cruiser.cjs"] },
+    "conventions": { "tool": "conventions.py (core) + dependency-cruiser rules on fakes and wiring", "files": ["seams.json", "fakeable.json", "journeys.yml"] },
+    "domain-and-adapter-tests": { "tool": "Vitest + v8 coverage; a reporter fails the run when a test didn't run", "files": ["vitest.config.ts", "scripts/gates/every-test-runs.mjs"] },
+    "use-case-tests": { "tool": "QuickPickle (Gherkin inside Vitest), one Vitest project per module", "files": ["vitest.config.ts"] },
+    "full-wiring": { "tool": "Vitest with WIRING=full and SEAMS_REAL=1 (contract suites against real services)", "files": ["vitest.config.ts"] },
+    "mutation": { "tool": "StrykerJS + Vitest runner on domain/ and use-cases/, of the modules that changed before merge", "files": ["stryker.config.json", "scripts/gates/mutate-changed.mjs"], "required": false },
+    "end-to-end": { "tool": "Playwright, one test per journey", "files": ["playwright.config.ts"] },
+    "protected-files": { "tool": "CODEOWNERS + scripts/setup-branch-protection.sh (core)", "files": ["CODEOWNERS.append"] }
+  },
+  "questions": [
+    {
+      "id": "typescript.version",
+      "ask": "Which TypeScript version?",
+      "options": ["6.0", "the version the project uses"],
+      "default": "6.0",
+      "why": "typescript-eslint supports TypeScript below 6.1; move to 7 when it does."
+    },
+    {
+      "id": "typescript.format-style",
+      "ask": "Formatting style for the first Prettier pass?",
+      "options": ["the profile's (110 columns, 2 spaces)", "match the codebase's dominant style"],
+      "default": "whichever keeps the one-time formatting commit smallest",
+      "why": "The first pass is a mechanical commit of its own, skipped by git blame; a smaller diff is easier to review."
+    }
+  ]
+}

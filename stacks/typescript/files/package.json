@@ -1,0 +1,57 @@
+{
+  "name": "seams-typescript-project",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.1"
+  },
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0 && prettier --check .",
+    "format": "prettier --write .",
+    "arch": "depcruise src tests scripts --config .dependency-cruiser.cjs",
+    "conventions": "python3 scripts/gates/conventions.py",
+    "test": "vitest run --coverage",
+    "gates": "npm run typecheck && npm run lint && npm run arch && npm run conventions && npm run test",
+    "test:real": "cross-env WIRING=full SEAMS_REAL=1 vitest run --coverage --coverage.reportsDirectory=coverage/real",
+    "mutation": "stryker run",
+    "mutation:changed": "node scripts/gates/mutate-changed.mjs",
+    "e2e": "playwright test --pass-with-no-tests",
+    "arch:map": "python3 scripts/architecture_map.py",
+    "pr:map": "python3 scripts/publish_architecture_map.py",
+    "pr:ready": "python3 scripts/publish_architecture_map.py --ready",
+    "prepare": "husky || true",
+    "gates:merge": "npm run test:real && cross-env SEAMS_REAL=1 npm run e2e && npm run mutation:changed"
+  },
+  "lint-staged": {
+    "*.{ts,js,cjs,mjs}": "eslint --max-warnings 0 --no-warn-ignored",
+    "*": "prettier --check --ignore-unknown"
+  },
+  "dependencies": {
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@types/node": "^24.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/eslint-plugin": "^1.6.28",
+    "cross-env": "^10.0.0",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "quickpickle": "^1.12.0",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 826" width="880" height="826" role="img" aria-labelledby="title desc">
+<title id="title">An example module</title>
+<desc id="desc">An example module, income-screening. The worker&#x27;s queue and the page enter through two inbound adapters and two inbound interfaces, which two use cases implement. The process-document use case uses the fraud-flag domain and calls five outbound interfaces; view-screening calls only ScreeningRepository. Each outbound interface is implemented by one adapter, which reaches the documents module, a PDF library, Gemini, the applicant-questions module or Postgres. The domain is the rules, a use case is the steps, inbound interfaces are what the module offers and outbound interfaces are what it needs.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.m { font-size: 14px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#477fc3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker></defs>
+<rect x="1" y="1" width="878" height="824" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<rect x="12" y="70" width="856" height="506" rx="16" fill="#eff9f5" stroke="#0d9488" stroke-width="1.8"/>
+<text class="c" x="30" y="96" text-anchor="start" style="fill:#086b63">INCOME-SCREENING</text>
+<rect x="22" y="288" width="150" height="54" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="97.0" y="311.0" text-anchor="middle">fraud-flag</text>
+<text class="s" x="97.0" y="331.0" text-anchor="middle">domain</text>
+<path d="M214 315H174" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<rect x="216" y="14" width="216" height="38" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="324.0" y="38.0" text-anchor="middle">The worker’s queue</text>
+<rect x="216" y="112" width="216" height="54" rx="10" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text class="m" x="324.0" y="135.0" text-anchor="middle">job-process-document</text>
+<text class="s" x="324.0" y="155.0" text-anchor="middle">inbound adapter</text>
+<rect x="216" y="200" width="216" height="54" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="324.0" y="223.0" text-anchor="middle">ProcessDocumentInterface</text>
+<text class="s" x="324.0" y="243.0" text-anchor="middle">inbound interface</text>
+<rect x="216" y="288" width="216" height="54" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="324.0" y="311.0" text-anchor="middle">process-document</text>
+<text class="s" x="324.0" y="331.0" text-anchor="middle">use case</text>
+<path d="M324 52V110" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<path d="M324 166V198" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<path d="M324 288V256" fill="none" stroke="#236b3c" stroke-width="2.2" marker-end="url(#g)"/>
+<rect x="472" y="14" width="216" height="38" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="580.0" y="38.0" text-anchor="middle">The page</text>
+<rect x="472" y="112" width="216" height="54" rx="10" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text class="m" x="580.0" y="135.0" text-anchor="middle">http-view-screening</text>
+<text class="s" x="580.0" y="155.0" text-anchor="middle">inbound adapter</text>
+<rect x="472" y="200" width="216" height="54" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="580.0" y="223.0" text-anchor="middle">ViewScreeningInterface</text>
+<text class="s" x="580.0" y="243.0" text-anchor="middle">inbound interface</text>
+<rect x="472" y="288" width="216" height="54" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="580.0" y="311.0" text-anchor="middle">view-screening</text>
+<text class="s" x="580.0" y="331.0" text-anchor="middle">use case</text>
+<path d="M580 52V110" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<path d="M580 166V198" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<path d="M580 288V256" fill="none" stroke="#236b3c" stroke-width="2.2" marker-end="url(#g)"/>
+<rect x="22" y="394" width="160" height="54" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="102.0" y="417.0" text-anchor="middle">DocumentSource</text>
+<text class="s" x="102.0" y="437.0" text-anchor="middle">outbound interface</text>
+<rect x="22" y="488" width="160" height="70" rx="10" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text class="m" x="102.0" y="509.0" text-anchor="middle">documents-</text>
+<text class="m" x="102.0" y="529.0" text-anchor="middle">document-source</text>
+<text class="s" x="102.0" y="549.0" text-anchor="middle">outbound adapter</text>
+<rect x="22" y="610" width="160" height="38" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="102.0" y="634.0" text-anchor="middle">documents module</text>
+<path d="M102 488V450" fill="none" stroke="#236b3c" stroke-width="2.2" marker-end="url(#g)"/>
+<path d="M102 558V608" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<rect x="191" y="394" width="160" height="54" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="271.0" y="417.0" text-anchor="middle">TextReader</text>
+<text class="s" x="271.0" y="437.0" text-anchor="middle">outbound interface</text>
+<rect x="191" y="488" width="160" height="70" rx="10" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text class="m" x="271.0" y="509.0" text-anchor="middle">unpdf-</text>
+<text class="m" x="271.0" y="529.0" text-anchor="middle">text-reader</text>
+<text class="s" x="271.0" y="549.0" text-anchor="middle">outbound adapter</text>
+<rect x="191" y="610" width="160" height="38" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="271.0" y="634.0" text-anchor="middle">PDF library</text>
+<path d="M271 488V450" fill="none" stroke="#236b3c" stroke-width="2.2" marker-end="url(#g)"/>
+<path d="M271 558V608" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<rect x="360" y="394" width="160" height="54" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="440.0" y="417.0" text-anchor="middle">FieldExtractor</text>
+<text class="s" x="440.0" y="437.0" text-anchor="middle">outbound interface</text>
+<rect x="360" y="488" width="160" height="70" rx="10" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text class="m" x="440.0" y="509.0" text-anchor="middle">gemini-</text>
+<text class="m" x="440.0" y="529.0" text-anchor="middle">field-extractor</text>
+<text class="s" x="440.0" y="549.0" text-anchor="middle">outbound adapter</text>
+<rect x="360" y="610" width="160" height="38" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="440.0" y="634.0" text-anchor="middle">Gemini</text>
+<path d="M440 488V450" fill="none" stroke="#236b3c" stroke-width="2.2" marker-end="url(#g)"/>
+<path d="M440 558V608" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<rect x="529" y="394" width="160" height="54" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="609.0" y="417.0" text-anchor="middle">TextIndex</text>
+<text class="s" x="609.0" y="437.0" text-anchor="middle">outbound interface</text>
+<rect x="529" y="488" width="160" height="70" rx="10" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text class="m" x="609.0" y="509.0" text-anchor="middle">applicant-questions-</text>
+<text class="m" x="609.0" y="529.0" text-anchor="middle">text-index</text>
+<text class="s" x="609.0" y="549.0" text-anchor="middle">outbound adapter</text>
+<rect x="529" y="610" width="160" height="38" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="609.0" y="634.0" text-anchor="middle">applicant-questions</text>
+<path d="M609 488V450" fill="none" stroke="#236b3c" stroke-width="2.2" marker-end="url(#g)"/>
+<path d="M609 558V608" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<rect x="698" y="394" width="160" height="54" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="778.0" y="417.0" text-anchor="middle">ScreeningRepository</text>
+<text class="s" x="778.0" y="437.0" text-anchor="middle">outbound interface</text>
+<rect x="698" y="488" width="160" height="70" rx="10" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text class="m" x="778.0" y="509.0" text-anchor="middle">postgres-</text>
+<text class="m" x="778.0" y="529.0" text-anchor="middle">screening-repository</text>
+<text class="s" x="778.0" y="549.0" text-anchor="middle">outbound adapter</text>
+<rect x="698" y="610" width="160" height="38" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="778.0" y="634.0" text-anchor="middle">Postgres</text>
+<path d="M778 488V450" fill="none" stroke="#236b3c" stroke-width="2.2" marker-end="url(#g)"/>
+<path d="M778 558V608" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<path d="M102 368V392" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<path d="M271 368V392" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<path d="M440 368V392" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<path d="M609 368V392" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<path d="M324 342V368" fill="none" stroke="#477fc3" stroke-width="2.2" stroke-dasharray="6 4"/>
+<path d="M102 368H754" fill="none" stroke="#477fc3" stroke-width="2.2" stroke-dasharray="6 4"/>
+<path d="M754 368V392" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<path d="M688 315H802V392" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<path d="M24 672H856" stroke="#a4b2bd"/>
+<rect x="24" y="690" width="24" height="24" rx="5" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="58" y="701" text-anchor="start">Domain</text>
+<text class="s" x="58" y="719" text-anchor="start">the rules</text>
+<rect x="24" y="738" width="24" height="24" rx="5" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="58" y="749" text-anchor="start">Use case</text>
+<text class="s" x="58" y="767" text-anchor="start">the steps, in order</text>
+<rect x="314" y="690" width="24" height="24" rx="5" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="348" y="701" text-anchor="start">Inbound interface</text>
+<text class="s" x="348" y="719" text-anchor="start">what the module offers</text>
+<rect x="314" y="738" width="24" height="24" rx="5" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="348" y="749" text-anchor="start">Outbound interface</text>
+<text class="s" x="348" y="767" text-anchor="start">what the module needs</text>
+<rect x="604" y="690" width="24" height="24" rx="5" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text class="m" x="638" y="701" text-anchor="start">Inbound adapter</text>
+<text class="s" x="638" y="719" text-anchor="start">lets the outside in</text>
+<rect x="604" y="738" width="24" height="24" rx="5" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text class="m" x="638" y="749" text-anchor="start">Outbound adapter</text>
+<text class="s" x="638" y="767" text-anchor="start">provides what it needs</text>
+<path d="M24 800H68" fill="none" stroke="#477fc3" stroke-width="2.2" marker-end="url(#b)" stroke-dasharray="6 4"/>
+<text class="s" x="78" y="805" text-anchor="start">calls</text>
+<path d="M314 800H358" fill="none" stroke="#236b3c" stroke-width="2.2" marker-end="url(#g)"/>
+<text class="s" x="368" y="805" text-anchor="start">implements an interface</text>
+</svg>

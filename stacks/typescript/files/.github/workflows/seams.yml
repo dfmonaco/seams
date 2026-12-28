@@ -1,0 +1,70 @@
+# seams gates for the TypeScript profile. Protected by CODEOWNERS.
+# Job names fast-lane and merge-lane are required by branch protection
+# (scripts/setup-branch-protection.sh); keep them exactly.
+name: seams
+
+on:
+  push:
+  pull_request:
+    # ready_for_review starts the merge lane, which a draft skips.
+    types: [opened, synchronize, reopened, ready_for_review]
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fast-lane:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - name: Fast lane (types, lint, architecture, conventions, domain, adapter and use case tests)
+        run: npm run gates
+
+  merge-lane:
+    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+    needs: fast-lane
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # mutation compares with the target branch
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Merge lane (full wiring, end-to-end, mutation on the modules that changed)
+        run: npm run gates:merge
+        env:
+          STRIPE_TEST_KEY: ${{ secrets.STRIPE_TEST_KEY }}
+          MUTATION_BASE: origin/${{ github.base_ref }}
+
+  nightly:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Full mutation run (report)
+        run: npx stryker run || true
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mutation-report
+          path: reports/mutation/

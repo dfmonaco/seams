@@ -1,0 +1,39 @@
+{
+  "name": "sveltekit",
+  "extends": "typescript",
+  "detect": {
+    "files": ["svelte.config.js"],
+    "dependencies": ["@sveltejs/kit"]
+  },
+  "mapping": {
+    "moduleRoot": "src/lib/server/{module}",
+    "frameworkFiles": "src/routes/**/+server.ts are entry points: one line that forwards to an inbound adapter built by the composition root; +page.svelte, components and $lib outside server/ are a client of the HTTP contract",
+    "compositionRoots": ["web: src/lib/server/composition.ts", "worker, if the app has one: its entry file"]
+  },
+  "gates": {
+    "types": { "tool": "svelte-check on SvelteKit's tsconfig + tsc on tsconfig.strict.json for module folders", "files": ["tsconfig.strict.json"] },
+    "lint": { "tool": "ESLint + eslint-plugin-svelte, Prettier + prettier-plugin-svelte; strict rules on module folders", "files": ["eslint.config.js", ".prettierrc.json", ".prettierignore"] },
+    "architecture": { "tool": "dependency-cruiser with a $lib alias file, the browser/server zone rule and the migration rules", "files": [".dependency-cruiser.cjs", ".dependency-cruiser.aliases.cjs"] },
+    "conventions": { "tool": "conventions.py with src/lib/server/{module} paths", "files": ["seams.json"] },
+    "domain-and-adapter-tests": { "tool": "Vitest with the $lib alias; a test database and its helpers", "files": ["vitest.config.ts", "src/lib/server/shared/testing/"] },
+    "use-case-tests": { "tool": "QuickPickle, one Vitest project per module under src/lib/server/", "files": ["vitest.config.ts"] },
+    "mutation": { "tool": "StrykerJS; re-includes .svelte-kit/tsconfig files the sandbox skips", "files": ["stryker.config.json"] },
+    "end-to-end": { "tool": "Playwright starting the dev server (and a worker) on the test database", "files": ["playwright.config.ts", "tests/e2e/"] }
+  },
+  "questions": [
+    {
+      "id": "sveltekit.module-location",
+      "ask": "Where do modules live?",
+      "options": ["src/lib/server/<module>/", "src/<module>/"],
+      "default": "src/lib/server/<module>/",
+      "why": "SvelteKit fails the build when browser code imports $lib/server: a free gate. It is also where SvelteKit developers expect server code."
+    },
+    {
+      "id": "sveltekit.worker",
+      "ask": "Does the app run a separate worker process (queue consumer, scheduler)?",
+      "options": ["yes", "no"],
+      "default": "no",
+      "why": "Each process needs its own composition root, and the end-to-end setup must start the worker too."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 426" width="880" height="426" role="img" aria-labelledby="title desc">
+<title id="title">What to read, and what to skip</title>
+<desc id="desc">The specs say what must happen, the use cases say in what order, the domain holds the rules, and the interfaces say what a module offers and needs. Most of the time you can stop there. Open the adapters when the way it uses the database or the AI changes or breaks, and the tests when one fails.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.m { font-size: 14px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#477fc3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker></defs>
+<rect x="1" y="1" width="878" height="424" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<text class="c" x="24" y="36" text-anchor="start">YOUR QUESTION</text>
+<text class="c" x="464" y="36" text-anchor="start">WHERE THE ANSWER IS</text>
+<rect x="24" y="50" width="360" height="42" rx="10" fill="#ffffff" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="204.0" y="76.0" text-anchor="middle">What must happen?</text>
+<path d="M384 71H462" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="464" y="50" width="392" height="42" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="h" x="482" y="76" text-anchor="start">Specs</text>
+<text class="s" x="578" y="76" text-anchor="start">in plain words</text>
+<rect x="24" y="102" width="360" height="42" rx="10" fill="#ffffff" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="204.0" y="128.0" text-anchor="middle">In what order?</text>
+<path d="M384 123H462" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="464" y="102" width="392" height="42" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="h" x="482" y="128" text-anchor="start">Use cases</text>
+<text class="s" x="578" y="128" text-anchor="start">the steps</text>
+<rect x="24" y="154" width="360" height="42" rx="10" fill="#ffffff" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="204.0" y="180.0" text-anchor="middle">What are the rules?</text>
+<path d="M384 175H462" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="464" y="154" width="392" height="42" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="h" x="482" y="180" text-anchor="start">Domain</text>
+<text class="s" x="578" y="180" text-anchor="start">the decisions, in plain code</text>
+<rect x="24" y="206" width="360" height="42" rx="10" fill="#ffffff" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="204.0" y="232.0" text-anchor="middle">What does it offer, and need?</text>
+<path d="M384 227H462" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="464" y="206" width="392" height="42" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="h" x="482" y="232" text-anchor="start">Interfaces</text>
+<text class="s" x="578" y="232" text-anchor="start">the boundary</text>
+<path d="M24 282H290M590 282H856" stroke="#8a520d" stroke-width="3"/>
+<text class="h" x="440" y="288" text-anchor="middle" style="fill:#8a520d">Most of the time, you can stop here</text>
+<rect x="24" y="310" width="360" height="42" rx="10" fill="#ffffff" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="204.0" y="336.0" text-anchor="middle">How does it use the database or the AI?</text>
+<path d="M384 331H462" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="464" y="310" width="392" height="42" rx="10" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text class="h" x="482" y="336" text-anchor="start">Adapters</text>
+<text class="s" x="578" y="336" text-anchor="start">open them when that changes or breaks</text>
+<rect x="24" y="362" width="360" height="42" rx="10" fill="#ffffff" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="204.0" y="388.0" text-anchor="middle">What proves that it works?</text>
+<path d="M384 383H462" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="464" y="362" width="392" height="42" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text class="h" x="482" y="388" text-anchor="start">Tests</text>
+<text class="s" x="578" y="388" text-anchor="start">open them when one fails</text>
+</svg>

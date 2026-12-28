@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 242" width="880" height="242" role="img" aria-labelledby="title desc">
+<title id="title">The fastest gates run first</title>
+<desc id="desc">When each gate runs. On a commit, in seconds, on your machine: types, lint and format, architecture and conventions. On a push, in about a minute, on your machine and again on the server: the same four, plus domain and adapter tests and use case tests. When the pull request is ready to merge, in several minutes, on the server: full wiring, end-to-end and mutation. On the merge, you: protected files.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.m { font-size: 14px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#477fc3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker></defs>
+<rect x="1" y="1" width="878" height="240" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<text class="h" x="122" y="36" text-anchor="middle">Commit</text>
+<text class="s" x="122" y="57" text-anchor="middle">seconds</text>
+<rect x="24" y="70" width="196" height="128" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="s" x="122" y="222" text-anchor="middle">your machine</text>
+<text class="m" x="122" y="100" text-anchor="middle">Types</text>
+<text class="m" x="122" y="126" text-anchor="middle">Lint and format</text>
+<text class="m" x="122" y="152" text-anchor="middle">Architecture</text>
+<text class="m" x="122" y="178" text-anchor="middle">Conventions</text>
+<text class="h" x="334" y="36" text-anchor="middle">Push</text>
+<text class="s" x="334" y="57" text-anchor="middle">about a minute</text>
+<rect x="236" y="70" width="196" height="128" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="s" x="334" y="222" text-anchor="middle">your machine, then the server</text>
+<text class="m" x="334" y="113" text-anchor="middle">The same four</text>
+<text class="m" x="334" y="139" text-anchor="middle">Domain and adapter tests</text>
+<text class="m" x="334" y="165" text-anchor="middle">Use case tests</text>
+<path d="M221 134H235" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<text class="h" x="546" y="36" text-anchor="middle">Ready to merge</text>
+<text class="s" x="546" y="57" text-anchor="middle">several minutes</text>
+<rect x="448" y="70" width="196" height="128" rx="10" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text class="s" x="546" y="222" text-anchor="middle">the server</text>
+<text class="m" x="546" y="113" text-anchor="middle">Full wiring</text>
+<text class="m" x="546" y="139" text-anchor="middle">End-to-end</text>
+<text class="m" x="546" y="165" text-anchor="middle">Mutation</text>
+<path d="M433 134H447" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<text class="h" x="758" y="36" text-anchor="middle">Merge</text>
+<text class="s" x="758" y="57" text-anchor="middle">your time</text>
+<rect x="660" y="70" width="196" height="128" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="s" x="758" y="222" text-anchor="middle">you</text>
+<text class="m" x="758" y="139" text-anchor="middle">Protected files</text>
+<path d="M645 134H659" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="880" height="320" role="img" aria-labelledby="title desc">
+<title id="title">What you gain, and what the agent gains</title>
+<desc id="desc">You gain a project you still understand, even when you didn&#x27;t write the code: you judge a change by its spec, its rules and its interfaces, a map in the pull request shows when the design changes, and you know where to look because every module has the same shape. The agent gains less context and more focus, because too much to read makes it worse: it reads one module and what the others offer, a gate tells it right away when it crosses a line, and it knows where each piece goes.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.m { font-size: 14px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#477fc3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker></defs>
+<rect x="1" y="1" width="878" height="318" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<rect x="24" y="24" width="406" height="272" rx="14" fill="#d6edda" stroke="#236b3c" stroke-width="2.4"/>
+<text class="c" x="48" y="54" text-anchor="start" style="fill:#236b3c">WHAT YOU GAIN</text>
+<text x="48" y="86" style="font-size:22px;font-weight:700;fill:#17232e">A project you still understand</text>
+<text class="s" x="48" y="109" text-anchor="start">even when you didn’t write the code</text>
+<circle cx="56" cy="139" r="9" fill="#236b3c"/><path d="M52 139l3 3l5 -6" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text class="h" x="76" y="144" text-anchor="start">Judge a change without reading it all</text>
+<text class="s" x="76" y="163" text-anchor="start">by its spec, its rules and its interfaces</text>
+<circle cx="56" cy="191" r="9" fill="#236b3c"/><path d="M52 191l3 3l5 -6" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text class="h" x="76" y="196" text-anchor="start">See when the design changes</text>
+<text class="s" x="76" y="215" text-anchor="start">a map in the pull request shows the connections</text>
+<circle cx="56" cy="243" r="9" fill="#236b3c"/><path d="M52 243l3 3l5 -6" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text class="h" x="76" y="248" text-anchor="start">Know where to look</text>
+<text class="s" x="76" y="267" text-anchor="start">every module has the same shape</text>
+<rect x="450" y="24" width="406" height="272" rx="14" fill="#ccece7" stroke="#086b63" stroke-width="2.4"/>
+<text class="c" x="474" y="54" text-anchor="start" style="fill:#086b63">WHAT THE AGENT GAINS</text>
+<text x="474" y="86" style="font-size:22px;font-weight:700;fill:#17232e">Less context, more focus</text>
+<text class="s" x="474" y="109" text-anchor="start">because too much to read makes it worse</text>
+<circle cx="482" cy="139" r="9" fill="#086b63"/><path d="M478 139l3 3l5 -6" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text class="h" x="502" y="144" text-anchor="start">Change a module without reading it all</text>
+<text class="s" x="502" y="163" text-anchor="start">only that module, and what the others offer</text>
+<circle cx="482" cy="191" r="9" fill="#086b63"/><path d="M478 191l3 3l5 -6" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text class="h" x="502" y="196" text-anchor="start">Find out when it crosses a line</text>
+<text class="s" x="502" y="215" text-anchor="start">a gate tells it right away</text>
+<circle cx="482" cy="243" r="9" fill="#086b63"/><path d="M478 243l3 3l5 -6" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text class="h" x="502" y="248" text-anchor="start">Know where each piece goes</text>
+<text class="s" x="502" y="267" text-anchor="start">every module has the same shape</text>
+</svg>

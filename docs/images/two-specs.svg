@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 416" width="880" height="416" role="img" aria-labelledby="title desc">
+<title id="title">The two specs of a module</title>
+<desc id="desc">Two specs side by side. What the module offers: a feature file, one per use case. Example, process-payment.feature: an order is charged at most once; given a pending order that the customer paid, when the customer pays again, then the order was charged once. What the module needs: a contract suite, one per need. Example, payment-gateway.contract.ts: it charges a positive amount, it charges the same order only once, it reports a declined charge as declined, it reports a lost answer as unknown. The same: both are written before the code, in the module&#x27;s own words, approved by you, and run as tests. Different: a feature file runs on the use case, and a contract suite runs on every adapter, the fake too.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.m { font-size: 14px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#477fc3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker></defs>
+<rect x="1" y="1" width="878" height="414" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<text class="h" x="24" y="34" text-anchor="start">What the module offers</text>
+<text class="s" x="24" y="54" text-anchor="start">a feature file, one per use case</text>
+<rect x="24" y="68" width="408" height="186" rx="10" fill="#f7f9fb" stroke="#236b3c" stroke-width="1.8"/>
+<path d="M24 98V78a10 10 0 0 1 10 -10H422a10 10 0 0 1 10 10V98z" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="m" x="40" y="88" text-anchor="start">process-payment.feature</text>
+<text class="h" x="448" y="34" text-anchor="start">What the module needs</text>
+<text class="s" x="448" y="54" text-anchor="start">a contract suite, one per need</text>
+<rect x="448" y="68" width="408" height="186" rx="10" fill="#f7f9fb" stroke="#236b3c" stroke-width="1.8"/>
+<path d="M448 98V78a10 10 0 0 1 10 -10H846a10 10 0 0 1 10 10V98z" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="m" x="464" y="88" text-anchor="start">payment-gateway.contract.ts</text>
+<text x="40" y="126" style="font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#17232e"><tspan style="font-weight:700;fill:#065f58">Rule:</tspan> An order is charged at most once</text>
+<text x="56" y="154" style="font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#17232e"><tspan style="font-weight:700;fill:#065f58">Scenario:</tspan> Paying twice charges once</text>
+<text x="72" y="178" style="font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#17232e"><tspan style="font-weight:700;fill:#065f58">Given</tspan> a pending order</text>
+<text x="72" y="198" style="font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#17232e"><tspan style="font-weight:700;fill:#065f58">And</tspan> the customer paid 1000</text>
+<text x="72" y="218" style="font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#17232e"><tspan style="font-weight:700;fill:#065f58">When</tspan> the customer pays 1000</text>
+<text x="72" y="238" style="font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#17232e"><tspan style="font-weight:700;fill:#065f58">Then</tspan> the order was charged once</text>
+<text x="464" y="130" style="font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#17232e"><tspan style="font-weight:700;fill:#065f58">it</tspan> charges a positive amount</text>
+<text x="464" y="160" style="font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#17232e"><tspan style="font-weight:700;fill:#065f58">it</tspan> charges the same order only once</text>
+<text x="464" y="190" style="font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#17232e"><tspan style="font-weight:700;fill:#065f58">it</tspan> reports a declined charge as declined</text>
+<text x="464" y="220" style="font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#17232e"><tspan style="font-weight:700;fill:#065f58">it</tspan> reports a lost answer as unknown</text>
+<rect x="24" y="272" width="832" height="58" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="m" x="440.0" y="306.0" text-anchor="middle">The same: written before the code, in the module’s own words, approved by you, and run as a test</text>
+<rect x="24" y="342" width="408" height="58" rx="10" fill="#ffffff" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="228.0" y="367.0" text-anchor="middle">Different: it runs on the use case</text>
+<text class="s" x="228.0" y="387.0" text-anchor="middle">does the module do what you asked?</text>
+<rect x="448" y="342" width="408" height="58" rx="10" fill="#ffffff" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="652.0" y="367.0" text-anchor="middle">Different: it runs on every adapter, the fake too</text>
+<text class="s" x="652.0" y="387.0" text-anchor="middle">does each one keep the same promises?</text>
+</svg>

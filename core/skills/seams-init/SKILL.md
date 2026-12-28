@@ -1,0 +1,57 @@
+---
+name: seams-init
+description: Set up the seams framework in a new or existing project in two stages, the agent layer (constitution, skills, reference docs) and the gates (decision files, stack profile, tool configs, test tooling, CI). Use when the user asks to add, install, adopt or initialize seams in a project, or to install the gates once a brief or a migration plan is approved.
+---
+
+# Init
+
+**Purpose:** install seams into a target project.
+**Input:** the target project, the path to the seams repository, and for stage 2 a stack profile (for example `stacks/typescript`).
+**Output:** stage 1, the agent layer; stage 2, the human decision files, test tooling and gates, adapted to the stack and to the approved brief or, in an existing application, migration plan.
+**Never:** overwrite an existing file without showing the difference and asking. In an existing application, never move or change application code.
+
+## Which stages, in which order
+
+| Project | Order |
+|---|---|
+| New (greenfield) | Stage 1 → `seams-brief` → the human approves the brief → stage 2 → first use case with `seams-specify` |
+| Existing (brownfield) | Stage 1 → `seams-assess` → the human approves the plan → stage 2 → first slice with `seams-migrate` |
+
+In an existing application, the gate configs depend on what the assessment finds (how the framework maps onto the module tree, which gates legacy code can meet, what test tooling is missing), so stage 2 waits for the approved plan. Stage 1 needs no decisions and makes the skills available, so `seams-assess` runs from the installed skill. In a new project, stage 2 waits for the approved brief, because the brief says what the stack has to run: pages, background work, outside services.
+
+Each stage ends in its own commit (or pull request), so the installation can be reviewed.
+
+## Stage 1: agent layer
+
+1. **Inspect the target.** Language, framework, package manager, existing `AGENTS.md` / `CLAUDE.md` and other agent rules files, existing tests and CI. Say whether the project is new or existing.
+2. **Copy the agent layer** from the seams repository:
+   - `core/AGENTS.md` → `AGENTS.md`
+   - `core/CLAUDE.md` → `CLAUDE.md` (it imports `AGENTS.md`)
+   - `core/skills/*` → `.claude/skills/` (also `.agents/skills/` if the team uses other agents that read that path)
+   - `core/reference/*` → `docs/seams/`
+   If the project already has an `AGENTS.md` or `CLAUDE.md`, merge: keep the project's content and add the seams sections (or an import of `AGENTS.md`). Show the merge before writing. Leave the `Commands` table with its `TODO` entries; stage 2 fills it.
+3. **Stop here and hand over** to `seams-brief` in a new project, or to `seams-assess` in an existing application. Report what was installed and that no gates run yet.
+
+## Stage 2: gates
+
+Input in an existing application: the approved `docs/seams/migration-plan.md`. Install exactly the gates of its section 2b with their tools, scopes and legacy handling, and apply its setup decisions (2c) and framework mapping. In a new project, start from the approved `docs/seams/brief.md`. Match `detect` in the `stack.json` manifests yourself; in an empty folder nothing matches, so propose a profile and overlay that fit the brief, and let the human choose. Then ask the standard questions of `docs/seams/stacks.md` and of the chosen manifests before installing.
+
+Install one gate at a time, in the order of `docs/seams/gates.md`, each in its own pull request: the tool, its config, its step in the gates command and in CI. Prove each rule with a deliberate, uncommitted violation before calling the gate done.
+
+1. **Pick the profile and overlay** from `stacks/` in the seams repository (the plan names them). If it fits only partly (the plan says so), adapt its configs to the plan's framework mapping and record each adaptation in the report; if none fits, install only the stack-neutral parts.
+2. **Human decision files and gates.** Copy:
+   - `core/decisions/fakeable.json`, `fakeable.schema.json`, `journeys.yml` → project root; ask the human to replace the example entries (an empty list is valid; in a migration, start from the plan's proposal for `fakeable.json`)
+   - `core/decisions/CODEOWNERS` → `.github/CODEOWNERS`, with `@OWNER` set to the human who approves specs; add `docs/seams/migration-plan.md` in an existing application
+   - `core/scripts/` → `scripts/` (the conventions gate, the architecture map and the branch protection script); leave out the `tests/` folders
+   - `core/pull_request_template.md` → `.github/pull_request_template.md`; if the project has one, add its sections instead
+   - the stack profile's `seams.json`, tool configs, scripts, hooks and CI workflow, as described in `stacks/<profile>/README.md`; append the profile's config paths to CODEOWNERS
+3. **Fill the commands.** Replace the `TODO` entries in the `Commands` table of `AGENTS.md` with the stack profile's gates command and test commands.
+4. **Existing application:** do not move code. Keep legacy folders out of the module rules (list them in `notModules` in `seams.json`), put legacy code on the relaxed configs the plan names, and install the test tooling the first slice needs (test runners, a database for use case tests). A formatter applied to legacy code for the first time is its own mechanical commit.
+5. **Reference module.** New project with no module yet: offer to create the stack profile's reference module so agents have a pattern to copy. Existing application: skip it; the first slice of the plan becomes the project's reference module.
+6. **The architecture map.** Check that this machine has what the map needs: `gh` 2.99 or later, logged in, and Chrome or Chromium (see `scripts/README.md`).
+7. **Branch protection.** Show the command that enables it; run it only after the human confirms, since it changes repository settings.
+8. **Verify.** Run the gates command once and report the result. In an existing application it must be green on the legacy code as it is.
+
+## Report
+
+For each stage: every file created or changed, every legacy violation a gate relaxed or baselined (also appended to `docs/seams/FINDINGS.md` with the gate that caught it), every merge decision, the commands filled in, every adaptation of the stack profile, and anything skipped and why.

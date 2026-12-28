@@ -1,0 +1,8 @@
+node_modules/
+/coverage/
+/reports/
+/.stryker-tmp/
+/test-results/
+/playwright-report/
+architecture-map.*
+__pycache__/

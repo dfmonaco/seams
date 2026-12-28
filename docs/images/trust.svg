@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 454" width="880" height="454" role="img" aria-labelledby="title desc">
+<title id="title">Who checks what</title>
+<desc id="desc">A principle says what is right, the skills tell the agent how to build it, the gates check the shape, a fresh agent reviews the meaning, and you decide. When something is wrong, it goes back to the agent. The gates block a rule that imports the database, a module that reaches inside another, a use case without a spec or a test, and an adapter that breaks its promise. They can&#x27;t see a business rule that hides in an adapter, or SQL text that changes another module&#x27;s table: the fresh agent looks for those. Whether the modules are the right ones is your decision.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.m { font-size: 14px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#477fc3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker></defs>
+<rect x="1" y="1" width="878" height="452" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<rect x="24" y="66" width="152" height="62" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text class="h" x="100.0" y="93.0" text-anchor="middle">A principle</text>
+<text class="s" x="100.0" y="113.0" text-anchor="middle">says what is right</text>
+<rect x="194" y="66" width="152" height="62" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="h" x="270.0" y="93.0" text-anchor="middle">Skills</text>
+<text class="s" x="270.0" y="113.0" text-anchor="middle">the agent builds it</text>
+<path d="M176 97H192" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="364" y="66" width="152" height="62" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="h" x="440.0" y="93.0" text-anchor="middle">Gates</text>
+<text class="s" x="440.0" y="113.0" text-anchor="middle">check the shape</text>
+<path d="M346 97H362" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="534" y="66" width="152" height="62" rx="10" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text class="h" x="610.0" y="93.0" text-anchor="middle">A fresh agent</text>
+<text class="s" x="610.0" y="113.0" text-anchor="middle">reviews the meaning</text>
+<path d="M516 97H532" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="704" y="66" width="152" height="62" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="h" x="780.0" y="93.0" text-anchor="middle">You</text>
+<text class="s" x="780.0" y="113.0" text-anchor="middle">decide</text>
+<path d="M686 97H702" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M610.0 66V40H270.0V64" fill="none" stroke="#a52b32" stroke-width="2.2" marker-end="url(#r)"/>
+<path d="M440.0 66V40" fill="none" stroke="#a52b32" stroke-width="2.2"/>
+<text class="s" x="440.0" y="30" text-anchor="middle" style="fill:#a52b32">something is wrong: fix it</text>
+<text class="c" x="24" y="172" text-anchor="start" style="fill:#8a520d">WHAT THE GATES CATCH</text>
+<text class="c" x="450" y="172" text-anchor="start" style="fill:#245b9c">WHAT THEY CAN’T SEE</text>
+<rect x="24" y="186" width="406" height="54" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="227.0" y="209.0" text-anchor="middle">A rule imports the database</text>
+<text class="s" x="227.0" y="229.0" text-anchor="middle">blocked by the architecture gate</text>
+<rect x="24" y="250" width="406" height="54" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="227.0" y="273.0" text-anchor="middle">A module reaches inside another</text>
+<text class="s" x="227.0" y="293.0" text-anchor="middle">blocked by the architecture gate</text>
+<rect x="24" y="314" width="406" height="54" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="227.0" y="337.0" text-anchor="middle">A use case has no spec or no test</text>
+<text class="s" x="227.0" y="357.0" text-anchor="middle">blocked by the conventions gate</text>
+<rect x="24" y="378" width="406" height="54" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="227.0" y="401.0" text-anchor="middle">An adapter breaks its promise</text>
+<text class="s" x="227.0" y="421.0" text-anchor="middle">blocked by the adapter tests or full wiring</text>
+<rect x="450" y="186" width="406" height="54" rx="10" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text class="m" x="653.0" y="209.0" text-anchor="middle">A business rule hides in an adapter</text>
+<text class="s" x="653.0" y="229.0" text-anchor="middle">the fresh agent looks for it</text>
+<rect x="450" y="250" width="406" height="54" rx="10" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text class="m" x="653.0" y="273.0" text-anchor="middle">SQL text changes another module’s table</text>
+<text class="s" x="653.0" y="293.0" text-anchor="middle">the fresh agent looks for it</text>
+<rect x="450" y="314" width="406" height="54" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="m" x="653.0" y="337.0" text-anchor="middle">The modules are the wrong ones</text>
+<text class="s" x="653.0" y="357.0" text-anchor="middle">you decide</text>
+</svg>

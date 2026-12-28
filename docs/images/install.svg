@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 416" width="880" height="416" role="img" aria-labelledby="title desc">
+<title id="title">How the architecture gets into a project</title>
+<desc id="desc">New project: install the rules and skills; the agent asks you about the application and proposes the modules in a brief; you approve the brief; the gates go in, with an example module to copy; then the agent builds one use case at a time, after you approve its spec, and you approve each change. Existing project: install the rules and skills; the agent assesses the code and proposes the modules; you approve the plan; the gates go in, strict for modules only; then the agent moves one slice at a time, after you approve its spec, and you approve each change.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.m { font-size: 14px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#477fc3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker></defs>
+<rect x="1" y="1" width="878" height="414" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<text class="c" x="24" y="36" text-anchor="start">A NEW PROJECT: THE BOUNDARIES EXIST BEFORE THE CODE</text>
+<rect x="24" y="52" width="122" height="104" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="85.0" y="91.0" text-anchor="middle">Install</text>
+<text class="s" x="85.0" y="111.0" text-anchor="middle">rules and</text>
+<text class="s" x="85.0" y="129.0" text-anchor="middle">skills only</text>
+<rect x="166" y="52" width="122" height="104" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="227.0" y="91.0" text-anchor="middle">Agent asks you</text>
+<text class="s" x="227.0" y="111.0" text-anchor="middle">and proposes</text>
+<text class="s" x="227.0" y="129.0" text-anchor="middle">the modules</text>
+<path d="M146 104H164" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="308" y="52" width="122" height="104" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="m" x="369.0" y="99.0" text-anchor="middle">You approve</text>
+<text class="m" x="369.0" y="119.0" text-anchor="middle">the brief</text>
+<path d="M288 104H306" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="450" y="52" width="122" height="104" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="511.0" y="91.0" text-anchor="middle">Gates go in</text>
+<text class="s" x="511.0" y="111.0" text-anchor="middle">with an example</text>
+<text class="s" x="511.0" y="129.0" text-anchor="middle">to copy</text>
+<path d="M430 104H448" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="592" y="52" width="122" height="104" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="653.0" y="81.0" text-anchor="middle">Agent builds</text>
+<text class="m" x="653.0" y="101.0" text-anchor="middle">one use case</text>
+<text class="s" x="653.0" y="121.0" text-anchor="middle">after you</text>
+<text class="s" x="653.0" y="139.0" text-anchor="middle">approve its spec</text>
+<path d="M572 104H590" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="734" y="52" width="122" height="104" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="m" x="795.0" y="99.0" text-anchor="middle">You approve</text>
+<text class="m" x="795.0" y="119.0" text-anchor="middle">the change</text>
+<path d="M714 104H732" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M795.0 156V178H653.0V158" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<text class="s" x="724.0" y="197" text-anchor="middle">one more</text>
+<text class="c" x="24" y="236" text-anchor="start">AN EXISTING PROJECT: ONE PIECE AT A TIME</text>
+<rect x="24" y="252" width="122" height="104" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="85.0" y="291.0" text-anchor="middle">Install</text>
+<text class="s" x="85.0" y="311.0" text-anchor="middle">rules and</text>
+<text class="s" x="85.0" y="329.0" text-anchor="middle">skills only</text>
+<rect x="166" y="252" width="122" height="104" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="227.0" y="291.0" text-anchor="middle">Agent assesses</text>
+<text class="s" x="227.0" y="311.0" text-anchor="middle">and proposes</text>
+<text class="s" x="227.0" y="329.0" text-anchor="middle">the modules</text>
+<path d="M146 304H164" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="308" y="252" width="122" height="104" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="m" x="369.0" y="299.0" text-anchor="middle">You approve</text>
+<text class="m" x="369.0" y="319.0" text-anchor="middle">the plan</text>
+<path d="M288 304H306" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="450" y="252" width="122" height="104" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="511.0" y="291.0" text-anchor="middle">Gates go in</text>
+<text class="s" x="511.0" y="311.0" text-anchor="middle">strict for</text>
+<text class="s" x="511.0" y="329.0" text-anchor="middle">modules only</text>
+<path d="M430 304H448" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="592" y="252" width="122" height="104" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="653.0" y="281.0" text-anchor="middle">Agent moves</text>
+<text class="m" x="653.0" y="301.0" text-anchor="middle">one slice</text>
+<text class="s" x="653.0" y="321.0" text-anchor="middle">after you</text>
+<text class="s" x="653.0" y="339.0" text-anchor="middle">approve its spec</text>
+<path d="M572 304H590" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="734" y="252" width="122" height="104" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="m" x="795.0" y="299.0" text-anchor="middle">You approve</text>
+<text class="m" x="795.0" y="319.0" text-anchor="middle">the change</text>
+<path d="M714 304H732" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M795.0 356V378H653.0V358" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<text class="s" x="724.0" y="397" text-anchor="middle">one more</text>
+</svg>

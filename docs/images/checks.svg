@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 204" width="880" height="204" role="img" aria-labelledby="title desc">
+<title id="title">Five checks, and what each one can’t see</title>
+<desc id="desc">Five checks in a row, each with what it can&#x27;t see. You approve the spec, but can&#x27;t see a scenario that nobody wrote. The tests prove the spec, but can&#x27;t see if the spec is right. The other gates check the shape, but can&#x27;t see what the code means. A fresh agent tries to break it, but can&#x27;t see if this is what you want. You approve the change, and look at the map and at what was not checked.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.m { font-size: 14px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#477fc3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker></defs>
+<rect x="1" y="1" width="878" height="202" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<rect x="24" y="24" width="152" height="66" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="h" x="100.0" y="53.0" text-anchor="middle">You</text>
+<text class="s" x="100.0" y="73.0" text-anchor="middle">approve the spec</text>
+<path d="M100 91V120" fill="none" stroke="#45596b" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text class="c" x="100" y="138" text-anchor="middle" style="fill:#8a520d">CAN’T SEE</text>
+<text class="s" x="100" y="162" text-anchor="middle">a scenario that</text>
+<text class="s" x="100" y="181" text-anchor="middle">nobody wrote</text>
+<rect x="194" y="24" width="152" height="66" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="h" x="270.0" y="53.0" text-anchor="middle">The tests</text>
+<text class="s" x="270.0" y="73.0" text-anchor="middle">prove the spec</text>
+<path d="M270 91V120" fill="none" stroke="#45596b" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text class="c" x="270" y="138" text-anchor="middle" style="fill:#8a520d">CAN’T SEE</text>
+<text class="s" x="270" y="162" text-anchor="middle">if the spec</text>
+<text class="s" x="270" y="181" text-anchor="middle">is right</text>
+<path d="M177 57H192" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="364" y="24" width="152" height="66" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="h" x="440.0" y="53.0" text-anchor="middle">The other gates</text>
+<text class="s" x="440.0" y="73.0" text-anchor="middle">check the shape</text>
+<path d="M440 91V120" fill="none" stroke="#45596b" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text class="c" x="440" y="138" text-anchor="middle" style="fill:#8a520d">CAN’T SEE</text>
+<text class="s" x="440" y="162" text-anchor="middle">what the code</text>
+<text class="s" x="440" y="181" text-anchor="middle">means</text>
+<path d="M347 57H362" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="534" y="24" width="152" height="66" rx="10" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text class="h" x="610.0" y="53.0" text-anchor="middle">A fresh agent</text>
+<text class="s" x="610.0" y="73.0" text-anchor="middle">tries to break it</text>
+<path d="M610 91V120" fill="none" stroke="#45596b" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text class="c" x="610" y="138" text-anchor="middle" style="fill:#8a520d">CAN’T SEE</text>
+<text class="s" x="610" y="162" text-anchor="middle">if this is what</text>
+<text class="s" x="610" y="181" text-anchor="middle">you want</text>
+<path d="M517 57H532" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="704" y="24" width="152" height="66" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="h" x="780.0" y="53.0" text-anchor="middle">You</text>
+<text class="s" x="780.0" y="73.0" text-anchor="middle">approve the change</text>
+<path d="M780 91V120" fill="none" stroke="#45596b" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text class="c" x="780" y="138" text-anchor="middle" style="fill:#236b3c">LOOK AT</text>
+<text class="s" x="780" y="162" text-anchor="middle">the map, and what</text>
+<text class="s" x="780" y="181" text-anchor="middle">was not checked</text>
+<path d="M687 57H702" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+</svg>

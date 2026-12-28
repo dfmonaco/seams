@@ -1,0 +1,6 @@
+/coverage/
+/reports/
+node_modules/
+/.stryker-tmp/
+/playwright-report/
+/test-results/

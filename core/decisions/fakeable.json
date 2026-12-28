@@ -1,0 +1,18 @@
+{
+  "$schema": "./fakeable.schema.json",
+  "description": "Outbound interfaces that may have a fake. Owned by a human (CODEOWNERS). Anything not listed must use the real implementation in tests. Never list anything inside a module (domain, use cases) or your own database.",
+  "fakes": [
+    {
+      "interface": "payments/PaymentGateway",
+      "fake": "FakePaymentGateway",
+      "reason": "Third-party service we don't own; real calls cost money and need network.",
+      "real": "StripePaymentGateway"
+    },
+    {
+      "interface": "orders/Clock",
+      "fake": "FakeClock",
+      "reason": "Time must be deterministic in tests.",
+      "real": "SystemClock"
+    }
+  ]
+}

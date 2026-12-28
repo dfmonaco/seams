@@ -1,0 +1,29 @@
+# Critical user journeys. Owned by a human (CODEOWNERS).
+#
+# Each journey gets exactly one end-to-end test, through the real UI with
+# everything real behind it. The conventions gate fails if a journey has no
+# test, or a test has no journey. Keep the list short: journeys whose failure
+# would stop the business, not every screen.
+#
+# id:     kebab-case; the e2e test file is tests/e2e/<id>.e2e.<ext>
+# title:  what the user achieves, in business terms
+# steps:  the path through the product, in user terms (UI words are fine here)
+# risk:   why it is critical
+
+journeys:
+  - id: checkout
+    title: A customer buys a product and pays
+    steps:
+      - Open a product page
+      - Add the product to the cart
+      - Pay with a test card
+      - See the order confirmation
+    risk: Revenue stops if this breaks.
+
+  - id: sign-up
+    title: A visitor creates an account and signs in
+    steps:
+      - Open the sign-up page
+      - Create an account
+      - Sign in with the new account
+    risk: No new customers if this breaks.

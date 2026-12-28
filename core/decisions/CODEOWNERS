@@ -1,0 +1,38 @@
+# seams protected files.
+#
+# A pull request that touches any path below needs the owner's approval.
+# Together with branch protection on main (PR required, required checks green,
+# code-owner review, no force push, no admin bypass), nobody, agent included,
+# can weaken a rule and merge it in the same step.
+#
+# Replace @OWNER with the GitHub user or team that approves specifications.
+# Later rules win in CODEOWNERS, so keep any broader project rules above this block.
+
+# What correct means: approved specifications
+**/*.feature                    @OWNER
+
+# Proof that fakes and adapters are honest
+**/*.contract.*                 @OWNER
+**/features/support/            @OWNER
+/tests/e2e/                     @OWNER
+
+# Human decisions
+/fakeable.json                  @OWNER
+/journeys.yml                   @OWNER
+/seams.json                     @OWNER
+
+# The gates themselves
+/scripts/gates/                 @OWNER
+/scripts/*architecture_map.py   @OWNER
+/.github/workflows/             @OWNER
+/.github/CODEOWNERS             @OWNER
+
+# Agent instructions
+/AGENTS.md                      @OWNER
+/CLAUDE.md                      @OWNER
+/.claude/skills/                @OWNER
+/.agents/skills/                @OWNER
+/docs/seams/                    @OWNER
+
+# Tool configs: each stack profile appends its own (tsconfig, linters,
+# dependency rules, mutation and test runner configs) below this line.

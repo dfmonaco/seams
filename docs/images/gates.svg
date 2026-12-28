@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 494" width="880" height="494" role="img" aria-labelledby="title desc">
+<title id="title">The ten gates</title>
+<desc id="desc">Ten gates, grouped by what they protect. Code: types, and lint and format. Structure: architecture asks if every import points the allowed way, and conventions asks if every piece has its spec, test and place. Behavior: domain and adapter tests, use case tests, full wiring with the real services, and end-to-end. The tests: mutation asks if the tests would notice a broken rule. Specs and gates: they are protected files, and need your approval to change.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.m { font-size: 14px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#477fc3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker></defs>
+<rect x="1" y="1" width="878" height="492" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<text class="c" x="24" y="36" text-anchor="start">PROTECTS</text>
+<text class="c" x="160" y="36" text-anchor="start">GATE</text>
+<text class="c" x="420" y="36" text-anchor="start">THE QUESTION IT ANSWERS</text>
+<rect x="24" y="50" width="116" height="76" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text class="m" x="82.0" y="93.0" text-anchor="middle">Code</text>
+<rect x="146" y="50" width="710" height="76" rx="10" fill="#edf1f5" fill-opacity=".45" stroke="#526677" stroke-width="1.2"/>
+<text class="m" x="160" y="75" text-anchor="start">Types</text>
+<text class="s" x="420" y="75" text-anchor="start">Do the parts fit together?</text>
+<text class="m" x="160" y="111" text-anchor="start">Lint and format</text>
+<text class="s" x="420" y="111" text-anchor="start">Is it one style, with no escapes?</text>
+<path d="M160 88H842" stroke="#526677" stroke-opacity=".3"/>
+<rect x="24" y="136" width="116" height="76" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="82.0" y="179.0" text-anchor="middle">Structure</text>
+<rect x="146" y="136" width="710" height="76" rx="10" fill="#ccece7" fill-opacity=".45" stroke="#086b63" stroke-width="1.2"/>
+<text class="m" x="160" y="161" text-anchor="start">Architecture</text>
+<text class="s" x="420" y="161" text-anchor="start">Does every import point the allowed way?</text>
+<text class="m" x="160" y="197" text-anchor="start">Conventions</text>
+<text class="s" x="420" y="197" text-anchor="start">Does every piece have its spec, test and place?</text>
+<path d="M160 174H842" stroke="#086b63" stroke-opacity=".3"/>
+<rect x="24" y="222" width="116" height="148" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="m" x="82.0" y="301.0" text-anchor="middle">Behavior</text>
+<rect x="146" y="222" width="710" height="148" rx="10" fill="#d6edda" fill-opacity=".45" stroke="#236b3c" stroke-width="1.2"/>
+<text class="m" x="160" y="247" text-anchor="start">Domain and adapter tests</text>
+<text class="s" x="420" y="247" text-anchor="start">Does each part work on its own?</text>
+<text class="m" x="160" y="283" text-anchor="start">Use case tests</text>
+<text class="s" x="420" y="283" text-anchor="start">Does the module do what the spec says?</text>
+<path d="M160 260H842" stroke="#236b3c" stroke-opacity=".3"/>
+<text class="m" x="160" y="319" text-anchor="start">Full wiring</text>
+<text class="s" x="420" y="319" text-anchor="start">Does it still hold with the real services?</text>
+<path d="M160 296H842" stroke="#236b3c" stroke-opacity=".3"/>
+<text class="m" x="160" y="355" text-anchor="start">End-to-end</text>
+<text class="s" x="420" y="355" text-anchor="start">Do the critical journeys work for a user?</text>
+<path d="M160 332H842" stroke="#236b3c" stroke-opacity=".3"/>
+<rect x="24" y="380" width="116" height="40" rx="10" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text class="m" x="82.0" y="405.0" text-anchor="middle">The tests</text>
+<rect x="146" y="380" width="710" height="40" rx="10" fill="#dbe9fb" fill-opacity=".45" stroke="#245b9c" stroke-width="1.2"/>
+<text class="m" x="160" y="405" text-anchor="start">Mutation</text>
+<text class="s" x="420" y="405" text-anchor="start">Would the tests notice a broken rule?</text>
+<rect x="24" y="430" width="116" height="40" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="82.0" y="455.0" text-anchor="middle">Specs, gates</text>
+<rect x="146" y="430" width="710" height="40" rx="10" fill="#ffebbb" fill-opacity=".45" stroke="#8a520d" stroke-width="1.2"/>
+<text class="m" x="160" y="455" text-anchor="start">Protected files</text>
+<text class="s" x="420" y="455" text-anchor="start">Did you approve this change to a spec or a gate?</text>
+</svg>

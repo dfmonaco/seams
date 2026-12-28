@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 338" width="880" height="338" role="img" aria-labelledby="title desc">
+<title id="title">What each gate can ask because of the convention</title>
+<desc id="desc">What each gate asks on both sides. Conventions: does each use case have its four files; does each need have its four files and a real adapter. Architecture: does the use case import only the domain and the interfaces; is an adapter the only place that reaches a library or another module. Tests: does the use case do what its feature file says; does every adapter, the fake too, keep what its contract says. Protected files: did you approve this change to the feature file, or to the contract suite.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.m { font-size: 14px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#477fc3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker></defs>
+<rect x="1" y="1" width="878" height="336" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<text class="c" x="24" y="36" text-anchor="start">GATE</text>
+<text class="c" x="200" y="36" text-anchor="start">ASKS, INBOUND</text>
+<text class="c" x="540" y="36" text-anchor="start">ASKS, OUTBOUND</text>
+<rect x="24" y="50" width="150" height="60" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="99.0" y="85.0" text-anchor="middle">Conventions</text>
+<rect x="180" y="50" width="676" height="60" rx="10" fill="#ccece7" fill-opacity=".45" stroke="#086b63" stroke-width="1.2"/>
+<text class="s" x="200" y="76" text-anchor="start">Does each use case have</text>
+<text class="s" x="200" y="95" text-anchor="start">its four files?</text>
+<text class="s" x="540" y="76" text-anchor="start">Does each need have its four files,</text>
+<text class="s" x="540" y="95" text-anchor="start">and a real adapter?</text>
+<rect x="24" y="120" width="150" height="60" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="99.0" y="155.0" text-anchor="middle">Architecture</text>
+<rect x="180" y="120" width="676" height="60" rx="10" fill="#ccece7" fill-opacity=".45" stroke="#086b63" stroke-width="1.2"/>
+<text class="s" x="200" y="146" text-anchor="start">Does the use case import only</text>
+<text class="s" x="200" y="165" text-anchor="start">the domain and the interfaces?</text>
+<text class="s" x="540" y="146" text-anchor="start">Is an adapter the only place that</text>
+<text class="s" x="540" y="165" text-anchor="start">reaches a library or another module?</text>
+<rect x="24" y="190" width="150" height="60" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="m" x="99.0" y="225.0" text-anchor="middle">Tests</text>
+<rect x="180" y="190" width="676" height="60" rx="10" fill="#d6edda" fill-opacity=".45" stroke="#236b3c" stroke-width="1.2"/>
+<text class="s" x="200" y="216" text-anchor="start">Does the use case do what</text>
+<text class="s" x="200" y="235" text-anchor="start">its feature file says?</text>
+<text class="s" x="540" y="216" text-anchor="start">Does every adapter, the fake too,</text>
+<text class="s" x="540" y="235" text-anchor="start">keep what its contract says?</text>
+<rect x="24" y="260" width="150" height="60" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="99.0" y="295.0" text-anchor="middle">Protected files</text>
+<rect x="180" y="260" width="676" height="60" rx="10" fill="#ffebbb" fill-opacity=".45" stroke="#8a520d" stroke-width="1.2"/>
+<text class="s" x="200" y="286" text-anchor="start">Did you approve this change</text>
+<text class="s" x="200" y="305" text-anchor="start">to the feature file?</text>
+<text class="s" x="540" y="286" text-anchor="start">Did you approve this change</text>
+<text class="s" x="540" y="305" text-anchor="start">to the contract suite?</text>
+</svg>

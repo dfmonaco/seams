@@ -1,0 +1,125 @@
+# seams gates for a SvelteKit app (SvelteKit overlay of the TypeScript profile).
+# Protected by CODEOWNERS. If the app lives in a subfolder, add defaults.run.working-directory
+# and cache-dependency-path.
+# Grows one gate at a time. The job name fast-lane is what branch protection
+# will require (protected files); keep it exactly.
+name: seams
+
+on:
+  push:
+  pull_request:
+    # ready_for_review starts the merge lane, which a draft skips.
+    types: [opened, synchronize, reopened, ready_for_review]
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fast-lane:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    # The test database for adapter and use case tests.
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: app
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U app -d app"
+          --health-interval 2s --health-timeout 3s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://app:app@localhost:5432/app_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npm run db:test:prepare
+      - name: Gates (fast lane)
+        run: npm run gates
+
+  # The merge lane: real adapters against their real dependencies, the same feature
+  # files with WIRING=full, end-to-end, and mutation on the modules that changed. Pull requests only (setup decision
+  # core.real-runs). A missing credential fails the run.
+  merge-lane:
+    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+    needs: fast-lane
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: app
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U app -d app"
+          --health-interval 2s --health-timeout 3s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://app:app@localhost:5432/app_test?sslmode=disable
+      MUTATION_BASE: origin/${{ github.base_ref }}
+      # One line per real dependency's credential, e.g. PROVIDER_API_KEY: ${{ secrets.PROVIDER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # mutation compares with the target branch
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      # For each credential: - run: test -n "$PROVIDER_API_KEY" || { echo "PROVIDER_API_KEY secret is missing"; exit 1; }
+      - run: npm ci
+      - run: npm run db:test:prepare
+      # Browsers only when there is a journey to run.
+      - name: Install Chromium for end-to-end journeys
+        run: if ls tests/e2e/*.e2e.test.ts >/dev/null 2>&1; then npx playwright install --with-deps chromium; fi
+      # Real services flake: retry once, then block (gate catalogue). A second failure is real.
+      - name: Gates (merge lane), one retry
+        run: npm run gates:merge || { echo "::warning::merge lane failed, retrying once"; npm run gates:merge; }
+
+  # Mutation on all the code. It only reports.
+  nightly:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: app
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U app -d app"
+          --health-interval 2s --health-timeout 3s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://app:app@localhost:5432/app_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run db:test:prepare
+      - run: npx svelte-kit sync
+      - run: npm run mutation || true
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mutation-report
+          path: reports/mutation/

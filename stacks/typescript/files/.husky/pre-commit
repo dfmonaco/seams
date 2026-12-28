@@ -1,0 +1,3 @@
+# Seconds: types, lint on the changed files, architecture and conventions.
+# An approved spec is committed before its code, so conventions accepts one here; the push does not.
+npm run typecheck && npx lint-staged && npm run arch && npm run conventions -- --allow-unbuilt-specs

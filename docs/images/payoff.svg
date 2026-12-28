@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 342" width="880" height="342" role="img" aria-labelledby="title desc">
+<title id="title">Boundaries pay off earlier</title>
+<desc id="desc">When a boundary pays off, as an idea and not as measured data. What it is worth grows with the complexity and expected change of the project. Before agents, building it cost a lot, so it paid off late. With agents it costs much less, so it pays off much earlier.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.m { font-size: 14px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#477fc3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker></defs>
+<rect x="1" y="1" width="878" height="340" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<path d="M44 28V296H640" fill="none" stroke="#45596b" stroke-width="2.2"/>
+<text class="m" x="342" y="324" text-anchor="middle">Complexity and expected change →</text>
+<path d="M44 120H628" stroke="#8a520d" stroke-width="2.6" stroke-dasharray="8 6"/>
+<path d="M44 220H628" stroke="#245b9c" stroke-width="2.6" stroke-dasharray="8 6"/>
+<path d="M44 276L628 62" stroke="#086b63" stroke-width="4" stroke-linecap="round"/>
+<path d="M470 128V296" stroke="#8a520d" stroke-width="1.6" stroke-dasharray="3 5"/>
+<path d="M197 228V296" stroke="#245b9c" stroke-width="1.6" stroke-dasharray="3 5"/>
+<circle cx="470" cy="120" r="7" fill="#8a520d"/>
+<circle cx="197" cy="220" r="7" fill="#245b9c"/>
+<path d="M460 272H209" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<text class="m" x="334" y="262" text-anchor="middle">it pays off earlier</text>
+<text class="h" x="650" y="60" text-anchor="start" style="fill:#086b63">What a boundary is worth</text>
+<text class="s" x="650" y="80" text-anchor="start">it grows with the project</text>
+<text class="h" x="650" y="118" text-anchor="start" style="fill:#8a520d">Its cost before agents</text>
+<text class="s" x="650" y="138" text-anchor="start">people wrote all of it</text>
+<text class="h" x="650" y="218" text-anchor="start" style="fill:#245b9c">Its cost with agents</text>
+<text class="s" x="650" y="238" text-anchor="start">the agent writes most of it</text>
+</svg>

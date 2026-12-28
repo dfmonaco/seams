@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 376" width="880" height="376" role="img" aria-labelledby="title desc">
+<title id="title">The same four files on both sides</title>
+<desc id="desc">The four files of each side. Spec, what must be true: process-payment.feature inbound, payment-gateway.contract.ts outbound. Test, runs the spec: process-payment.steps.ts, and stripe-payment-gateway.test.ts. Interface, what can be called: process-payment-interface.ts, and payment-gateway.ts. Code, does the work: the use case process-payment.ts, and the adapter stripe-payment-gateway.ts. Each side has one name and each file has one place, so a script can tell which one is missing.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.m { font-size: 14px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#477fc3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker></defs>
+<rect x="1" y="1" width="878" height="374" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<text class="h" x="340" y="34" text-anchor="middle">Inbound: what it offers</text>
+<text class="h" x="686" y="34" text-anchor="middle">Outbound: what it needs</text>
+<text class="h" x="24" y="76" text-anchor="start">Spec</text>
+<text class="s" x="24" y="96" text-anchor="start">what must be true</text>
+<rect x="178" y="50" width="332" height="60" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text x="344" y="76" text-anchor="middle" style="font-size:15px;fill:#344454"><tspan style="font-weight:800;fill:#065f58">process-payment</tspan>.feature</text>
+<text class="s" x="344" y="96" text-anchor="middle">in features/</text>
+<rect x="524" y="50" width="332" height="60" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text x="690" y="76" text-anchor="middle" style="font-size:15px;fill:#344454"><tspan style="font-weight:800;fill:#065f58">payment-gateway</tspan>.contract.ts</text>
+<text class="s" x="690" y="96" text-anchor="middle">in interfaces/outbound/</text>
+<text class="h" x="24" y="148" text-anchor="start">Test</text>
+<text class="s" x="24" y="168" text-anchor="start">runs the spec</text>
+<rect x="178" y="122" width="332" height="60" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text x="344" y="148" text-anchor="middle" style="font-size:15px;fill:#344454"><tspan style="font-weight:800;fill:#065f58">process-payment</tspan>.steps.ts</text>
+<text class="s" x="344" y="168" text-anchor="middle">in features/steps/</text>
+<rect x="524" y="122" width="332" height="60" rx="10" fill="#edf1f5" stroke="#526677" stroke-width="1.8"/>
+<text x="690" y="148" text-anchor="middle" style="font-size:15px;fill:#344454">stripe-<tspan style="font-weight:800;fill:#065f58">payment-gateway</tspan>.test.ts</text>
+<text class="s" x="690" y="168" text-anchor="middle">in adapters/outbound/</text>
+<text class="h" x="24" y="220" text-anchor="start">Interface</text>
+<text class="s" x="24" y="240" text-anchor="start">what can be called</text>
+<rect x="178" y="194" width="332" height="60" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text x="344" y="220" text-anchor="middle" style="font-size:15px;fill:#344454"><tspan style="font-weight:800;fill:#065f58">process-payment</tspan>-interface.ts</text>
+<text class="s" x="344" y="240" text-anchor="middle">in interfaces/inbound/</text>
+<rect x="524" y="194" width="332" height="60" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text x="690" y="220" text-anchor="middle" style="font-size:15px;fill:#344454"><tspan style="font-weight:800;fill:#065f58">payment-gateway</tspan>.ts</text>
+<text class="s" x="690" y="240" text-anchor="middle">in interfaces/outbound/</text>
+<text class="h" x="24" y="292" text-anchor="start">Code</text>
+<text class="s" x="24" y="312" text-anchor="start">does the work</text>
+<rect x="178" y="266" width="332" height="60" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text x="344" y="292" text-anchor="middle" style="font-size:15px;fill:#344454"><tspan style="font-weight:800;fill:#065f58">process-payment</tspan>.ts</text>
+<text class="s" x="344" y="312" text-anchor="middle">in use-cases/</text>
+<rect x="524" y="266" width="332" height="60" rx="10" fill="#dbe9fb" stroke="#245b9c" stroke-width="1.8"/>
+<text x="690" y="292" text-anchor="middle" style="font-size:15px;fill:#344454">stripe-<tspan style="font-weight:800;fill:#065f58">payment-gateway</tspan>.ts</text>
+<text class="s" x="690" y="312" text-anchor="middle">in adapters/outbound/</text>
+<text class="m" x="440" y="356" text-anchor="middle">One name on each side, and one place for each file. So a script can tell which one is missing.</text>
+</svg>

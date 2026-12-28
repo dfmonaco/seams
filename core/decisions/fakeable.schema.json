@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "seams fakeable allowlist",
+  "type": "object",
+  "required": ["fakes"],
+  "properties": {
+    "description": { "type": "string" },
+    "fakes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["interface", "fake", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "interface": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+/[A-Z][A-Za-z0-9]*$",
+            "description": "<module>/<OutboundInterfaceName>"
+          },
+          "fake": { "type": "string", "pattern": "^Fake[A-Z][A-Za-z0-9]*$" },
+          "reason": { "type": "string", "minLength": 10 },
+          "real": { "type": "string", "description": "The production adapter the fake stands in for." }
+        }
+      }
+    }
+  }
+}

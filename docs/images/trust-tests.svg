@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 530" width="880" height="530" role="img" aria-labelledby="title desc">
+<title id="title">What makes a test useful, who applies it and who checks it</title>
+<desc id="desc">What makes a test useful, who applies it and who checks it. Every part has its own test: the agent writes the four files, and the conventions gate checks them. Only what you allowed is faked: you own the list, and the conventions gate checks it. A fake behaves like the real service: both run the same contract suite, checked by full wiring. The test notices a broken rule: the agent adds tests until it does, checked by the mutation gate. No gate can fully check the other three. The test failed before it passed: the agent writes it before the code, and mutation finds only some that never could fail. It checks the right thing: you approve the spec, and a fresh agent reviews. It didn&#x27;t change to make the code pass: the agent&#x27;s rules forbid it, checked by the review and you.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.m { font-size: 14px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#477fc3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker></defs>
+<rect x="1" y="1" width="878" height="528" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<text class="c" x="40" y="36" text-anchor="start">A USEFUL TEST</text>
+<text class="c" x="330" y="36" text-anchor="start">WHO APPLIES IT</text>
+<text class="c" x="660" y="36" text-anchor="start">WHO CHECKS IT</text>
+<rect x="24" y="50" width="832" height="56" rx="10" fill="#ccece7" fill-opacity=".35" stroke="#086b63" stroke-width="1.2"/>
+<text class="m" x="40" y="83" text-anchor="start">Belongs to one part</text>
+<text class="s" x="330" y="74" text-anchor="start">The agent writes the four files</text>
+<text class="s" x="330" y="93" text-anchor="start">of each use case and each need</text>
+<rect x="660" y="58" width="188" height="40" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="754.0" y="83.0" text-anchor="middle">Conventions gate</text>
+<rect x="24" y="114" width="832" height="56" rx="10" fill="#ccece7" fill-opacity=".35" stroke="#086b63" stroke-width="1.2"/>
+<text class="m" x="40" y="147" text-anchor="start">Fakes only what you allowed</text>
+<text class="s" x="330" y="138" text-anchor="start">You: the agent asks,</text>
+<text class="s" x="330" y="157" text-anchor="start">and you own the list</text>
+<rect x="660" y="122" width="188" height="40" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="754.0" y="147.0" text-anchor="middle">Conventions gate</text>
+<rect x="24" y="178" width="832" height="56" rx="10" fill="#ccece7" fill-opacity=".35" stroke="#086b63" stroke-width="1.2"/>
+<text class="m" x="40" y="202" text-anchor="start">Has a fake that is like</text>
+<text class="m" x="40" y="221" text-anchor="start">the real service</text>
+<text class="s" x="330" y="211" text-anchor="start">Both keep the same contract</text>
+<rect x="660" y="186" width="188" height="40" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="754.0" y="211.0" text-anchor="middle">Full wiring gate</text>
+<rect x="24" y="242" width="832" height="56" rx="10" fill="#ccece7" fill-opacity=".35" stroke="#086b63" stroke-width="1.2"/>
+<text class="m" x="40" y="275" text-anchor="start">Notices a broken rule</text>
+<text class="s" x="330" y="266" text-anchor="start">The agent adds tests</text>
+<text class="s" x="330" y="285" text-anchor="start">for what nothing noticed</text>
+<rect x="660" y="250" width="188" height="40" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="m" x="754.0" y="275.0" text-anchor="middle">Mutation gate</text>
+<rect x="24" y="306" width="832" height="56" rx="10" fill="#ffebbb" fill-opacity=".35" stroke="#8a520d" stroke-width="1.2"/>
+<text class="m" x="40" y="339" text-anchor="start">Failed before it passed</text>
+<text class="s" x="330" y="330" text-anchor="start">The agent writes it before the code,</text>
+<text class="s" x="330" y="349" text-anchor="start">and sees it fail</text>
+<rect x="660" y="314" width="188" height="40" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="754.0" y="339.0" text-anchor="middle">Mutation, in part</text>
+<rect x="24" y="370" width="832" height="56" rx="10" fill="#ffebbb" fill-opacity=".35" stroke="#8a520d" stroke-width="1.2"/>
+<text class="m" x="40" y="403" text-anchor="start">Checks the right thing</text>
+<text class="s" x="330" y="403" text-anchor="start">You approve the spec</text>
+<rect x="660" y="378" width="188" height="40" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="754.0" y="403.0" text-anchor="middle">Review, and you</text>
+<rect x="24" y="434" width="832" height="56" rx="10" fill="#ffebbb" fill-opacity=".35" stroke="#8a520d" stroke-width="1.2"/>
+<text class="m" x="40" y="458" text-anchor="start">Didn’t change to make</text>
+<text class="m" x="40" y="477" text-anchor="start">the code pass</text>
+<text class="s" x="330" y="467" text-anchor="start">The agent’s rules forbid it</text>
+<rect x="660" y="442" width="188" height="40" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="m" x="754.0" y="467.0" text-anchor="middle">Review, and you</text>
+<text class="s" x="40" y="514" text-anchor="start">Green: a gate checks it. Yellow: no gate can prove it, so it needs judgment.</text>
+</svg>

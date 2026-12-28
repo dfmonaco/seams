@@ -1,0 +1,10 @@
+
+# SvelteKit overlay: its extra gate configs and baselines (paths relative to the app root;
+# prefix them with the app's folder in a monorepo)
+/tsconfig.strict.json                       @OWNER
+/.dependency-cruiser.aliases.cjs            @OWNER
+/.dependency-cruiser-known-violations.json  @OWNER
+/playwright.config.ts                       @OWNER
+/svelte.config.js                           @OWNER
+/vite.config.ts                             @OWNER
+/src/lib/server/shared/testing/             @OWNER

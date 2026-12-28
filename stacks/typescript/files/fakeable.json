@@ -1,0 +1,12 @@
+{
+  "$schema": "./fakeable.schema.json",
+  "description": "Outbound interfaces that may have a fake. Owned by a human (CODEOWNERS). Anything not listed must use the real implementation in tests.",
+  "fakes": [
+    {
+      "interface": "payments/PaymentGateway",
+      "fake": "FakePaymentGateway",
+      "reason": "Third-party service we don't own; real calls need network and a Stripe account.",
+      "real": "StripePaymentGateway"
+    }
+  ]
+}

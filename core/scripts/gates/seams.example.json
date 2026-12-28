@@ -1,0 +1,21 @@
+{
+  "case": "kebab",
+  "ext": ".ts",
+  "fakeable": "fakeable.json",
+  "journeys": "journeys.yml",
+  "moduleRoot": "src/{module}",
+  "notModules": ["shared"],
+  "paths": {
+    "feature": "src/{module}/features/{name}.feature",
+    "steps": "src/{module}/features/steps/{name}.steps{ext}",
+    "inbound": "src/{module}/interfaces/inbound/{name}-interface{ext}",
+    "useCase": "src/{module}/use-cases/{name}{ext}",
+    "inboundAdapter": "src/{module}/adapters/inbound/{name}{ext}",
+    "inboundAdapterTest": "src/{module}/adapters/inbound/{name}.test{ext}",
+    "outbound": "src/{module}/interfaces/outbound/{name}{ext}",
+    "contract": "src/{module}/interfaces/outbound/{name}.contract{ext}",
+    "outboundAdapter": "src/{module}/adapters/outbound/{name}{ext}",
+    "outboundAdapterTest": "src/{module}/adapters/outbound/{name}.test{ext}",
+    "e2e": "tests/e2e/{id}.e2e.test{ext}"
+  }
+}

@@ -1,0 +1,4 @@
+# About a minute: the whole fast lane, the same one the CI server repeats.
+npm run gates
+# The map in an open pull request follows the code. It informs, so it never stops a push.
+npm run -s pr:map || echo "The architecture map is not up to date in the pull request."

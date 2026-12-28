@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 488" width="880" height="488" role="img" aria-labelledby="title desc">
+<title id="title">Six ways an agent fails, and what stops each one</title>
+<desc id="desc">Guesses what you meant: stopped by a spec you approve, before any code exists; Keeps digging: stopped by a way out, it stops and asks when stuck; Proves nothing: stopped by tests that can fail, seen red first, then mutation tested; Bends the check: stopped by protected files, a change needs your approval; Solves it only locally: stopped by boundaries and conventions, checked on every change; Loses the thread: stopped by small modules, one change needs little context. The guards belong to three rules: the human owns intent, deterministic gates, architecture boundaries.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker></defs>
+<rect x="1" y="1" width="878" height="486" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<text class="c" x="170" y="36" text-anchor="middle">HOW AN AGENT FAILS</text>
+<text class="c" x="502" y="36" text-anchor="middle">WHAT STOPS IT</text>
+<text class="c" x="762" y="36" text-anchor="middle">WHAT ALWAYS HOLDS</text>
+<rect x="24" y="54" width="300" height="56" rx="10" fill="#fbdcda" stroke="#a52b32" stroke-width="1.8"/>
+<text class="h" x="174.0" y="78.0" text-anchor="middle">Guesses what you meant</text>
+<text class="s" x="174.0" y="97.0" text-anchor="middle">fills the gaps with plausible answers</text>
+<path d="M324 82H362" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="364" y="54" width="276" height="56" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="h" x="502.0" y="78.0" text-anchor="middle">A spec you approve</text>
+<text class="s" x="502.0" y="97.0" text-anchor="middle">before any code exists</text>
+<rect x="24" y="120" width="300" height="56" rx="10" fill="#fbdcda" stroke="#a52b32" stroke-width="1.8"/>
+<text class="h" x="174.0" y="144.0" text-anchor="middle">Keeps digging</text>
+<text class="s" x="174.0" y="163.0" text-anchor="middle">retries forever, or the change grows</text>
+<path d="M324 148H362" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="364" y="120" width="276" height="56" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="h" x="502.0" y="144.0" text-anchor="middle">A way out</text>
+<text class="s" x="502.0" y="163.0" text-anchor="middle">it stops and asks when stuck</text>
+<rect x="668" y="54" width="188" height="122" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="h" x="762.0" y="110.0" text-anchor="middle">The human</text>
+<text class="h" x="762.0" y="130.0" text-anchor="middle">owns intent</text>
+<rect x="24" y="200" width="300" height="56" rx="10" fill="#fbdcda" stroke="#a52b32" stroke-width="1.8"/>
+<text class="h" x="174.0" y="224.0" text-anchor="middle">Proves nothing</text>
+<text class="s" x="174.0" y="243.0" text-anchor="middle">tests repeat the code’s own mistakes</text>
+<path d="M324 228H362" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="364" y="200" width="276" height="56" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="h" x="502.0" y="224.0" text-anchor="middle">Tests that can fail</text>
+<text class="s" x="502.0" y="243.0" text-anchor="middle">seen red first, then mutation tested</text>
+<rect x="24" y="266" width="300" height="56" rx="10" fill="#fbdcda" stroke="#a52b32" stroke-width="1.8"/>
+<text class="h" x="174.0" y="290.0" text-anchor="middle">Bends the check</text>
+<text class="s" x="174.0" y="309.0" text-anchor="middle">deletes a scenario, lowers a threshold</text>
+<path d="M324 294H362" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="364" y="266" width="276" height="56" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="h" x="502.0" y="290.0" text-anchor="middle">Protected files</text>
+<text class="s" x="502.0" y="309.0" text-anchor="middle">a change needs your approval</text>
+<rect x="668" y="200" width="188" height="122" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
+<text class="h" x="762.0" y="256.0" text-anchor="middle">Deterministic</text>
+<text class="h" x="762.0" y="276.0" text-anchor="middle">gates</text>
+<rect x="24" y="346" width="300" height="56" rx="10" fill="#fbdcda" stroke="#a52b32" stroke-width="1.8"/>
+<text class="h" x="174.0" y="370.0" text-anchor="middle">Solves it only locally</text>
+<text class="s" x="174.0" y="389.0" text-anchor="middle">same logic, three places, three names</text>
+<path d="M324 374H362" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="364" y="346" width="276" height="56" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="h" x="502.0" y="370.0" text-anchor="middle">Boundaries and conventions</text>
+<text class="s" x="502.0" y="389.0" text-anchor="middle">checked on every change</text>
+<rect x="24" y="412" width="300" height="56" rx="10" fill="#fbdcda" stroke="#a52b32" stroke-width="1.8"/>
+<text class="h" x="174.0" y="436.0" text-anchor="middle">Loses the thread</text>
+<text class="s" x="174.0" y="455.0" text-anchor="middle">too much context hides what matters</text>
+<path d="M324 440H362" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="364" y="412" width="276" height="56" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="h" x="502.0" y="436.0" text-anchor="middle">Small modules</text>
+<text class="s" x="502.0" y="455.0" text-anchor="middle">one change needs little context</text>
+<rect x="668" y="346" width="188" height="122" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="h" x="762.0" y="402.0" text-anchor="middle">Architecture</text>
+<text class="h" x="762.0" y="422.0" text-anchor="middle">boundaries</text>
+</svg>

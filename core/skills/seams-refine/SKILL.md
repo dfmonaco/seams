@@ -1,0 +1,39 @@
+---
+name: seams-refine
+description: Refactor a green implementation in a seams project without changing behavior, until the gates command passes. Use after seams-implement makes scenarios pass, when gates are red on design issues (architecture, conventions, lint, mutation), or when the user asks to clean up, refactor or "make it right".
+---
+
+# Refine
+
+**Purpose:** make it right without changing behavior.
+**Input:** a green implementation.
+**Output:** thin adapters, one decision in one place, functions within the complexity limit.
+**Done when:** the gates command is green and no test expectation changed.
+**Never:** change behavior, or change a test to fit the code.
+
+Read first: `AGENTS.md`, `docs/seams/architecture.md`, `docs/seams/gates.md`.
+
+## Steps
+
+1. **Confirm green.** Run the scenarios, contract suites and domain tests. If anything is red, go back to `seams-implement`.
+2. **Run the gates command.** Read every failure. Each one names what to fix.
+3. **Refactor in small steps**, re-running tests after each:
+   - **Adapters translate; they do not decide.** Move any decision found in an adapter or an entry point into the use case or the domain.
+   - **One decision in one place.** If the same business rule appears twice, give it one home in the domain. If two pieces of code merely look alike but encode different decisions, leave them apart.
+   - **Dependencies inward.** Fix any import the architecture gate flags by moving code or adding an interface the module owns, never by moving it into `shared/` to dodge the rule.
+   - **Complexity within the lint limit.** Reduce complexity by expressing the logic better (extract a domain concept, replace conditionals with data, separate the decision from the technology), not by mechanically splitting functions. If a function is complex because the rule is complex, make sure scenarios or domain tests exercise its paths (mutation will tell you).
+   - **One style.** Build every part the way the reference module does. Compose instead of inheriting. The exceptions are errors, and a class a framework requires you to extend, such as the test world.
+   - **Names.** Use the vocabulary and naming rules. Rename to match the reference module.
+   - **Remove what isolates nothing.** Delete pass-through layers and interfaces that protect no boundary.
+   - **Less code, same seams.** Run the list in `seams-implement` ("Write the least code") over what was written: delete code no scenario, rule, contract or approved behavior needs, and replace hand-rolled code with what the codebase, the standard library or an existing dependency already does (a dependency only inside an adapter). Never cut a required interface, contract suite, fake, wiring, validation, error handling or security check to shrink the diff.
+4. **Repeat** until the gates command is green. **After three attempts at the same gate, stop.** Bring the last failure, what you tried, and your best guess at the cause.
+
+## Hard rules
+
+- Behavior must not change. The feature file, contract suites and every test expectation stay exactly as they were. You may add tests; you may not weaken or delete them.
+- If a gate cannot pass without changing a test, a threshold or a config, stop and explain. That is a human decision.
+- No disable comments without a written reason, and prefer none.
+
+## Handoff
+
+When the gates command is green, write the "Architecture impact" note of the pull request: what is new or different between the parts, or "None". Never draw the map: a script makes it and puts it above the note. Open the pull request as a draft. When the checks are green and the review is done, mark it ready for review only with the ready command of `AGENTS.md`, which adds the map first. Then move to `seams-review` in a fresh context. Report what you changed and why, and confirm no test expectation changed (show `git diff --stat` on test and feature files). End with one or two lines on what you skipped or did not check.

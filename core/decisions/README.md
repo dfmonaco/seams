@@ -1,0 +1,19 @@
+# Human decision files
+
+Three decisions stay human. Each lives in one file, protected by CODEOWNERS, and the gates enforce it on every change.
+
+| File | Decision | Copied to | Enforced by |
+|---|---|---|---|
+| `fakeable.json` | What may be faked in tests | project root | Conventions gate: only listed interfaces may have a `Fake*` implementation, and every fake runs its contract suite |
+| `journeys.yml` | Which user journeys are critical | project root | Conventions gate: one end-to-end test per journey, no test without a journey |
+| `CODEOWNERS` | Who must approve changes to rules | `.github/CODEOWNERS` | Branch protection with code-owner review |
+| `brief.md` (template in `core/skills/seams-brief/SKILL.md`) | Which modules a new application has, and the order of its use cases | `docs/seams/brief.md` (by `seams-brief`) | No gate: `seams-specify` takes the module and the use case from it |
+| `migration-plan.md` (template in `core/skills/seams-assess/template.md`) | How an existing app is migrated, slice by slice | `docs/seams/migration-plan.md` (by `seams-assess`) | `seams-migrate` refuses slices that are not in the approved plan |
+
+A fourth file joins them. In a new application it is `brief.md`, written by `seams-brief`. In an existing one it is `migration-plan.md`, written by `seams-assess`, and `seams-migrate` only works on slices it lists. The agent proposes either one; the human edits and approves it. Both are protected by the `docs/seams/` CODEOWNERS rule.
+
+Approving each feature file is also a human decision, but it has no list of its own: the `.feature` files are the decision, and CODEOWNERS protects them.
+
+The entries in `fakeable.json` and `journeys.yml` are examples. `seams-init` copies the files and asks you to replace them; an empty list is valid.
+
+`fakeable.schema.json` describes the allowlist format so editors can validate it and the conventions gate can reject malformed entries.
