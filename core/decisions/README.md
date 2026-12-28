@@ -4,7 +4,7 @@ Three decisions stay human. Each lives in one file, protected by CODEOWNERS, and
 
 | File | Decision | Copied to | Enforced by |
 |---|---|---|---|
-| `fakeable.json` | What may be faked in tests | project root | Conventions gate: only listed interfaces may have a `Fake*` implementation, and every fake runs its contract suite |
+| `fakeable.json` | What may be faked in tests | project root | Conventions gate: only listed interfaces may have a `Fake*` implementation, and every fake runs its contract suite. If an AI model answers the need, it must have an eval |
 | `journeys.yml` | Which user journeys are critical | project root | Conventions gate: one end-to-end test per journey, no test without a journey |
 | `CODEOWNERS` | Who must approve changes to rules | `.github/CODEOWNERS` | Branch protection with code-owner review |
 | `brief.md` (template in `core/skills/seams-brief/SKILL.md`) | Which modules a new application has, and the order of its use cases | `docs/seams/brief.md` (by `seams-brief`) | No gate: `seams-specify` takes the module and the use case from it |

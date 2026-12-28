@@ -11,7 +11,7 @@ This file says what each gate checks, in any stack. The stack profile names the 
 | Types | Do the parts fit together? | Any type error, under the strictest practical settings |
 | Lint and format | Is it one style, with no escapes? | A broken rule or format: a disable comment without a reason, a module replaced by a mocking library, a class that extends anything but an error |
 | Architecture | Does every import point the allowed way? | An import that `architecture.md` doesn't allow, or a cycle; in the domain, the interfaces and the use cases, also a built-in that reaches outside, which needs no import. It can't see what a query does |
-| Conventions | Is every set of four files complete? | A missing file or test, a file outside the tree, a fake that isn't in `fakeable.json`, a journey without its end-to-end test |
+| Conventions | Is every set of four files complete? | A missing file or test, a file outside the tree, a fake that isn't in `fakeable.json`, a need that an AI model answers without an eval, a journey without its end-to-end test |
 | Domain and adapter tests | Does each part work on its own? | A failing test, a test that didn't run, or a contract suite that fails on the fake |
 | Use case tests | Does the module do what the spec says? | A step that fails or is missing, or a scenario that didn't run, with the fast wiring |
 | Full wiring | Does it still hold with the real adapters? | A failing scenario or contract suite, against the real providers |

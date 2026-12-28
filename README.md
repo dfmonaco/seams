@@ -124,7 +124,8 @@ You can start without them. Then the agent's instructions say never to merge a p
   "interface": "payments/PaymentGateway",
   "fake": "FakePaymentGateway",
   "reason": "Third-party service we don't own; real calls need network and a Stripe account.",
-  "real": "StripePaymentGateway"
+  "real": "StripePaymentGateway",
+  "aiModel": false
 }
 ```
 
