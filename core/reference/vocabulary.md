@@ -26,6 +26,7 @@ One word per concept. Use these terms in code, specs, tests, commit messages and
 | Slice | A small piece of a plan that leaves the application working. In a brief, one to three use cases that end in something to try, each with its own pull request. In a migration, one use case or one outbound need, moved into a module in one pull request |
 | Feature file | The spec of one use case, written in Gherkin |
 | Contract suite | The spec of one need, run against every adapter, the fake included |
+| Eval | Measures how often an AI model's answers are right, on cases with an expected answer that the human approved |
 | Rule | One business rule, as a sentence, inside a feature file |
 | Scenario | One concrete example of a rule |
 | Step definition | Code that connects a step of a scenario to the inbound interface |

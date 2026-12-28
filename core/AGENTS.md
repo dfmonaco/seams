@@ -13,7 +13,7 @@ Prompts guide; gates decide. This file holds only what is never negotiable. The 
 ## Never
 
 - Edit an approved spec: a feature file or a contract suite. If it looks wrong, stop and ask.
-- Weaken a gate: tool configs, thresholds, `fakeable.json`, `journeys.yml`, contract suites, end-to-end tests, `scripts/gates/`, CI workflows.
+- Weaken a gate: tool configs, thresholds, `fakeable.json`, `journeys.yml`, contract suites, end-to-end tests, the cases and goals in `evals/`, `scripts/gates/`, CI workflows.
 - Change a test expectation to make code pass.
 - Fake anything that is not in `fakeable.json`, or anything inside the module under test. The one exception is the use case behind an inbound adapter test.
 - Write another module's tables.

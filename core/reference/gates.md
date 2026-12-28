@@ -54,6 +54,7 @@ A gate an agent can edit is not a gate. CODEOWNERS requires the owner's approval
 
 - Specs: `**/*.feature` and `**/*.contract.*`
 - End-to-end tests: `tests/e2e/`
+- The evals, with their cases and goals: `evals/`
 - The composition roots for tests: `**/features/support/`
 - The two lists: `fakeable.json` and `journeys.yml`
 - `scripts/gates/`, every tool configuration and `.github/workflows/`

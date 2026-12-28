@@ -15,6 +15,7 @@
 **/*.contract.*                 @OWNER
 **/features/support/            @OWNER
 /tests/e2e/                     @OWNER
+/evals/                         @OWNER
 
 # Human decisions
 /fakeable.json                  @OWNER
