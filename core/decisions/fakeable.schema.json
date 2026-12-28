@@ -20,7 +20,7 @@
           "fake": { "type": "string", "pattern": "^Fake[A-Z][A-Za-z0-9]*$" },
           "reason": { "type": "string", "minLength": 10 },
           "real": { "type": "string", "description": "The production adapter the fake stands in for." },
-          "aiModel": { "type": "boolean", "description": "Does an AI model answer this need? If true, it needs an eval in evals/<need>/." }
+          "aiModel": { "type": "boolean", "description": "Does an AI model answer this need? If true, it needs an eval in evals/<module>/<need>/." }
         }
       }
     }

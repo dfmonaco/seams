@@ -251,10 +251,12 @@ class ConventionsGate(unittest.TestCase):
 
     def test_a_need_that_an_ai_model_answers_has_an_eval(self):
         write_fakeable(self.root, [{**ALLOWED[0], "aiModel": True}])
-        self.assert_fails("needs an eval in evals/payment-gateway/")
-        (self.root / "evals/payment-gateway").mkdir(parents=True)
-        self.assert_fails("needs an eval in evals/payment-gateway/")
-        touch(self.root, "evals/payment-gateway/cases.json")
+        self.assert_fails("needs an eval in evals/payments/payment-gateway/")
+        (self.root / "evals/payments/payment-gateway").mkdir(parents=True)
+        self.assert_fails("needs an eval in evals/payments/payment-gateway/")
+        touch(self.root, "evals/orders/payment-gateway/cases.json")
+        self.assert_fails("needs an eval in evals/payments/payment-gateway/")
+        touch(self.root, "evals/payments/payment-gateway/cases.json")
         code, out = run(self.root)
         self.assertEqual(code, 0, out)
 

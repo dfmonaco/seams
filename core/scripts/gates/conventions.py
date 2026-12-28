@@ -12,7 +12,7 @@ Checks, by file name only:
     named <name>-table holds only a table definition, so it needs neither.
   - Fakes: every fake is listed in fakeable.json, and every entry is well formed.
   - Evals: every entry says if an AI model answers the need. If one does, the need
-    has files in evals/<need>/. This gate never runs them or reads their results.
+    has files in evals/<module>/<need>/. This gate never runs them or reads their results.
   - Journeys: every journey in journeys.yml has one end-to-end test, and every
     end-to-end test belongs to a journey.
   - Names: a file name the templates can't parse (a dot in a name, for example)
@@ -300,7 +300,7 @@ def check_fakes(root, config, t, problems):
         if not isinstance(ai_model, bool):
             problems.append(f"{where}: 'aiModel' must be true or false: does an AI model answer {need}?")
         elif ai_model:
-            folder = f"{config['evals']}/{file_name(need, config['case'])}"
+            folder = f"{config['evals']}/{module}/{file_name(need, config['case'])}"
             if not any(file.is_file() for file in (root / folder).rglob("*")):
                 problems.append(f"{where}: an AI model answers {need}, so it needs an eval in {folder}/")
         allowed.add((module, file_name(fake, config["case"])))
