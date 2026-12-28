@@ -11,7 +11,7 @@ description: Implement an approved spec test-first in a seams project, producing
 **Done when:** scenarios, contract suites and domain tests pass.
 **Never:** edit the spec, fake anything inside the module, or write code before seeing a test fail for the expected reason.
 
-Read first: `AGENTS.md`, `docs/seams/architecture.md`, `docs/seams/testing.md`, and the reference module named in the stack profile (or the most complete module).
+Read first: `AGENTS.md`, `docs/seams/architecture.md`, `docs/seams/testing.md`, and the reference module that `AGENTS.md` names (or the most complete module).
 
 ## Before you start
 
@@ -56,4 +56,4 @@ It never removes what seams requires: the sets of four, the wiring, a failing te
 
 ## Handoff
 
-When everything is green, move to `seams-refine`. Report the files you created, the fakes you used, each eval's result against its goal, and anything you deferred. End with one or two lines on what you didn't check, such as an adapter that hasn't run against its real provider.
+When everything is green, move to `seams-refine`. If this is the project's first module, name it in `AGENTS.md` as the reference module, in place of the example. Report the files you created, the fakes you used, each eval's result against its goal, and anything you deferred. End with one or two lines on what you didn't check, such as an adapter that hasn't run against its real provider.

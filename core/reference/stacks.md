@@ -65,7 +65,7 @@ Setup questions come in two kinds, and both are asked through the migration plan
 | **Standard** | Core, then the profile, then the overlay (`questions` in each manifest, and the core list below) | Every time, same wording, with a recommended default | Secrets for real-dependency runs in CI; TypeScript version; where modules live |
 | **Discovered** | This project's assessment | When the assessment finds something only the human can decide | An overloaded domain term; a schema shared with another app; a rule hidden in SQL |
 
-Each answer is recorded in the plan with the date and one line of reasoning; a decision that changes a recommendation also records why.
+Each answer is recorded in the plan (in a new project, in `docs/seams/setup-decisions.md`) with the date and one line of reasoning; a decision that changes a recommendation also records why.
 
 ### Core standard questions
 
@@ -73,7 +73,7 @@ Each answer is recorded in the plan with the date and one line of reasoning; a d
 |---|---|---|
 | `core.optional-gates` | Run the optional gate (mutation)? | Yes |
 | `core.journeys` | Which critical journeys need an end-to-end test, if the app has a UI? | The main flow, defined in the first slice that touches it, together with its test |
-| `core.real-runs` | May CI call real external services for the full wiring and contract suites (needs secrets, may cost money)? | Yes, on pull requests only. A "no" must name another way to run it (a provider sandbox, a scheduled run, a manual run before each release, recorded in the plan); full wiring is never skipped or run on fakes |
+| `core.real-runs` | May CI call real external services for the full wiring and contract suites (needs secrets, may cost money)? | Yes, on pull requests only. A "no" must name another way to run it (a provider sandbox, a scheduled run, a manual run before each release, recorded with the answer); full wiring is never skipped or run on fakes |
 | `core.owner` | Who owns the decision files (CODEOWNERS)? | The repository owner |
 | `core.agent-identity` | Does the agent act under its own GitHub identity (bot account or GitHub App, non-admin token)? | Yes for teams; for a solo project without one, the agent never merges pull requests that touch protected paths (rule in `AGENTS.md`) |
 | `core.branch-protection` | Enable branch protection (may need a paid plan on private repositories)? | Yes when available; otherwise CODEOWNERS plus review |
@@ -87,6 +87,6 @@ Each answer is recorded in the plan with the date and one line of reasoning; a d
 2. `seams-assess` matches `detect` across `stacks/*/stack.json` and `stacks/*/*/stack.json`, picks the profile and overlay (or records that none fits), and fills the plan's **Stack and gates** table and **Setup decisions** (standard questions from the chosen layers, plus discovered questions).
 3. The human answers and approves the plan.
 4. `seams-init` stage 2 installs exactly the gates in that table, one gate per pull request, applying the answers.
-5. In a new project, `seams-brief` comes between the two stages. Then `seams-init` runs detection and the standard questions itself, or proposes a profile from the brief when the folder is empty, and installs stage 2.
+5. In a new project, `seams-brief` comes between the two stages. Then `seams-init` runs detection and the standard questions itself, or proposes a profile from the brief when the folder is empty, and installs stage 2, all the gates in one pull request.
 
 Until a layer has its `stack.json`, the skills read its README instead and record the gaps as findings for the framework.

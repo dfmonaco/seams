@@ -18,7 +18,7 @@ If you wrote this code in this context, stop: this review needs a fresh context.
 - The diff against the main branch.
 - The approved spec: the feature files and contract suites touched, and the commit that approved them. For a technical piece, the list of behaviors in the pull request's description.
 - `AGENTS.md` and `docs/seams/` (architecture, testing, vocabulary).
-- The reference module, for comparison.
+- The reference module, for comparison. If this change is the project's first module, be stricter with it: every later module copies it.
 
 Do not read beyond what the review needs.
 

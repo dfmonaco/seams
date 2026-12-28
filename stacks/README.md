@@ -15,7 +15,7 @@ One folder per language (`stacks/typescript/`, `stacks/go/`, ...), with framewor
 | Hooks | Pre-commit (seconds) and pre-push (the fast lane) |
 | Architecture map | The `listImports` command in `seams.json`: it takes a project folder and prints its files and imports as JSON. `core/scripts/` draws the map from that, the same in every stack. Plus the ready command, and the line in the pre-push hook that keeps the map up to date |
 | CODEOWNERS additions | The profile's tool config paths, appended to `core/decisions/CODEOWNERS` |
-| Reference module | One small, complete module (payments: process payment) that agents imitate |
+| Reference module | One small, complete module (payments: process payment) that agents read and imitate until the project has its own. It is never copied into a project |
 | Folder mapping | Where modules live, where the entry points are and how files are named (for example Rails' `app/`). The tree inside a module never changes |
 
 ## Gate-to-tool checklist
