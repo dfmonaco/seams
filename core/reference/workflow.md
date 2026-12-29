@@ -1,6 +1,6 @@
 # Workflow
 
-**Split the work by phase, not by agent.** Each phase has one objective and its own instructions. One agent moves through them, and gates decide when a phase is done. Handoffs between agents lose context; phases don't. Review is the one exception: it needs eyes that didn't write the code.
+**Split the work by phase, not by agent.** Each phase has one objective and its own instructions. Gates decide when a phase is done. What one phase leaves for the next is in the files and the commits, never only in a conversation, so nothing is lost when a new session takes over. Review has to start in one: it needs eyes that didn't write the code.
 
 ```
 specify → human approves the spec → implement → refine → verify → review → merge lane → human approves the pull request
@@ -19,6 +19,35 @@ A red gate sends the work back to implement. Review findings send it back to ref
 | Review | Findings, from a fresh context | Each finding is fixed, or dismissed by the human | Edit code, or review its own work |
 
 A phase ends when something proves it is done, not when the agent says so.
+
+## Sessions
+
+A long session fills with things that the next phase doesn't need. So a use case takes three, each with a clear end:
+
+| Session | Phases | Ends when |
+|---|---|---|
+| Specify | Specify | The spec is approved, and committed on a new branch named after the use case |
+| Build | Implement, refine, verify | The draft pull request is open and its checks are green. Keep the session until the merge, because it fixes what the review finds |
+| Review | Review | The human has the list of findings |
+
+A new application also has one session for the brief and one for each stage of `seams-init`. A migration has one for each slice, and one for its review. A spike or a trivial change needs only one, and the human can always ask the agent to go on in the same session.
+
+**Every session ends with the same closing block,** so the human knows what is done, what comes next and when to stop:
+
+````markdown
+**Done:** the spec of `cancel-order` is approved and committed
+**Branch:** `cancel-order`, on this machine
+**Next:** build it, in a new session
+**This session:** you can close it
+
+Paste this in the new session:
+
+```
+Build cancel-order with the seams-implement skill, on the branch cancel-order.
+```
+````
+
+Keep the text to paste that short. If the next session needs an explanation, something is missing in the files: put it there. Only the findings of a review go in the text in full, because no file has them.
 
 ## Three layers
 

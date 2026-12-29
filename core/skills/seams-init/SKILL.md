@@ -30,7 +30,7 @@ Each stage ends in its own commit (or pull request), so the installation can be 
    - `core/skills/*` → `.agents/skills/`, plus one relative link per skill in `.claude/skills/` for Claude Code, which reads only that folder: `ln -s ../../.agents/skills/<name> .claude/skills/<name>`. On Windows, Git needs `core.symlinks` on to make links; if the team can't turn it on, copy the skills to both folders and say in the report that there are two copies to keep equal
    - `core/reference/*` → `docs/seams/`
    If the project already has an `AGENTS.md` or `CLAUDE.md`, merge: keep the project's content, put the seams sections in `AGENTS.md`, and make `CLAUDE.md` import it. Show the merge before writing. Leave the `Commands` table with its `TODO` entries; stage 2 fills it.
-3. **Stop here and hand over** to `seams-brief` in a new project, or to `seams-assess` in an existing application. Report what was installed and that no gates run yet.
+3. **Stop here and hand over** to `seams-brief` in a new project, or to `seams-assess` in an existing application. Report what was installed and that no gates run yet. End the session with the closing block of `docs/seams/workflow.md`.
 
 ## Stage 2: gates
 
@@ -55,3 +55,5 @@ Install one gate at a time, in the order of `docs/seams/gates.md`: the tool, its
 ## Report
 
 For each stage: every file created or changed, every legacy violation a gate relaxed or baselined (also appended to `docs/seams/FINDINGS.md` with the gate that caught it), every merge decision, the commands filled in, every adaptation of the stack profile, and anything skipped and why.
+
+Stage 2 ends with the closing block of `docs/seams/workflow.md` too: next is `seams-specify` for the first use case or, in an existing application, `seams-migrate` for the first slice. This session stays open until its pull requests are merged.
