@@ -29,11 +29,13 @@ Python 3.9+ and the standard library only, so it runs in any CI image. Its tests
 
 The first draws the modules a change touches, with the status of each part (new, changed, removed, untouched) and the dependencies between modules. It compares the file names and imports with the target branch. The second puts the picture in the pull request's description, under "Architecture impact". It informs and never blocks.
 
-An arrow means "depends on". The two sides of a module mirror each other: the inbound adapters are above their use case, and the outbound ones below their interface, the fake last. An adapter's box says only its channel or its technology, because the column says the rest. A use case with nothing above it is called by other modules.
+Each use case the change touches has a map of its own, and an arrow means "depends on". A band holds each group, always in this order: inbound adapters, use case with its domain beside it, outbound interfaces, outbound adapters with the fake last, tables. A group with nothing in it is left out: a use case without inbound adapters is called by other modules, or by nothing yet.
 
-The use cases touch, because one line leaves them all, with an arrow to every outbound interface. The picture doesn't say which one needs which: their code does.
+A map shows only what its use case needs: the interfaces it imports, their adapters and tables, and the domain concepts that it or those parts import. An adapter's box says only its channel or its technology, because its place says the rest.
 
-The use cases are in one row, and so are the outbound interfaces, so the picture gets wider with them. The description shows it wider too, with text of the same size. A module with more than six of either shows only the ones the change touches. The picture is as tall as its parts need, and a phone shrinks it to its screen.
+Below the maps of a module, a line names the other use cases that a changed part also affects, and another the use cases the change doesn't touch. When only a shared part changed, one use case that uses it is drawn. A changed part that no use case uses is named in a line too.
+
+The outbound interfaces are in one row, so the picture gets wider with them. The description shows it wider too, with text of the same size. The picture is as tall as its parts need, and a phone shrinks it to its screen.
 
 ```
 python3 scripts/architecture_map.py --base origin/main      # only draws: writes architecture-map.svg
