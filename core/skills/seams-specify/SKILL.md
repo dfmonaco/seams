@@ -39,24 +39,40 @@ Read first: `docs/seams/specifications.md`, `docs/seams/vocabulary.md`.
 
    If an AI model answers the need, draft its eval too (see `docs/seams/evals.md`): the cases with their expected answers, the goal, and the mistakes that are dangerous. Ask which ones those are.
 7. **Choose the adapters.** For each need, say what answers it: our own table or files, another module, an outside service, the clock or randomness. For each new inbound adapter (a web form, an API, a chat, a queue, a scheduled job), write one plain sentence for each behavior: what it asks for, what it refuses before the use case runs, and what the caller gets for each result. What holds for every inbound adapter is a rule, and goes in the feature file.
-8. **Present the spec for approval,** always with these five headings, in this order, and "None" under an empty one:
-   1. **Offers:** the feature file in full. Say which scenarios to read first: the ones where another behavior was just as reasonable.
-   2. **Needs:** each need by name, with the behaviors of its contract suite in plain words, and never what answers it. If an AI model will answer it, add the cases and the goal of its eval. A need whose contract doesn't change is listed by name only; if it changes, show the behaviors that are new or different.
-   3. **Adapters:** a table of the outbound ones, with what answers each need, its kind, and whether tests use the real thing or a fake. Then the list of each new inbound adapter. If only other modules call the use case, write "None" and which ones.
-   4. **To decide:** only real choices, where another answer is reasonable and would change the result. Number them, each with your recommendation and its reason.
-   5. **Assumed:** what you took for granted, one line each.
+8. **Present the spec for approval.** Copy the layout below exactly: the same summary, headings, order and line under each heading. Only the content changes, and an empty heading says "None".
+   - **Summary:** the use case, its module, its risk column with the reason, and one sentence on what it does.
+   - **Offers:** the rules first, one sentence each, then the feature file in full. Say which scenarios to read first: the ones where another behavior was just as reasonable.
+   - **Needs:** each need by name, with the behaviors of its contract suite in plain words, and never what answers it. If an AI model will answer it, add the cases and the goal of its eval. A need whose contract doesn't change is listed by name only; if it changes, show the behaviors that are new or different.
+   - **Adapters:** the list of each new inbound adapter, or "None" and the modules that call the use case. Then a table with what answers each need, its kind, and whether tests use the real thing or a fake.
+   - **To decide:** only real choices, where another answer is reasonable and would change the result. Each one has your recommendation and its reason.
+   - **Assumed:** what you took for granted, one line each.
 
-   The draft already follows every recommendation and assumption. End by saying so: approving accepts them all, unless the human changes one.
+   The draft already follows every recommendation and assumption, so approving it accepts them all.
 
-   Show no interface, test code or JSON unless the human asks. If the change makes an approved spec shorter, list each check that is lost. When you present a spec again, a part that didn't change takes one line: "Unchanged". Revise until the human says it is approved.
+   Show no interface, test code or JSON unless the human asks. If the change makes an approved spec shorter, list each check that is lost. When you present a spec again, a part that didn't change takes one line, "Unchanged", unless the human asks for the whole spec. Revise until the human says it is approved.
 9. **Commit the approved spec on its own,** before any implementation, so a later edit to it is easy to see. The **Adapters** part goes in the commit message, word for word: its lists have no file until the tests carry their sentences. A new inbound adapter alone has nothing to commit yet, so its list goes in the message of the commit that adds its tests. The pre-commit hook accepts a spec without code; the gates command, which runs before a push, doesn't until the code exists. Leave the inbound interface for later: it tells the gate that the use case has been started. If the spec adds an operation to an interface that already has adapters, the code no longer compiles: add the operation to each adapter, the fake too, with a body that only throws "not built yet", and commit it with the spec. Then stop, unless the human asked you to go on with `seams-implement`.
 
-## Example
+## The layout
 
-A spec as the human sees it:
+The content is short on purpose: a real spec also has a scenario for each need that fails.
 
 ````markdown
-### 1. Offers
+# Spec: cancel order
+
+- **Use case:** `cancel-order`
+- **Module:** `orders`
+- **Risk:** critical logic, because it returns money
+
+A customer cancels an order that hasn't been shipped, and gets the money back.
+
+## 1. Offers
+
+*What the use case does, whoever calls it. The domain and the use case keep these rules.*
+
+1. A shipped order can't be cancelled.
+2. A cancelled order that was paid is refunded.
+
+Read first: "Refund a paid order".
 
 ```gherkin
 @orders
@@ -79,9 +95,20 @@ Feature: Cancel order
       When the customer cancels the order
       Then the cancellation is rejected
       And the order is still shipped
+
+  Rule: A cancelled order that was paid is refunded
+
+    @ORD-42
+    Scenario: Refund a paid order
+      Given a paid order
+      When the customer cancels the order
+      Then the order is cancelled
+      And the customer is refunded
 ```
 
-### 2. Needs
+## 2. Needs
+
+*What the use case asks for, through its outbound interfaces. It doesn't know what answers.*
 
 **Orders**
 - finds an order by its id
@@ -95,7 +122,15 @@ Feature: Cancel order
 - reports an order that was never charged as not charged
 - reports a lost answer as unknown
 
-### 3. Adapters
+## 3. Adapters
+
+*What connects the use case to the outside: who calls it, and what answers each need.*
+
+**Inbound: web page**
+- asks for a reason, which can be left empty
+- refuses a reason of more than 500 characters
+- says that a shipped order can't be cancelled, and how to return it
+- says to try again when the order couldn't be saved
 
 **Outbound**
 
@@ -104,22 +139,18 @@ Feature: Cancel order
 | Orders | Postgres | our own table | real |
 | PaymentGateway | Stripe | outside service | fake |
 
-**Inbound: web page**
-- asks for a reason, which can be left empty
-- refuses a reason of more than 500 characters
-- says that a shipped order can't be cancelled, and how to return it
-- says to try again when the order couldn't be saved
-
-### 4. To decide
+## 4. To decide
 
 1. **Must the customer give a reason?**
-   **Recommended:** no, because people who are forced to answer write anything.
+   - **Recommended:** no, because people who are forced to answer write anything.
 
-### 5. Assumed
+## 5. Assumed
 
 - An order is cancelled whole, never in part.
 
-**If you approve, you accept the recommendation and the assumption above. To change one, tell me which.**
+---
+
+**"Approved" accepts every recommendation and everything assumed.** To change something, name it: "approved, but 1: yes".
 ````
 
 ## Red flags

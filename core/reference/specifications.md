@@ -14,7 +14,7 @@ A module connects to the outside through what it offers and what it needs, and a
 | Written as | A feature file: rules, with a scenario for each | A contract suite for each need | A list of behaviors for each inbound adapter; an outbound one follows the contract suite of its need |
 | Run against | The real use case | Every outbound adapter, the fake included | The inbound adapter, with a fake use case |
 
-The human sees them under five headings, always in this order: **Offers, Needs, Adapters, To decide, Assumed.** One approval covers them all, with every recommendation and assumption that the human doesn't change. The skill `seams-specify` shows an example.
+The human sees them under five headings, always in this order: **Offers, Needs, Adapters, To decide, Assumed.** One approval covers them all, with every recommendation and assumption that the human doesn't change. A short summary comes first. The skill `seams-specify` has the layout, which every spec copies.
 
 **A need never says what answers it.** The use case doesn't know, so the answer can change without touching it. The adapters part says it, with its kind, which decides what tests may use:
 
