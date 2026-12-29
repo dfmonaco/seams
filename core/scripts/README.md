@@ -31,7 +31,7 @@ The first draws the modules a change touches, with the status of each part (new,
 
 Each use case the change touches has a map of its own, and an arrow means "depends on". A band holds each group, always in this order: inbound adapters, use case with its domain beside it, outbound interfaces, outbound adapters with the fake last, tables. A group with nothing in it is left out: a use case without inbound adapters is called by other modules, or by nothing yet.
 
-A map shows only what its use case needs: the interfaces it imports, their adapters and tables, and the domain concepts that it or those parts import. An adapter's box says only its channel or its technology, because its place says the rest.
+A map shows only what its use case needs: its inbound adapters, the interfaces it imports, their adapters and tables, and the domain concepts that any of them imports. An adapter's box says only its channel or its technology, because its place says the rest.
 
 Below the maps of a module, a line names the other use cases that a changed part also affects, and another the use cases the change doesn't touch. When only a shared part changed, one use case that uses it is drawn. A changed part that no use case uses is named in a line too.
 

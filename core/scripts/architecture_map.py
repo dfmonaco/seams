@@ -225,10 +225,12 @@ def use_case_map(module, use_case):
     needs = sorted(b[1] for a, b in links if a == ("use case", use_case) and b[0] == "need")
     adapters = {need: owned_by(module, "outbound adapter", need) for need in needs}
     outbound = [("outbound adapter", name) for names in adapters.values() for name in names]
+    inbound = owned_by(module, "inbound adapter", use_case)
+    in_map = [("use case", use_case), *(("inbound adapter", n) for n in inbound), *(("need", n) for n in needs), *outbound]
     return {
         "use case": use_case,
-        "inbound": owned_by(module, "inbound adapter", use_case),
-        "domain": reached("domain", [("use case", use_case), *(("need", need) for need in needs), *outbound]),
+        "inbound": inbound,
+        "domain": reached("domain", in_map),
         "adapters": adapters,
         "tables": {
             need: reached("outbound adapter", [("outbound adapter", name) for name in names])

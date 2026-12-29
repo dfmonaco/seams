@@ -202,6 +202,11 @@ class Maps(unittest.TestCase):
     def test_a_shared_part_that_changed_alone_is_drawn_in_one_use_case(self):
         self.assertEqual(["cancel-order"], self.drawn({self.TABLE: "changed"}))
 
+    def test_a_concept_that_only_an_inbound_adapter_imports_belongs_to_its_use_case(self):
+        reason = "src/orders/domain/reason.ts"
+        code = (self.CODE[0] | {reason}, self.IMPORTS | {(self.HTTP, reason)})
+        self.assertEqual(["cancel-order"], [m["use case"] for m in self.maps({reason: "changed"}, code, code)[0]])
+
     def test_a_changed_part_that_no_use_case_uses_is_named(self):
         lost = "src/orders/adapters/inbound/http-lost.ts"
         _, lines = self.maps({lost: "new"}, after=(self.CODE[0] | {lost}, self.IMPORTS))
