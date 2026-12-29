@@ -147,6 +147,14 @@ Together, this is what makes a test worth trusting, and who makes sure of it:
 
 Agents multiply; you don't. So seams asks for your attention at two moments, and prepares both for you.
 
+### One use case at a time
+
+In a new project, the brief splits the work into slices, and each slice into use cases. A slice ends in something you can try. **Each use case has one spec, one branch and one pull request**, and normally takes two sessions: in the first you agree on the spec with the agent, and in the second it builds alone.
+
+![The project is a list of slices, in order. One slice is a few use cases that end in something you can try, for example place-order, cancel-order and list-orders. One use case has one spec, one branch and one pull request. Session 1 is the spec, with you: the agent asks and drafts, and you approve the spec. Session 2 is the build, without you: code and tests, gates, review and fixes. On GitHub, the pull request is ready, with its decisions, and you approve and merge. Then open a new session and say Continue for the next use case.](docs/images/one-use-case.svg)
+
+Every session ends by telling you what comes next. Usually, you open a new one and say **"Continue"**: the state of the project is in its files, so you don't have to explain anything.
+
 ### At the start: you approve a spec
 
 **You own what correct means; the agent owns how to build it.** An instruction always leaves gaps, and an agent fills them with plausible guesses. So it interviews you first, and closes the gaps before any code exists:
