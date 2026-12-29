@@ -49,7 +49,7 @@ specify → human approves the spec → implement → refine → verify → revi
 | Implement | skill `seams-implement` | scenarios, contract suites and domain tests pass |
 | Refine | skill `seams-refine` | the gates are green, and no test expectation changed |
 | Verify | the gates command | every fast gate is green |
-| Review | skill `seams-review`, in a fresh context | every finding is fixed, or is a decision in the pull request with its reason |
+| Review | skill `seams-review`, in a fresh context | every finding is fixed, recorded or dismissed (see `docs/seams/workflow.md`, "Is it worth fixing?") |
 
 Scale the workflow to the risk before you start (see `docs/seams/workflow.md`).
 

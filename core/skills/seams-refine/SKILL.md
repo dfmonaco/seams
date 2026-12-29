@@ -43,18 +43,12 @@ When the gates command is green, confirm that no test expectation changed (`git 
 When the checks of the draft are green, get it reviewed without waiting for the human:
 
 1. **Run `seams-review` in a subagent with a clean context.** Give it only the pull request and the skill, with no explanation of your own. Do this for critical logic too. Only if your tool has no subagents, end here instead, with the closing block of `docs/seams/workflow.md`: next is the review, in a new session, and this one stays open for its findings.
-2. **Fix the findings, and answer its questions.** If you disagree with a finding, or it is a question, decide it as `docs/seams/workflow.md` says ("Stop and ask"), and write it under "Decisions" in the pull request. A serious finding that you don't fix always goes first there. Then run the gates command until it is green.
-3. **Get the serious fixes reviewed once more.** A finding is serious when it could lose or expose data, break a rule of the spec or stop the application. Run the review again with another clean context, the same way as in step 1, on those fixes only. Do it once: you fix or decide what it finds, with no third review.
+2. **Give each finding a verdict: fix, record or dismiss,** with the table in `docs/seams/workflow.md` ("Is it worth fixing?"). Expect to dismiss some. A question is decided the same way, with the simplest safe answer, and written under "Decisions" in the pull request. A serious finding that you don't fix always goes first there. Fix the ones to fix, and run the gates command until it is green.
+3. **Get the serious fixes reviewed once more,** if there are any. Run the review again with another clean context, the same way as in step 1, on those fixes only. Do it once: you fix or decide what it finds, with no third review.
 4. **Mark the pull request ready for review** once the gates are green on the last commit, only with the ready command of `AGENTS.md`, which adds the map first.
-5. **Handle the automated review**, if the repository has a reviewer such as Copilot (the setup decisions say so, in `docs/seams/setup-decisions.md` or in the migration plan, or earlier pull requests show it). Wait for its review of the last commit, up to 15 minutes. If none arrives, say so in the pull request's "Review" section and go on. Then give each comment a verdict:
+5. **Handle the automated review**, if the repository has a reviewer such as Copilot (the setup decisions say so, in `docs/seams/setup-decisions.md` or in the migration plan, or earlier pull requests show it). Wait for its review of the last commit, up to 15 minutes. If none arrives, say so in the pull request's "Review" section and go on. Then give each comment a verdict, with the same table as in step 2, and run the gates command after the fixes:
 
-   | Verdict | When | Then |
-   |---|---|---|
-   | **Fix now** | The problem is real and likely, and the fix is worth the complexity it adds | Fix it in this pull request, and run the gates command |
-   | **Record** | Right, but it belongs to a later change | In a migration, add it to the plan or `docs/seams/FINDINGS.md`. In a new project, open an issue |
-   | **Dismiss** | Unlikely, a matter of style, already covered by the scenarios and gates, or the first of a chain of edge cases | Nothing |
-
-   - **Expect to dismiss some.** An automated reviewer doesn't know the spec or the trade-offs. A comment that would change the spec isn't fixed: write it under "Decisions".
+   - **An automated reviewer doesn't know the spec or the trade-offs.** A comment that would change the spec isn't fixed: write it under "Decisions".
    - **Reply on each thread, then resolve it:** the verdict, and the commit that fixes it or the reason. No thread stays open.
    - **Do one round.** If your fixes bring new comments, fix only real bugs, and give the others their verdict.
 6. **When all the checks are green on the last commit, end with the closing block.** Keep it to that block: the pull request is ready, with its link, and no questions. Next is the human: read it, and merge it or ask for a change. After the merge, "Continue" in a new session starts the next use case.

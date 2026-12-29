@@ -33,7 +33,8 @@ marker lines when you edit the description.
 <!--
 - The last commit the reviewer saw, what it broke on purpose and whether a test noticed, and what
   it found that was fixed. If there was no review, say so.
-- If an automated reviewer commented, how many comments were fixed, recorded and dismissed.
+- How many findings, and how many comments of an automated reviewer, were fixed, recorded and
+  dismissed. One line for each finding dismissed, with the reason.
 - The mistakes from the mutation report that no test noticed.
 - If an AI model's answers could change, each eval's result against its goal, before and after.
 - What nobody checked, such as an adapter that hasn't run against its real provider.
