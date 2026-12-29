@@ -31,7 +31,7 @@ A long session fills with things that the next phase doesn't need. So a use case
 
 A new application also has one session for the brief and one for each stage of `seams-init`. A migration has one for each slice. A spike or a trivial change needs only one, and the human can always ask the agent to go on in the same session.
 
-**The build session runs its own review, in a subagent.** A subagent starts with a clean context, and gets only the pull request and the skill `seams-review`. An explanation from the agent that wrote the code would bend its judgment. So the human looks once, at a pull request that is already reviewed. Use a separate session for the review of critical logic, or when the tool has no subagents.
+**The build session runs its own review, in a subagent.** A subagent starts with a clean context, and gets only the pull request and the skill `seams-review`. An explanation from the agent that wrote the code would bend its judgment. So the human looks once, at a pull request that is already reviewed. This includes critical logic. Use a separate session only when the tool has no subagents.
 
 **Every session ends with the same closing block,** so the human knows what is done, what comes next and when to stop:
 
