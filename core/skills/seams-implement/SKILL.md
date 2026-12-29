@@ -49,7 +49,7 @@ The architecture decides which boundaries exist; this list decides how little co
 1. **Does it need to exist?** A scenario, a `Rule:`, a contract suite or an approved behavior must require it.
 2. **Is it already in the codebase?** Reuse the concept that owns it; another module only through an adapter and its index file.
 3. **Does the standard library do it?**
-4. **Does a dependency the project already has do it?** Use it only inside an adapter.
+4. **Does a dependency the project already has do it,** or a library or service that `docs/seams/foundations.md` names? Use it only inside an adapter.
 5. **Can it be one plain expression?** Only if it stays readable.
 6. **Only then** write the minimum that passes the failing test.
 

@@ -72,7 +72,7 @@ Anything that matters moves into a gate as soon as it can be checked. When an ag
 | **Unlikely** | Dismiss it | Fix it if it's cheap, otherwise record it |
 
 - **The fix is smaller than the problem.** If it needs an interface, a table or a mechanism that the spec doesn't have, record it, even when the damage is serious: the human decides at the end if it needs a change of its own.
-- **Some problems aren't the application's job.** A flood of requests is stopped in front of it, for example by a firewall. Record what has to protect it, and write no code.
+- **Some problems aren't the application's job.** A flood of requests is stopped in front of it, for example by a firewall. Write no code. If `docs/seams/foundations.md` already says what protects it, that is the answer; otherwise, record that something has to.
 - **A comment on style, or on something the scenarios and gates already cover, is dismissed.** So is the next edge case of a chain that each fix makes longer.
 - **Record** means one line where it won't be lost. Serious damage goes under "Decisions" in the pull request. The rest goes in an issue or, in a migration, in the plan or `docs/seams/FINDINGS.md`.
 
@@ -120,7 +120,7 @@ Add a boundary early; add an abstraction only when it isolates something. An int
 
 ## New applications
 
-A new application starts with `seams-brief`, once. It interviews the human and writes a short brief with a diagram of the modules and the slices to build them in, for the human to approve. A slice is one to three use cases that end in something to try. Each use case goes through the phases above, with its own spec and pull request.
+A new application starts with `seams-brief`, once. It interviews the human and writes a short brief with a diagram of the modules and the slices to build them in, for the human to approve. Then stage 2 of `seams-init` proposes the foundations, what the application is built on, and installs the gates. A slice is one to three use cases that end in something to try. Each use case goes through the phases above, with its own spec and pull request.
 
 ## Existing applications
 

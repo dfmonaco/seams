@@ -88,6 +88,6 @@ Each answer is recorded in the plan (in a new project, in `docs/seams/setup-deci
 2. `seams-assess` matches `detect` across `stacks/*/stack.json` and `stacks/*/*/stack.json`, picks the profile and overlay (or records that none fits), and fills the plan's **Stack and gates** table and **Setup decisions** (standard questions from the chosen layers, plus discovered questions).
 3. The human answers and approves the plan.
 4. `seams-init` stage 2 installs exactly the gates in that table, one gate per pull request, applying the answers.
-5. In a new project, `seams-brief` comes between the two stages. Then `seams-init` runs detection and the standard questions itself, or proposes a profile from the brief when the folder is empty, and installs stage 2, all the gates in one pull request.
+5. In a new project, `seams-brief` comes between the two stages. Then stage 2 of `seams-init` proposes the foundations, where the human chooses the profile and overlay with the rest of what the application is built on, asks the standard questions, and installs all the gates in one pull request.
 
 Until a layer has its `stack.json`, the skills read its README instead and record the gaps as findings for the framework.

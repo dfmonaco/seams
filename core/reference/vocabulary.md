@@ -23,6 +23,7 @@ One word per concept. Use these terms in code, specs, tests, commit messages and
 |---|---|
 | Spec | The approved, executable description of what a module offers or needs |
 | Brief | A short document about a new application, approved before its first spec: its purpose, its modules and its slices |
+| Foundations | One table, approved after the brief: what a new application is built on, and what a library or a service does for it |
 | Slice | A small piece of a plan that leaves the application working. In a brief, one to three use cases that end in something to try, each with its own pull request. In a migration, one use case or one outbound need, moved into a module in one pull request |
 | Feature file | The spec of one use case, written in Gherkin |
 | Contract suite | The spec of one need, run against every adapter, the fake included |
