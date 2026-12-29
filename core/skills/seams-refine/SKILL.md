@@ -43,7 +43,7 @@ When the gates command is green, write the "Architecture impact" note of the pul
 When the checks of the draft are green, get it reviewed without waiting for the human:
 
 1. **Run `seams-review` in a subagent with a clean context.** Give it only the pull request and the skill, with no explanation of your own. For critical logic, or if your tool has no subagents, end here instead, with the closing block of `docs/seams/workflow.md`: next is the review, in a new session, and this one stays open for its findings.
-2. **Fix the clear findings.** You can't dismiss one. If you disagree with it, or it is a question for the human, leave it in the pull request's "Review" section with your recommendation.
-3. **Get the serious fixes reviewed once more.** A finding is serious when it could lose or expose data, break a rule of the spec or stop the application. Run the review again in a new subagent, on those fixes only. Do it once: what it finds is fixed or left for the human, with no third review.
-4. **Run the gates command and mark the pull request ready for review,** only with the ready command of `AGENTS.md`, which adds the map first.
+2. **Fix the clear findings.** You can't dismiss one. If you disagree with it, or it is a question for the human, leave it in the pull request's "Review" section with your recommendation. Then run the gates command until it is green.
+3. **Get the serious fixes reviewed once more.** A finding is serious when it could lose or expose data, break a rule of the spec or stop the application. Run the review again with another clean context, the same way as in step 1, on those fixes only. Do it once: what it finds is fixed or left for the human, with no third review.
+4. **Mark the pull request ready for review** once the gates are green on the last commit, only with the ready command of `AGENTS.md`, which adds the map first.
 5. **When all its checks are green, end with the closing block.** Next is the human: read the pull request, decide the findings that wait, and merge it. The text to paste, for after the merge, starts the next use case with `seams-specify`.
