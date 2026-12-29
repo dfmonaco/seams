@@ -314,11 +314,11 @@ def draw_module(picture, module, y, users):
             y += 28
         return y
 
-    ways_in, use_cases, domain = of_kind("inbound adapter"), of_kind("use case"), of_kind("domain")
+    inbound, use_cases, domain = of_kind("inbound adapter"), of_kind("use case"), of_kind("domain")
     needs, adapters = of_kind("need"), of_kind("outbound adapter")
 
-    if ways_in:
-        picture.text(LEFT, y + 16, "Ways in", 19, color=SOFT)
+    if inbound:
+        picture.text(LEFT, y + 16, "Inbound adapters", 19, color=SOFT)
         y = column("inbound adapter", y + 24)
         if linked("inbound adapter", "use case"):
             picture.arrow([(LEFT + 250, y - GAP), (LEFT + 250, y + 26)])

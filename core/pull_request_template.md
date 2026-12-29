@@ -1,8 +1,8 @@
 ## What changes
 
 <!--
-One or two sentences, in the words of the spec. Then the approved list of each new way in, word for
-word.
+One or two sentences, in the words of the spec. Then the approved list of each new inbound
+adapter, word for word.
 -->
 
 ## Architecture impact

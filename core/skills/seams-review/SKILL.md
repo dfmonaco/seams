@@ -16,7 +16,7 @@ If you wrote this code in this context, stop: this review needs a fresh context.
 ## Gather
 
 - The diff against the main branch.
-- The approved spec: the feature files and contract suites touched, and the commit that approved them. For a technical piece, and for each way in, the list of behaviors in the pull request's description.
+- The approved spec: the feature files and contract suites touched, and the commit that approved them. For a technical piece, and for each inbound adapter, the list of behaviors in the pull request's description.
 - `AGENTS.md` and `docs/seams/` (architecture, testing, vocabulary).
 - The reference module, for comparison. If this change is the project's first module, be stricter with it: every later module copies it.
 
@@ -26,7 +26,7 @@ Do not read beyond what the review needs.
 
 The gates already prove types, lint, imports, the sets of four, tests and mutation. Do not repeat them. Look for what they cannot judge:
 
-1. **The spec.** Did a feature file or contract suite change after its approval commit? In a migration, did the commit that moves the code edit a characterization test? Each is always a finding. Does the code do what each scenario says, and nothing the scenarios don't? Any behavior with no scenario behind it (for a technical piece or a way in, no sentence of its approved list)?
+1. **The spec.** Did a feature file or contract suite change after its approval commit? In a migration, did the commit that moves the code edit a characterization test? Each is always a finding. Does the code do what each scenario says, and nothing the scenarios don't? Any behavior with no scenario behind it (for a technical piece or an inbound adapter, no sentence of its approved list)?
 2. **Missing edges.** Cases the rules imply but no scenario covers: wrong states, duplicates, concurrency, failure halfway through, idempotency, money units, time zones. These become questions for the human, not new scenarios you write.
 3. **Domain modelling.** Are business rules in the domain, named in the vocabulary? Is a concept missing that would make the rule obvious? Is any rule duplicated?
 4. **Adapters.** Do they only translate, or do they decide? Does a call over a network have a time limit, and is a lost answer kept apart from a refusal? Is any logic left in an entry point?
