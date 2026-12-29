@@ -56,7 +56,7 @@ export const POST = ({ request }) => handleProcessPayment(request);
 
 ## SvelteKit 3
 
-These files were written for SvelteKit 2. One new project has used them with SvelteKit 3.7, with the changes below and no rule loosened. They stay a note until a second project confirms them. SvelteKit 3 still fails the build when browser code imports anything under a `server/` folder.
+These files were written for SvelteKit 2. One new project has used them with SvelteKit 3.7, with the changes below and no rule loosened. They stay a note until a second project confirms them. SvelteKit 3 still fails the build when browser code imports anything under `src/lib/server/`, where the modules live.
 
 | File | Change for SvelteKit 3 |
 |---|---|
