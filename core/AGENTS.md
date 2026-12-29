@@ -66,8 +66,9 @@ When the human asks **"What's next?"**, say it in a line or two and stop. When t
 | What you find | What is next |
 |---|---|
 | The `Commands` table below still says `TODO` | The next stage in the order that `seams-init` gives |
-| An open pull request, ready for review | The human's turn: give the link. If they asked for a change there, make it |
-| A draft pull request, or a branch with unfinished code | Finish it: `seams-implement` until the tests pass, then `seams-refine` to the end |
+| A pull request marked ready, with green checks and no open comment | The human's turn: give the link |
+| A slice of the migration plan that has been started | Finish that slice, with `seams-migrate` |
+| Any other open pull request, or a branch with unfinished code | Finish it: `seams-implement` until the tests pass, then `seams-refine` to the end |
 | A branch with an approved spec and no code | Build it with `seams-implement` |
 | A migration plan with slices left | The next slice, with `seams-migrate` |
 | A brief with use cases that aren't built | The next use case, with `seams-specify` |
