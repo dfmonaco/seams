@@ -148,6 +148,19 @@ class TypeScriptProfile(unittest.TestCase):
                 self.assertNotEqual(status, 0, output)
                 self.assertIn(f"error {rule}: {path}", output)
 
+    def test_the_architecture_gate_rejects_two_modules_that_need_each_other(self):
+        orders = self.project / "src/orders"
+        self.addCleanup(shutil.rmtree, orders)
+        (orders / "adapters/outbound").mkdir(parents=True, exist_ok=True)
+        (orders / "index.ts").write_text("export {};\n")
+        (orders / "adapters/outbound/payments.ts").write_text('import "../../../payments/index.ts";\n')
+        status, output = self.run_in_project("npm", "run", "arch")
+        self.assertEqual(status, 0, output)
+        path = "src/payments/adapters/outbound/orders.ts"
+        status, output = self.run_with_file(path, 'import "../../../orders/index.ts";', "npm", "run", "arch")
+        self.assertNotEqual(status, 0, output)
+        self.assertIn("error no-cycle-between-modules: src/payments", output)
+
     def test_lint_rejects_a_built_in_that_reaches_outside(self):
         path = "src/payments/use-cases/bad.ts"
         text = 'export const bad = () => fetch("https://example.com");'

@@ -10,7 +10,7 @@ This file says what each gate checks, in any stack. The stack profile names the 
 |---|---|---|
 | Types | Do the parts fit together? | Any type error, under the strictest practical settings |
 | Lint and format | Is it one style, with no escapes? | A broken rule or format: a disable comment without a reason, a module replaced by a mocking library, a class that extends anything but an error |
-| Architecture | Does every import point the allowed way? | An import that `architecture.md` doesn't allow, or a cycle; in the domain, the interfaces and the use cases, also a built-in that reaches outside, which needs no import. It can't see what a query does |
+| Architecture | Does every import point the allowed way? | An import that `architecture.md` doesn't allow, or a cycle, between files or between modules; in the domain, the interfaces and the use cases, also a built-in that reaches outside, which needs no import. It can't see what a query does |
 | Conventions | Is every set of four files complete? | A missing file or test, a file outside the tree, a fake that isn't in `fakeable.json`, a need that an AI model answers without an eval, a journey without its end-to-end test |
 | Domain and adapter tests | Does each part work on its own? | A failing test, a test that didn't run, or a contract suite that fails on the fake |
 | Use case tests | Does the module do what the spec says? | A step that fails or is missing, or a scenario that didn't run, with the fast wiring |
@@ -64,7 +64,7 @@ Branch protection on the main branch makes it binding: a pull request and green 
 
 **It takes two identities.** If the agent works under the human's account, GitHub can't tell them apart, and never counts an author as the approver. Give the agent its own account or GitHub App, without admin rights.
 
-**When it can't be enforced** (one shared identity, or a private repository on a free plan), keep CODEOWNERS as the written list and add a rule to `AGENTS.md`: the agent never merges a pull request that touches a protected path. Record it as a known risk.
+**When it can't be enforced** (one shared identity, or a private repository on a free plan), keep CODEOWNERS as the written list and add a rule to `AGENTS.md`: the agent never merges a pull request that touches a protected path, unless the human says to merge that one and its checks are green. Record it as a known risk.
 
 ## How an agent cheats, and what stops it
 

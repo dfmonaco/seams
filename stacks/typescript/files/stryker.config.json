@@ -1,11 +1,12 @@
 {
   "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
-  "_comment": "seams mutation gate: the domain and the use cases, through the domain tests and the scenarios (QuickPickle inside Vitest). Before merge, scripts/gates/mutate-changed.mjs narrows it to the modules that changed. Protected by CODEOWNERS. Not incremental: steps load through setupFiles, which incremental tracking does not see. vitest.related off for the same reason.",
+  "_comment": "seams mutation gate: the domain and the use cases, through the domain tests and the scenarios (QuickPickle inside Vitest). Before merge, scripts/gates/mutate-changed.mjs narrows it to the modules that changed. Protected by CODEOWNERS. Not incremental: steps load through setupFiles, which incremental tracking does not see. vitest.related off for the same reason. .claude/ is left out because the sandbox copy fails on its links to the skills.",
   "testRunner": "vitest",
   "vitest": {
     "related": false
   },
   "mutate": ["src/*/domain/**/*.ts", "src/*/use-cases/**/*.ts", "!src/**/*.test.ts"],
+  "ignorePatterns": ["/.claude/"],
   "thresholds": {
     "high": 90,
     "low": 80,

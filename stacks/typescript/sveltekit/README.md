@@ -53,3 +53,18 @@ export const POST = ({ request }) => handleProcessPayment(request);
 - **Mutation.** Stryker's sandbox skips `.svelte-kit/`; the config re-includes the tsconfig files `tsconfig.json` extends.
 - **End-to-end.** Playwright builds the app and serves the build on port 3000 (`vite preview`, whose default is 4173) on the test database and never reuses a running one (it would use the development database). Add a second `webServer` entry for a worker process.
 - **Monorepo.** If the app lives in a subfolder, configs and scripts stay in it; Git reads hooks from the repository root, so `prepare` becomes `svelte-kit sync && cd .. && husky <app>/.husky || true` and each hook starts with `cd <app>`; CI sets `defaults.run.working-directory` and `cache-dependency-path`; `CODEOWNERS` paths include the subfolder.
+
+## SvelteKit 3
+
+These files were written for SvelteKit 2. One new project has used them with SvelteKit 3.7, with the changes below and no rule loosened. They stay a note until a second project confirms them. SvelteKit 3 still fails the build when browser code imports anything under `src/lib/server/`, where the modules live.
+
+| File | Change for SvelteKit 3 |
+|---|---|
+| `tsconfig.strict.json` | Remove the two `.svelte-kit/` files from `include`: they are no longer generated |
+| `tsconfig.json` (the app's) | Add `tests` to `include`, or the lint gate can't read the end-to-end tests |
+| `eslint.config.js` | Remove `svelteConfig`: the configuration lives in `vite.config.ts`, and there is no `svelte.config.js` |
+| `.dependency-cruiser.aliases.cjs` | Map `#lib` instead of `$lib`, which no longer exists. The new name comes from `imports` in `package.json`, which dependency-cruiser doesn't read |
+| `vitest.config.ts` | Remove the `$lib` alias: Vite reads `imports` by itself |
+| `stryker.config.json` | Remove the three `.svelte-kit/` patterns: those files don't exist |
+
+In any version, `dbmate up` fails while `db/migrations` is empty, so a new project skips it in `db:test:prepare` until the first migration.
