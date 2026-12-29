@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 572" width="880" height="572" role="img" aria-labelledby="title desc">
+<title id="title">From the project to one pull request</title>
+<desc id="desc">The project is a list of slices, in order. One slice is a few use cases that end in something you can try, for example place-order, cancel-order and list-orders. One use case has one spec, one branch and one pull request, in three steps. Session 1 is the spec, with you: the agent asks and drafts, and you approve the spec. Session 2 is the build, without you: code and tests, gates, review and fixes. On GitHub, the pull request is ready, with its decisions, and you approve and merge. You are needed in session 1 and at the pull request. Then open a new session and say Continue for the next use case.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
+.h { font-size: 16px; font-weight: 700; fill: #17232e; }
+.m { font-size: 14px; font-weight: 700; fill: #17232e; }
+.s { font-size: 14px; }
+.c { font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: #344454; }
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#45596b"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#236b3c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#477fc3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a52b32"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a520d"/></marker></defs>
+<rect x="1" y="1" width="878" height="570" rx="12" fill="#ffffff" stroke="#a4b2bd"/>
+<rect x="24" y="24" width="832" height="100" rx="12" fill="#f6f8fa" stroke="#a4b2bd" stroke-width="1.4"/>
+<text class="s" x="440" y="52" text-anchor="middle"><tspan class="h">The project:</tspan> slices, in order</text>
+<rect x="56.0" y="66" width="240" height="44" rx="10" fill="#dce4eb" stroke="#17232e" stroke-width="2.4"/>
+<text class="h" x="176.0" y="93" text-anchor="middle">Slice 1</text>
+<rect x="320.0" y="66" width="240" height="44" rx="10" fill="#ffffff" stroke="#a4b2bd" stroke-width="1.4"/>
+<text class="s" x="440.0" y="93" text-anchor="middle">Slice 2</text>
+<rect x="584.0" y="66" width="240" height="44" rx="10" fill="#ffffff" stroke="#a4b2bd" stroke-width="1.4"/>
+<text class="s" x="704.0" y="93" text-anchor="middle">Slice 3</text>
+<rect x="24" y="160" width="832" height="100" rx="12" fill="#f6f8fa" stroke="#a4b2bd" stroke-width="1.4"/>
+<text class="s" x="440" y="188" text-anchor="middle"><tspan class="h">One slice:</tspan> a few use cases that end in something you can try</text>
+<path d="M176.0 111V158" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="56.0" y="202" width="240" height="44" rx="10" fill="#dce4eb" stroke="#17232e" stroke-width="2.4"/>
+<text class="h" x="176.0" y="229" text-anchor="middle">place-order</text>
+<rect x="320.0" y="202" width="240" height="44" rx="10" fill="#ffffff" stroke="#a4b2bd" stroke-width="1.4"/>
+<text class="s" x="440.0" y="229" text-anchor="middle">cancel-order</text>
+<rect x="584.0" y="202" width="240" height="44" rx="10" fill="#ffffff" stroke="#a4b2bd" stroke-width="1.4"/>
+<text class="s" x="704.0" y="229" text-anchor="middle">list-orders</text>
+<rect x="24" y="296" width="832" height="226" rx="12" fill="#f6f8fa" stroke="#a4b2bd" stroke-width="1.4"/>
+<text class="s" x="440" y="324" text-anchor="middle"><tspan class="h">One use case:</tspan> one spec, one branch, one pull request</text>
+<path d="M176.0 247V294" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<text class="c" x="176" y="356" text-anchor="middle">SESSION 1</text>
+<rect x="56" y="368" width="240" height="84" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="h" x="176.0" y="397.0" text-anchor="middle">The spec, with you</text>
+<text class="s" x="176.0" y="417.0" text-anchor="middle">the agent asks and drafts,</text>
+<text class="s" x="176.0" y="435.0" text-anchor="middle">you approve the spec</text>
+<text class="c" x="440" y="356" text-anchor="middle">SESSION 2</text>
+<rect x="320" y="368" width="240" height="84" rx="10" fill="#ccece7" stroke="#086b63" stroke-width="1.8"/>
+<text class="h" x="440.0" y="397.0" text-anchor="middle">The build, without you</text>
+<text class="s" x="440.0" y="417.0" text-anchor="middle">code and tests, gates,</text>
+<text class="s" x="440.0" y="435.0" text-anchor="middle">review and fixes</text>
+<path d="M297 410H318" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<text class="c" x="704" y="356" text-anchor="middle">ON GITHUB</text>
+<rect x="584" y="368" width="240" height="84" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="h" x="704.0" y="397.0" text-anchor="middle">The pull request</text>
+<text class="s" x="704.0" y="417.0" text-anchor="middle">ready, with its decisions,</text>
+<text class="s" x="704.0" y="435.0" text-anchor="middle">you approve and merge</text>
+<path d="M561 410H582" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
+<text class="m" x="440" y="494" text-anchor="middle">Then open a new session and say “Continue” for the next use case</text>
+<rect x="340" y="538" width="16" height="16" rx="4" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
+<text class="s" x="366" y="551" text-anchor="start">Where you are needed</text>
+</svg>
