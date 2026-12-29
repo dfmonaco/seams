@@ -7,3 +7,9 @@ node_modules/
 /playwright-report/
 /test-results/
 package-lock.json
+# Copied from seams, or approved by the human: never reformatted
+/AGENTS.md
+/CLAUDE.md
+/.agents/
+/.claude/
+/docs/seams/

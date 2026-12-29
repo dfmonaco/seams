@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
-  "_comment": "seams mutation gate: the domain and use cases of each module, through the domain tests and the scenarios (Vitest + QuickPickle). Protected by CODEOWNERS. Modules live in src/lib/server/<module>/; legacy folders have no domain/ or use-cases/. vitest.related is off: scenarios load their steps through setupFiles, which Vitest's related-files lookup does not follow. Not incremental: step and support files load through setupFiles, which Stryker's incremental tracking does not see, so cached results could hide a removed assertion. One worker: scenarios share the test database.",
+  "_comment": "seams mutation gate: the domain and use cases of each module, through the domain tests and the scenarios (Vitest + QuickPickle). Protected by CODEOWNERS. Modules live in src/lib/server/<module>/; legacy folders have no domain/ or use-cases/. vitest.related is off: scenarios load their steps through setupFiles, which Vitest's related-files lookup does not follow. Not incremental: step and support files load through setupFiles, which Stryker's incremental tracking does not see, so cached results could hide a removed assertion. One worker: scenarios share the test database. .claude/ is left out because the sandbox copy fails on its links to the skills.",
   "testRunner": "vitest",
   "mutate": [
     "src/lib/server/*/domain/**/*.ts",
@@ -8,6 +8,7 @@
     "!src/**/*.test.ts"
   ],
   "ignorePatterns": [
+    "/.claude/",
     "!.svelte-kit/tsconfig.json",
     "!.svelte-kit/ambient.d.ts",
     "!.svelte-kit/non-ambient.d.ts"

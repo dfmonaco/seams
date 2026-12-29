@@ -4,3 +4,9 @@ node_modules/
 /.stryker-tmp/
 /playwright-report/
 /test-results/
+# Copied from seams, or approved by the human: never reformatted
+/AGENTS.md
+/CLAUDE.md
+/.agents/
+/.claude/
+/docs/seams/
