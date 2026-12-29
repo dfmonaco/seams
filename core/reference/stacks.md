@@ -77,6 +77,7 @@ Each answer is recorded in the plan (in a new project, in `docs/seams/setup-deci
 | `core.owner` | Who owns the decision files (CODEOWNERS)? | The repository owner |
 | `core.agent-identity` | Does the agent act under its own GitHub identity (bot account or GitHub App, non-admin token)? | Yes for teams; for a solo project without one, the agent never merges a pull request that touches protected paths, unless the human says to merge that one (rule in `AGENTS.md`) |
 | `core.branch-protection` | Enable branch protection (may need a paid plan on private repositories)? | Yes when available; otherwise CODEOWNERS plus review |
+| `core.automated-review` | Does an automated reviewer, such as Copilot, comment on the pull requests? | No, unless one is already on. With one, the agent handles its comments before it asks the human to look |
 | `core.hooks` | Keep both local hooks, pre-commit and pre-push? | Yes. Drop one only if it is too slow to live with; the CI server repeats it anyway |
 | `core.frozen` (existing apps) | Is anything shared with other consumers frozen (schema, API contract, packages)? | Not frozen; changes for domain or boundary reasons only |
 | `core.legacy` (existing apps) | For each gate legacy code fails: relax the rule for legacy, baseline the violations, or fix them first? | Relax or baseline, with counts; never loosen for modules |

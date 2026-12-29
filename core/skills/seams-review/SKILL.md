@@ -20,7 +20,7 @@ If you wrote this code in this context, stop: this review needs a fresh context.
 - `AGENTS.md` and `docs/seams/` (architecture, testing, vocabulary).
 - The reference module, for comparison. If this change is the project's first module, be stricter with it: every later module copies it.
 
-Do not read beyond what the review needs.
+Do not read beyond what the review needs. Comments from an automated reviewer aren't part of it: the session that built the change handles them (see `seams-refine`).
 
 ## What to check
 
@@ -45,18 +45,6 @@ The gates already prove types, lint, imports, the sets of four, tests and mutati
 If the pull request has an "Architecture impact" note, check it against the diff: every new module, public interface, need, adapter and dependency between modules is in it, and nothing else. A missing or wrong line is a finding.
 
 If the pull request is already marked ready for review, run `python3 scripts/publish_architecture_map.py --check` from the project's folder. A map that is missing or of an older commit is a finding too.
-
-## Automated review comments
-
-When the pull request also gets comments from an automated reviewer (Copilot or similar), triage every one, once, before merging:
-
-| Verdict | When | Then |
-|---|---|---|
-| **Fix now** | A bug, a gate that can be bypassed, a contradiction between documents, a slice that cannot be executed as written | Fix it in this pull request |
-| **Record** | Right, but it belongs to a later slice or gate | In a migration, add it to the plan or `docs/seams/FINDINGS.md`. In a new project, open an issue in the repository |
-| **Dismiss** | Speculative edge cases, style preferences, anything the scenarios and gates already cover | One line saying why |
-
-Reply on each comment thread with the verdict and, for fixes, the commit. Do not chase new edge cases the comments only hint at: those are questions for the human.
 
 ## Output
 

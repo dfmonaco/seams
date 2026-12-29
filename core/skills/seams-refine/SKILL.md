@@ -46,4 +46,15 @@ When the checks of the draft are green, get it reviewed without waiting for the 
 2. **Fix the clear findings.** You can't dismiss one. If you disagree with it, or it is a question for the human, leave it in the pull request's "Review" section with your recommendation. Then run the gates command until it is green.
 3. **Get the serious fixes reviewed once more.** A finding is serious when it could lose or expose data, break a rule of the spec or stop the application. Run the review again with another clean context, the same way as in step 1, on those fixes only. Do it once: what it finds is fixed or left for the human, with no third review.
 4. **Mark the pull request ready for review** once the gates are green on the last commit, only with the ready command of `AGENTS.md`, which adds the map first.
-5. **When all its checks are green, end with the closing block.** Next is the human: read the pull request, decide the findings that wait, and merge it. The text to paste, for after the merge, starts the next use case with `seams-specify`.
+5. **Handle the automated review**, if the repository has a reviewer such as Copilot (`docs/seams/setup-decisions.md` says so, or earlier pull requests show it). Wait for its review of the last commit, up to 15 minutes. If none arrives, say so in the pull request's "Review" section and go on. Then give each comment a verdict:
+
+   | Verdict | When | Then |
+   |---|---|---|
+   | **Fix now** | The problem is real and likely, and the fix is worth the complexity it adds | Fix it in this pull request, and run the gates command |
+   | **Record** | Right, but it belongs to a later change | In a migration, add it to the plan or `docs/seams/FINDINGS.md`. In a new project, open an issue |
+   | **Dismiss** | Unlikely, a matter of style, already covered by the scenarios and gates, or the first of a chain of edge cases | Nothing |
+
+   - **You decide, without asking the human.** An automated reviewer doesn't know the spec or the trade-offs, so many of its comments aren't worth a change. That is why you can dismiss these, but not a finding of `seams-review`. Only a comment that would change the spec, or that is a reason to stop and ask in `AGENTS.md`, waits for the human, with your recommendation.
+   - **Reply on each thread, then resolve it:** the verdict, and the commit that fixes it or the reason. Only the ones that wait for the human stay open.
+   - **Do one round.** If your fixes bring new comments, fix only real bugs, and give the others their verdict.
+6. **When all the checks are green on the last commit, end with the closing block.** Next is the human: read the pull request, decide what waits for them, and merge it. The text to paste, for after the merge, starts the next use case with `seams-specify`.
