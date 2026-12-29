@@ -35,20 +35,14 @@ A new application also has one session for the brief and one for each stage of `
 
 **Every session ends with the same closing block,** so the human knows what is done, what comes next and when to stop:
 
-````markdown
+```markdown
 **Done:** the spec of `cancel-order` is approved and committed
 **Branch:** `cancel-order`, on this machine
-**Next:** build it, in a new session
+**Next:** build it. Open a new session and say "Continue"
 **This session:** you can close it
-
-Paste this in the new session:
-
 ```
-Build cancel-order with the seams-implement skill, on the branch cancel-order.
-```
-````
 
-Keep the text to paste that short. If the next session needs an explanation, something is missing in the files: put it there. Only the findings of a review in its own session go in the text in full, because no file has them.
+"Continue" is enough, because the new session finds the next step in the files and the branches, with the table "What's next" of `AGENTS.md`. If it needs an explanation, something is missing in the files: put it there. A review in its own session is the exception: the block ends with a text to paste, to ask for the review and then to bring back its findings in full, because no file has them.
 
 ## Three layers
 

@@ -59,6 +59,23 @@ A new project starts with a brief: `seams-brief` proposes the modules and the sl
 
 Existing code is migrated, never rewritten: `seams-assess` writes a migration plan for the human to approve, then `seams-migrate` moves one slice per run (see `docs/seams/migration.md`).
 
+## What's next
+
+When the human asks **"What's next?"**, say it in a line or two and stop. When they say **"Continue"**, say it in one line and start. Look at the open pull requests and at every branch, on this machine and on the server: an approved spec waits on a branch that was never pushed. The first row that matches wins:
+
+| What you find | What is next |
+|---|---|
+| The `Commands` table below still says `TODO` | The next stage in the order that `seams-init` gives |
+| A pull request marked ready, with green checks and no open comment | The human's turn: give the link |
+| A slice of the migration plan that has been started | Finish that slice, with `seams-migrate` |
+| Any other open pull request, or a branch with unfinished code | Finish it: `seams-implement` until the tests pass, then `seams-refine` to the end |
+| A branch with an approved spec and no code | Build it with `seams-implement` |
+| A migration plan with slices left | The next slice, with `seams-migrate` |
+| A brief with use cases that aren't built | The next use case, with `seams-specify` |
+| None of these | Say that everything planned is built, and ask what they want |
+
+If a branch has uncommitted changes, another session may be working there. Say so, and don't take it over until the human confirms.
+
 ## Commands
 
 <!-- Filled in by seams-init from the stack profile. -->
