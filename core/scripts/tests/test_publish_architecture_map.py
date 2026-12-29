@@ -50,6 +50,13 @@ class WithSize(unittest.TestCase):
         self.assertIn("![mine](https://a)", sized)
         self.assertIn('<img width="480" alt="The map" src="https://b">', sized)
 
+    def test_a_wider_map_is_shown_wider(self):
+        self.assertIn('<img width="754"', with_size(block_for("![The map](https://b)", "abc", "c1", 754)))
+
+    def test_a_map_from_before_the_width_was_saved_still_gets_one(self):
+        old = block_for("![The map](https://b)", "abc", "c1").replace("c1 480 -->", "c1 -->")
+        self.assertIn('<img width="480"', with_size(old))
+
     def test_quotes_stay_inside_the_text_and_markdown_starts_again_after_the_image(self):
         sized = with_size(block_for('![A "b" map](https://b)', "abc", "c1"))
         self.assertIn('alt="A &quot;b&quot; map"', sized)

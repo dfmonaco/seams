@@ -120,6 +120,25 @@ class Draw(unittest.TestCase):
         for text in ("orders", "place-order", "payment-gateway", "in-process", "new → payments", "orders → payments"):
             self.assertIn(f">{text}<", svg)
 
+    def with_interfaces(self, count):
+        needs = [f"src/orders/interfaces/outbound/need-{i}.ts" for i in range(count)]
+        adapters = [f"src/orders/adapters/outbound/{kind}-need-{i}.ts" for i in range(count) for kind in ("fake", "real")]
+        imports = {(PLACE_ORDER, need) for need in needs}
+        files = {PLACE_ORDER, *needs, *adapters}
+        return draw(build_map(DEFAULTS, {path: "new" for path in files}, (set(), set()), (files, imports)))
+
+    def test_every_interface_has_an_arrow_from_the_use_cases_and_one_from_its_adapters(self):
+        self.assertEqual(2 * 5, self.with_interfaces(5).count("marker-end"))
+
+    def test_the_real_adapter_is_above_the_fake(self):
+        svg = self.with_interfaces(1)
+        self.assertLess(svg.index(">real<"), svg.index(">fake<"))
+
+    def test_the_picture_gets_wider_only_after_three_interfaces(self):
+        one, three, five = (int(self.with_interfaces(n).split('width="')[1].split('"')[0]) for n in (1, 3, 5))
+        self.assertEqual(one, three)
+        self.assertGreater(five, three)
+
     def test_a_long_name_is_cut_instead_of_leaving_its_box(self):
         name = "a-very-long-name-" * 6
         path = f"src/orders/use-cases/{name[:-1]}.ts"

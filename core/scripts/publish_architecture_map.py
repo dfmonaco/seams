@@ -31,10 +31,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from architecture_map import git, map_of  # noqa: E402
 
 HEADING = "## Architecture impact"
-WIDTH = 480  # GitHub shows an image as wide as the page unless the description says otherwise
+LEAST_WIDTH = 480  # GitHub shows an image as wide as the page unless the description says otherwise
 END = "<!-- architecture-map:end -->"
 BLOCK = re.compile(
-    r"<!-- architecture-map:start (?P<picture>\w+) (?P<commit>\w+) -->\r?\n(?P<content>.*?)\r?\n" + re.escape(END),
+    r"<!-- architecture-map:start (?P<picture>\w+) (?P<commit>\w+)(?: (?P<width>\d+))? -->\r?\n(?P<content>.*?)\r?\n" + re.escape(END),
     re.DOTALL,
 )
 BROWSERS = [
@@ -51,9 +51,9 @@ def fail(message):
     sys.exit(f"architecture map: {message}")
 
 
-def block_for(content, picture, commit):
-    """The lines this script owns. The first marker says which picture it is, and of which commit."""
-    return f"<!-- architecture-map:start {picture} {commit} -->\n{content}\n{END}"
+def block_for(content, picture, commit, width=LEAST_WIDTH):
+    """The lines this script owns. The first marker says which picture it is, of which commit, and how wide to show it."""
+    return f"<!-- architecture-map:start {picture} {commit} {width} -->\n{content}\n{END}"
 
 
 def with_block(body, block):
@@ -68,6 +68,10 @@ def with_block(body, block):
     return f"{body}\n\n{section}" if body.strip() else section
 
 
+def size_of(svg):
+    return [int(number) for number in re.search(r'width="(\d+)" height="(\d+)', svg).groups()]
+
+
 def to_png(svg, png):
     names = [os.environ.get("CHROME"), *BROWSERS]
     browser = next((found for name in names if name and (found := shutil.which(name))), None)
@@ -75,7 +79,7 @@ def to_png(svg, png):
         fail("Chrome not found (set CHROME to its path)")
     source = png.with_suffix(".svg")
     source.write_text(svg, encoding="utf-8")
-    width, height = re.search(r'width="(\d+)" height="(\d+)', svg).groups()
+    width, height = size_of(svg)
     options = ["--headless", "--hide-scrollbars", "--force-device-scale-factor=2"]
     options += [f"--user-data-dir={png.parent / 'browser'}", f"--window-size={width},{height}"]
     if hasattr(os, "geteuid") and os.geteuid() == 0:
@@ -88,11 +92,14 @@ def to_png(svg, png):
 def with_size(body):
     """The description with the map as an HTML image, which can say how wide to show it."""
 
-    def tag(image):  # the empty line after it lets Markdown start again
-        return f'<img width="{WIDTH}" alt="{escape(image["alt"])}" src="{escape(image["address"])}">\n'
+    def sized(block):
+        def tag(image):  # the empty line after it lets Markdown start again
+            alt, address = escape(image["alt"]), escape(image["address"])
+            return f'<img width="{block["width"] or LEAST_WIDTH}" alt="{alt}" src="{address}">\n'
 
-    image = r"!\[(?P<alt>[^\]]*)\]\((?P<address>[^)\s]+)\)"
-    return BLOCK.sub(lambda block: re.sub(image, tag, block[0]), body, count=1)
+        return re.sub(r"!\[(?P<alt>[^\]]*)\]\((?P<address>[^)\s]+)\)", tag, block[0])
+
+    return BLOCK.sub(sized, body, count=1)
 
 
 def edit_description(command, body):
@@ -122,6 +129,7 @@ def refresh(root, request, commit):
     drawn = map_of(root, "FETCH_HEAD")
     svg, description = drawn or ("", "")
     picture = hashlib.sha256(svg.encode()).hexdigest()[:12]
+    width = size_of(svg)[0] * 2 // 3 if svg else LEAST_WIDTH  # the same text size in every map
     number = str(request["number"])
     with tempfile.TemporaryDirectory() as folder:
         edit = ["gh", "pr", "edit", number, "--body-file", "-"]
@@ -134,7 +142,7 @@ def refresh(root, request, commit):
             edit += ["--attach", str(png)]  # gh uploads it and points the description at the upload
         else:
             content = "No application code changed, so there is no map."
-        body = with_block(request["body"], block_for(content, picture, commit))
+        body = with_block(request["body"], block_for(content, picture, commit, width))
         edit_description(edit, body if "--attach" in edit else with_size(body))
         if "--attach" in edit:  # gh only finds pictures in Markdown, which has no way to say the size
             view = ["gh", "pr", "view", number, "--json", "body"]
