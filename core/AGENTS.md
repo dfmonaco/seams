@@ -31,9 +31,11 @@ Prompts guide; gates decide. This file holds only what is never negotiable. The 
 
 | When | Bring the human |
 |---|---|
-| The spec looks wrong or ambiguous | The scenario or contract test, why it looks wrong, and a rewrite to approve |
+| The spec looks wrong: it contradicts itself, or can't be built as written | The scenario or contract test, why it looks wrong, and a rewrite to approve |
 | The change stops being local: a shared rule, a migration, a security change, another module's inside, anything outside the edit scope | What you would change outside your scope, and why |
 | Three attempts, and the same gate is still red | The last failure, what you tried, and your best guess at the cause |
+
+Once the spec is approved, nothing else stops the work. Decide it yourself: the simplest safe option that respects the spec, written down under "Decisions" in the pull request.
 
 ## Workflow
 
@@ -47,7 +49,7 @@ specify → human approves the spec → implement → refine → verify → revi
 | Implement | skill `seams-implement` | scenarios, contract suites and domain tests pass |
 | Refine | skill `seams-refine` | the gates are green, and no test expectation changed |
 | Verify | the gates command | every fast gate is green |
-| Review | skill `seams-review`, in a fresh context | every finding is fixed, or waits for the human in the pull request |
+| Review | skill `seams-review`, in a fresh context | every finding is fixed, or is a decision in the pull request with its reason |
 
 Scale the workflow to the risk before you start (see `docs/seams/workflow.md`).
 

@@ -38,8 +38,9 @@ A technical piece with a list of behaviors has no feature file, so it skips step
 
 - If a test fails for another reason than the expected one (an import, a typo), fix that first and see the real red.
 - If the spec can't be implemented as written, stop. Bring the scenario or contract test, why it looks wrong, and a rewrite to approve.
+- If the spec doesn't cover a case, don't ask. Decide it as `docs/seams/workflow.md` says ("Stop and ask"), and note it for the pull request.
 - **After three attempts at the same failing test or gate, stop.** Bring the last failure, what you tried, and your best guess at the cause.
-- Imitate the reference module's structure, names and error handling. If you need a pattern it doesn't show, say so.
+- Imitate the reference module's structure, names and error handling. A pattern it doesn't show is a decision to note.
 
 ## Write the least code
 
@@ -56,4 +57,4 @@ It never removes what seams requires: the sets of four, the wiring, a failing te
 
 ## Handoff
 
-When everything is green, go on with `seams-refine` in the same session. If this is the project's first module, name it in `AGENTS.md` as the reference module, in place of the example. Report the files you created, the fakes you used, each eval's result against its goal, and anything you deferred. End with one or two lines on what you didn't check, such as an adapter that hasn't run against its real provider.
+When everything is green, go on with `seams-refine` in the same session. If this is the project's first module, name it in `AGENTS.md` as the reference module, in place of the example. Keep for the pull request's description: each decision you made, each eval's result against its goal, anything you deferred, and what you didn't check, such as an adapter that hasn't run against its real provider.

@@ -165,11 +165,11 @@ Read it with three questions:
 
 ### In between: the agent works alone, and stops for three reasons
 
-- **The spec looks wrong**, or misses something.
+- **The spec looks wrong**, or can't be built as written.
 - **The change grows** beyond what you agreed: another module, a migration, security.
 - **The same gate is still red** after three attempts.
 
-**An approved spec can still miss something.** So when the gates are green, an agent that didn't write the code reviews it and looks for what they can't see. If the spec has to change, you decide.
+**An approved spec can still miss something.** So when the gates are green, an agent that didn't write the code reviews it and looks for what they can't see. When the spec doesn't cover a case, the agent doesn't interrupt you: it takes the simplest safe option, and tells you at the end.
 
 ### At the end: you review the shape of the change
 
@@ -177,7 +177,7 @@ The gates already checked the lines. What they can't judge is the design, so the
 
 ![The architecture map of an example pull request, with four questions it answers. Did it change what a module offers? Yes, its index file changed. What did it add? One use case and one table definition. Do modules have a new connection? None. What did it remove? Two old files.](docs/images/review.svg)
 
-A script draws the map from the code, never the agent, so you can compare it with what the agent says it did. The description also lists **what needs your eyes**, such as a migration, and **what was not checked**.
+A script draws the map from the code, never the agent, so you can compare it with what the agent says it did. The description also lists **every decision the agent made alone**, with its reason and the riskiest first, and **what was not checked**. Merging approves them, or you ask for a change.
 
 ## No single check is enough
 
