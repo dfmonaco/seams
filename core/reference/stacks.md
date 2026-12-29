@@ -75,7 +75,7 @@ Each answer is recorded in the plan (in a new project, in `docs/seams/setup-deci
 | `core.journeys` | Which critical journeys need an end-to-end test, if the app has a UI? | The main flow, defined in the first slice that touches it, together with its test |
 | `core.real-runs` | May CI call real external services for the full wiring and contract suites (needs secrets, may cost money)? | Yes, on pull requests only. A "no" must name another way to run it (a provider sandbox, a scheduled run, a manual run before each release, recorded with the answer); full wiring is never skipped or run on fakes |
 | `core.owner` | Who owns the decision files (CODEOWNERS)? | The repository owner |
-| `core.agent-identity` | Does the agent act under its own GitHub identity (bot account or GitHub App, non-admin token)? | Yes for teams; for a solo project without one, the agent never merges pull requests that touch protected paths (rule in `AGENTS.md`) |
+| `core.agent-identity` | Does the agent act under its own GitHub identity (bot account or GitHub App, non-admin token)? | Yes for teams; for a solo project without one, the agent never merges a pull request that touches protected paths, unless the human says to merge that one (rule in `AGENTS.md`) |
 | `core.branch-protection` | Enable branch protection (may need a paid plan on private repositories)? | Yes when available; otherwise CODEOWNERS plus review |
 | `core.hooks` | Keep both local hooks, pre-commit and pre-push? | Yes. Drop one only if it is too slow to live with; the CI server repeats it anyway |
 | `core.frozen` (existing apps) | Is anything shared with other consumers frozen (schema, API contract, packages)? | Not frozen; changes for domain or boundary reasons only |
