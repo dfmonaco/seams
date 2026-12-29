@@ -92,7 +92,7 @@ Context, change and blast radius are independent: a one-line change to a shared 
 
 The gates already checked the lines. A new module, a new public interface or a new dependency between modules is what needs the human's attention. So every pull request carries a short note on its architecture impact, written by the agent, and a map generated from the imports, never drawn by the agent. The human compares the two.
 
-Both are in the description before the human is asked to look. The agent opens the pull request as a draft. When the fast lane is green and the review is done, one command draws the map, puts it in the description and marks the pull request ready for review, which starts the merge lane. If the repository has an automated reviewer, such as Copilot, the agent also handles its comments: it fixes the ones worth it, and answers and resolves all of them. The human is asked to look only then, with the merge lane green too. After that, the pre-push hook keeps the map up to date.
+Both are in the description before the human is asked to look. The agent opens the pull request as a draft. When the fast lane is green and the review is done, one command draws the map, puts it in the description and marks the pull request ready for review, which starts the merge lane. If the repository has an automated reviewer, such as Copilot, the agent also handles its comments: it fixes the ones worth it, and answers and resolves all of them, except those that need the human's decision. The human is asked to look only then, with the merge lane green too. After that, the pre-push hook keeps the map up to date.
 
 ## Parallel work
 

@@ -46,7 +46,7 @@ When the checks of the draft are green, get it reviewed without waiting for the 
 2. **Fix the clear findings.** You can't dismiss one. If you disagree with it, or it is a question for the human, leave it in the pull request's "Review" section with your recommendation. Then run the gates command until it is green.
 3. **Get the serious fixes reviewed once more.** A finding is serious when it could lose or expose data, break a rule of the spec or stop the application. Run the review again with another clean context, the same way as in step 1, on those fixes only. Do it once: what it finds is fixed or left for the human, with no third review.
 4. **Mark the pull request ready for review** once the gates are green on the last commit, only with the ready command of `AGENTS.md`, which adds the map first.
-5. **Handle the automated review**, if the repository has a reviewer such as Copilot (`docs/seams/setup-decisions.md` says so, or earlier pull requests show it). Wait for its review of the last commit, up to 15 minutes. If none arrives, say so in the pull request's "Review" section and go on. Then give each comment a verdict:
+5. **Handle the automated review**, if the repository has a reviewer such as Copilot (the setup decisions say so, in `docs/seams/setup-decisions.md` or in the migration plan, or earlier pull requests show it). Wait for its review of the last commit, up to 15 minutes. If none arrives, say so in the pull request's "Review" section and go on. Then give each comment a verdict:
 
    | Verdict | When | Then |
    |---|---|---|
