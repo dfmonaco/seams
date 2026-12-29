@@ -16,7 +16,7 @@ A red gate sends the work back to implement. Review findings send it back to ref
 | Implement | The missing files of each set of four, test first | Scenarios, contract suites and domain tests pass | Edit the spec, or fake anything inside the module |
 | Refine | Better design, same behavior | The gates are green, and no test expectation changed | Change behavior, or a test to fit the code |
 | Verify | The gates command | Every fast gate is green | Skip a check |
-| Review | Findings, from a fresh context | Each finding is fixed, or is a decision in the pull request with its reason | Edit code, or review its own work |
+| Review | Findings, from a fresh context | Each finding is fixed, recorded or dismissed | Edit code, or review its own work |
 
 A phase ends when something proves it is done, not when the agent says so.
 
@@ -58,9 +58,23 @@ Anything that matters moves into a gate as soon as it can be checked. When an ag
 
 **The human is there at the beginning, with the spec, and at the end, with a pull request that is ready.** In between, three things, and only three, bring the agent back: the spec looks wrong, the change stops being local, or the same gate is still red after three attempts. `AGENTS.md` says what to bring for each.
 
-**The agent decides everything else.** A case the spec doesn't cover, a finding it disagrees with and a comment of an automated reviewer are decisions, not questions. It takes the option it would recommend: the simplest safe one that respects the approved spec. Safe means that nothing is lost, exposed or guessed. If the spec itself has a weak point, the agent keeps to it and says so.
+**The agent decides everything else.** A case the spec doesn't cover, a finding of the review and a comment of an automated reviewer are decisions, not questions. It takes the option it would recommend: the simplest safe one that respects the approved spec. Safe means that nothing is lost, exposed or guessed. If the spec itself has a weak point, the agent keeps to it and says so.
 
 **Every decision is in the pull request, under "Decisions":** what was decided, why, and the option left out. The human approves them all by merging, or asks for a change.
+
+## Is it worth fixing?
+
+**Not every real problem deserves code.** Each finding of the review and each comment of an automated reviewer gets one verdict: fix, record or dismiss. Judge it in this application, at its size, with two questions: how likely is it, and what damage does it do? Damage is serious when it loses or exposes data, breaks a rule of the spec or stops the application.
+
+| | Small damage | Serious damage |
+|---|---|---|
+| **Likely** | Fix it if it's cheap, otherwise record it | Fix it |
+| **Unlikely** | Dismiss it | Fix it if it's cheap, otherwise record it |
+
+- **The fix is smaller than the problem.** If it needs an interface, a table or a mechanism that the spec doesn't have, record it, even when the damage is serious: the human decides at the end if it needs a change of its own.
+- **Some problems aren't the application's job.** A flood of requests is stopped in front of it, for example by a firewall. Record what has to protect it, and write no code.
+- **A comment on style, or on something the scenarios and gates already cover, is dismissed.** So is the next edge case of a chain that each fix makes longer.
+- **Record** means one line where it won't be lost. Serious damage goes under "Decisions" in the pull request. The rest goes in an issue or, in a migration, in the plan or `docs/seams/FINDINGS.md`.
 
 ## Scale it to the risk
 

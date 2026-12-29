@@ -8,7 +8,7 @@ description: Independent review of a seams change in a fresh context, producing 
 **Purpose:** independent judgment where gates cannot decide.
 **Input:** the diff, the spec and the constitution, in a fresh context.
 **Output:** a list of findings.
-**Done when:** every finding is fixed in Refine, or is a decision in the pull request with its reason.
+**Done when:** every finding is fixed in Refine, recorded or dismissed.
 **Never:** edit the code under review, or review work written in the same context.
 
 If you wrote this code in this context, stop: this review needs a fresh context. Run it in a subagent, and give it only the pull request and this skill. Only if your tool has no subagents, ask the human to run it in a new session.
@@ -27,7 +27,7 @@ Do not read beyond what the review needs. Comments from an automated reviewer ar
 The gates already prove types, lint, imports, the sets of four, tests and mutation. Do not repeat them. Look for what they cannot judge:
 
 1. **The spec.** Did a feature file or contract suite change after its approval commit? In a migration, did the commit that moves the code edit a characterization test? Each is always a finding. Does the code do what each scenario says, and nothing the scenarios don't? Any behavior with no scenario behind it (for a technical piece or an inbound adapter, no sentence of its approved list)?
-2. **Missing edges.** Cases the rules imply but no scenario covers: wrong states, duplicates, concurrency, failure halfway through, idempotency, money units, time zones. These become questions with the answer you recommend, not new scenarios you write.
+2. **Missing edges.** Cases the rules imply but no scenario covers: wrong states, duplicates, concurrency, failure halfway through, idempotency, money units, time zones. These become questions with the answer you recommend, not new scenarios you write. Stop at the ones that could happen in this application, at its size.
 3. **Domain modelling.** Are business rules in the domain, named in the vocabulary? Is a concept missing that would make the rule obvious? Is any rule duplicated?
 4. **Adapters.** Do they only translate, or do they decide? Does a call over a network have a time limit, and is a lost answer kept apart from a refusal? Is any logic left in an entry point?
 5. **Fakes and wiring.** Does each fake fail, and come back empty, the way the real thing does? Does the full wiring run the real adapters without wrapping them or scripting an answer? It may only set the clock, when a scenario needs an exact time.
@@ -55,9 +55,9 @@ A numbered list. For each finding:
 
 - **Where:** `path:line`
 - **What:** one sentence
-- **Why it matters:** the concrete failure it could cause
+- **Why it matters:** the concrete failure it could cause, how likely it is, and if the damage is small or serious (`docs/seams/workflow.md`, "Is it worth fixing?")
 - **Suggested fix:** one sentence, or the question and the answer you recommend
 
-Order by severity. If there are no findings, say so plainly. Do not pad. End with the commit you reviewed, what you broke on purpose and which test noticed it, and one or two lines on what you did not check. The pull request's "Review" section repeats these.
+Order by damage, then by how likely it is. Leave out what is both unlikely and small. A problem that a layer in front of the application should stop is one line at most, never a fix in the code. If there are no findings, say so plainly. Do not pad. End with the commit you reviewed, what you broke on purpose and which test noticed it, and one or two lines on what you did not check. The pull request's "Review" section repeats these.
 
 A subagent returns the list to the session that built the change. A review in its own session ends with the closing block of `docs/seams/workflow.md`: next is to fix the findings, in the session that built the change, and this one can be closed. The text to paste has every finding in full. If there are none, it says so and asks to go on with the steps that are left.
