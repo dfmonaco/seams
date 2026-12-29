@@ -1,6 +1,6 @@
 # Workflow
 
-**Split the work by phase, not by agent.** Each phase has one objective and its own instructions. Gates decide when a phase is done. What one phase leaves for the next is in the files and the commits, never only in a conversation, so nothing is lost when a new session takes over. Review has to start in one: it needs eyes that didn't write the code.
+**Split the work by phase, not by agent.** Each phase has one objective and its own instructions. Gates decide when a phase is done. What one phase leaves for the next is in the files and the commits, never only in a conversation, so nothing is lost when a new session takes over. Review always starts with a clean context: it needs eyes that didn't write the code.
 
 ```
 specify → human approves the spec → implement → refine → verify → review → merge lane → human approves the pull request
@@ -16,21 +16,22 @@ A red gate sends the work back to implement. Review findings send it back to ref
 | Implement | The missing files of each set of four, test first | Scenarios, contract suites and domain tests pass | Edit the spec, or fake anything inside the module |
 | Refine | Better design, same behavior | The gates are green, and no test expectation changed | Change behavior, or a test to fit the code |
 | Verify | The gates command | Every fast gate is green | Skip a check |
-| Review | Findings, from a fresh context | Each finding is fixed, or dismissed by the human | Edit code, or review its own work |
+| Review | Findings, from a fresh context | Each finding is fixed, or waits for the human in the pull request with a recommendation | Edit code, or review its own work |
 
 A phase ends when something proves it is done, not when the agent says so.
 
 ## Sessions
 
-A long session fills with things that the next phase doesn't need. So a use case takes three, each with a clear end:
+A long session fills with things that the next phase doesn't need. So a use case takes two, each with a clear end:
 
 | Session | Phases | Ends when |
 |---|---|---|
 | Specify | Specify | The spec is approved, and committed on a new branch named after the use case |
-| Build | Implement, refine, verify | The draft pull request is open and its checks are green. Keep the session until the merge, because it fixes what the review finds |
-| Review | Review | The human has the list of findings |
+| Build | Implement, refine, verify, review | The pull request is reviewed and ready, and all its checks are green. Keep the session until the merge, in case the human asks for a change |
 
-A new application also has one session for the brief and one for each stage of `seams-init`. A migration has one for each slice, and one for its review. A spike or a trivial change needs only one, and the human can always ask the agent to go on in the same session.
+A new application also has one session for the brief and one for each stage of `seams-init`. A migration has one for each slice. A spike or a trivial change needs only one, and the human can always ask the agent to go on in the same session.
+
+**The build session runs its own review, in a subagent.** A subagent starts with a clean context, and gets only the pull request and the skill `seams-review`. An explanation from the agent that wrote the code would bend its judgment. So the human looks once, at a pull request that is already reviewed. Use a separate session for the review of critical logic, or when the tool has no subagents.
 
 **Every session ends with the same closing block,** so the human knows what is done, what comes next and when to stop:
 
@@ -47,7 +48,7 @@ Build cancel-order with the seams-implement skill, on the branch cancel-order.
 ```
 ````
 
-Keep the text to paste that short. If the next session needs an explanation, something is missing in the files: put it there. Only the findings of a review go in the text in full, because no file has them.
+Keep the text to paste that short. If the next session needs an explanation, something is missing in the files: put it there. Only the findings of a review in its own session go in the text in full, because no file has them.
 
 ## Three layers
 
@@ -91,7 +92,7 @@ Context, change and blast radius are independent: a one-line change to a shared 
 
 The gates already checked the lines. A new module, a new public interface or a new dependency between modules is what needs the human's attention. So every pull request carries a short note on its architecture impact, written by the agent, and a map generated from the imports, never drawn by the agent. The human compares the two.
 
-Both are in the description before the human is asked to look. The agent opens the pull request as a draft. When the fast lane is green, one command draws the map, puts it in the description and marks the pull request ready for review, which starts the merge lane. The human is asked to look when that one is green too. After that, the pre-push hook keeps the map up to date.
+Both are in the description before the human is asked to look. The agent opens the pull request as a draft. When the fast lane is green and the review is done, one command draws the map, puts it in the description and marks the pull request ready for review, which starts the merge lane. The human is asked to look when that one is green too. After that, the pre-push hook keeps the map up to date.
 
 ## Parallel work
 

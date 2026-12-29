@@ -35,7 +35,7 @@ Fast-lane gates that work file by file (types, lint) apply to legacy code from d
 
 ## Findings log
 
-A migration is also an audit. Every phase appends what it found to `docs/seams/FINDINGS.md`: bugs, design smells, risks, missing safety nets, and **what caught each one** (the assessment, a gate, a characterization test, a review). Entries are never deleted; a fix updates the status with a link to its slice or pull request. The log is the evidence of what the architecture improved, finding by finding. Suspected bugs are recorded there and in the plan, and fixed only with the human's approval.
+A migration is also an audit, so it keeps a log that a new project doesn't have. Every phase appends what it found to `docs/seams/FINDINGS.md`: bugs, design smells, risks, missing safety nets, and **what caught each one** (the assessment, a gate, a characterization test, a review). Entries are never deleted; a fix updates the status with a link to its slice or pull request. The log is the evidence of what the architecture improved, finding by finding. Suspected bugs are recorded there and in the plan, and fixed only with the human's approval.
 
 ## Ordering slices
 

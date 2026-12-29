@@ -38,6 +38,12 @@ Read first: `AGENTS.md`, `docs/seams/architecture.md`, `docs/seams/gates.md`.
 
 When the gates command is green, write the "Architecture impact" note of the pull request: what is new or different between the parts, or "None". Never draw the map: a script makes it and puts it above the note. Open the pull request as a draft. Report what you changed and why, and confirm no test expectation changed (show `git diff --stat` on test and feature files). Add one or two lines on what you skipped or did not check.
 
-When the checks of the draft are green, end with the closing block of `docs/seams/workflow.md`: next is `seams-review` of this pull request, in a new session, and this one stays open until the merge.
+## Review and end
 
-When the human brings the findings, fix them or let the human dismiss them. Then mark the pull request ready for review, only with the ready command of `AGENTS.md`, which adds the map first. After the merge, end with the closing block again: next is `seams-specify` for the next use case, and this session can be closed.
+When the checks of the draft are green, get it reviewed without waiting for the human:
+
+1. **Run `seams-review` in a subagent with a clean context.** Give it only the pull request and the skill, with no explanation of your own. For critical logic, or if your tool has no subagents, end here instead, with the closing block of `docs/seams/workflow.md`: next is the review, in a new session, and this one stays open for its findings.
+2. **Fix the clear findings.** You can't dismiss one. If you disagree with it, or it is a question for the human, leave it in the pull request's "Review" section with your recommendation. Then run the gates command until it is green.
+3. **Get the serious fixes reviewed once more.** A finding is serious when it could lose or expose data, break a rule of the spec or stop the application. Run the review again with another clean context, the same way as in step 1, on those fixes only. Do it once: what it finds is fixed or left for the human, with no third review.
+4. **Mark the pull request ready for review** once the gates are green on the last commit, only with the ready command of `AGENTS.md`, which adds the map first.
+5. **When all its checks are green, end with the closing block.** Next is the human: read the pull request, decide the findings that wait, and merge it. The text to paste, for after the merge, starts the next use case with `seams-specify`.

@@ -37,6 +37,8 @@ Step definitions call the inbound interface, so they can't tell what sits behind
 
 The full wiring only builds real adapters. It never wraps one, replaces its answers or imports a fake. To check what reached the provider, ask the provider.
 
+It may do one thing more: set the clock, when a scenario needs an exact time. Use the test runner's own tool for it, so the real clock adapter still answers and no fake is imported.
+
 ## Isolate each test's data
 
 Run each test in a transaction and roll it back. When the code under test opens its own connection or transaction (a queue worker, a write that also saves an event), a rolled-back test hides its data from it: commit for real, and empty the tables before each test.

@@ -47,11 +47,11 @@ specify → human approves the spec → implement → refine → verify → revi
 | Implement | skill `seams-implement` | scenarios, contract suites and domain tests pass |
 | Refine | skill `seams-refine` | the gates are green, and no test expectation changed |
 | Verify | the gates command | every fast gate is green |
-| Review | skill `seams-review`, in a fresh context | every finding is fixed, or dismissed by the human |
+| Review | skill `seams-review`, in a fresh context | every finding is fixed, or waits for the human in the pull request |
 
 Scale the workflow to the risk before you start (see `docs/seams/workflow.md`).
 
-A use case takes three sessions: specify, build (implement, refine, verify) and review. End each one with the closing block of `docs/seams/workflow.md`, so the human knows when to stop using it.
+A use case takes two sessions: specify, and build (implement, refine, verify and review, which runs in a subagent). End each one with the closing block of `docs/seams/workflow.md`, so the human knows when to stop using it.
 
 A new project starts with a brief: `seams-brief` proposes the modules and the slices to build them in, for the human to approve before the first spec.
 

@@ -8,10 +8,10 @@ description: Independent review of a seams change in a fresh context, producing 
 **Purpose:** independent judgment where gates cannot decide.
 **Input:** the diff, the spec and the constitution, in a fresh context.
 **Output:** a list of findings.
-**Done when:** every finding is fixed in Refine or dismissed by the human.
+**Done when:** every finding is fixed in Refine, or waits for the human in the pull request with a recommendation.
 **Never:** edit the code under review, or review work written in the same context.
 
-If you wrote this code in this context, stop: this review needs a fresh context. Use a subagent if your tool has them; otherwise ask the human to run it in a new session.
+If you wrote this code in this context, stop: this review needs a fresh context. Run it in a subagent, and give it only the pull request and this skill. For critical logic, or if your tool has no subagents, ask the human to run it in a new session.
 
 ## Gather
 
@@ -30,7 +30,7 @@ The gates already prove types, lint, imports, the sets of four, tests and mutati
 2. **Missing edges.** Cases the rules imply but no scenario covers: wrong states, duplicates, concurrency, failure halfway through, idempotency, money units, time zones. These become questions for the human, not new scenarios you write.
 3. **Domain modelling.** Are business rules in the domain, named in the vocabulary? Is a concept missing that would make the rule obvious? Is any rule duplicated?
 4. **Adapters.** Do they only translate, or do they decide? Does a call over a network have a time limit, and is a lost answer kept apart from a refusal? Is any logic left in an entry point?
-5. **Fakes and wiring.** Does each fake fail, and come back empty, the way the real thing does? Does the full wiring run the real adapters without wrapping them or scripting an answer?
+5. **Fakes and wiring.** Does each fake fail, and come back empty, the way the real thing does? Does the full wiring run the real adapters without wrapping them or scripting an answer? It may only set the clock, when a scenario needs an exact time.
 6. **Interfaces.** Does each one state behavior (units, repeats, every way it can end) and not just types? Is it in the module's words, or does it mirror the provider's API? Does the index file export only what the module offers? Is any interface isolating nothing?
 7. **Names.** One word per concept, consistent with the vocabulary and the reference module.
 8. **Data.** Does any query, SQL written as text and tests included, write another module's table? That is always a finding. If it reads one: is it in an outbound adapter, does the owner export the table, does the query follow the owner's rules about what may be shown, and is it clearly simpler than asking the owner? Does any transaction wait for an outside service?
@@ -53,7 +53,7 @@ When the pull request also gets comments from an automated reviewer (Copilot or 
 | Verdict | When | Then |
 |---|---|---|
 | **Fix now** | A bug, a gate that can be bypassed, a contradiction between documents, a slice that cannot be executed as written | Fix it in this pull request |
-| **Record** | Right, but it belongs to a later slice or gate | Add it to the plan or `docs/seams/FINDINGS.md` |
+| **Record** | Right, but it belongs to a later slice or gate | In a migration, add it to the plan or `docs/seams/FINDINGS.md`. In a new project, open an issue in the repository |
 | **Dismiss** | Speculative edge cases, style preferences, anything the scenarios and gates already cover | One line saying why |
 
 Reply on each comment thread with the verdict and, for fixes, the commit. Do not chase new edge cases the comments only hint at: those are questions for the human.
@@ -69,4 +69,4 @@ A numbered list. For each finding:
 
 Order by severity. If there are no findings, say so plainly. Do not pad. End with the commit you reviewed, what you broke on purpose and which test noticed it, and one or two lines on what you did not check. The pull request's "Review" section repeats these.
 
-Then the closing block of `docs/seams/workflow.md`: next is to fix the findings, in the session that built the change, and this one can be closed. The text to paste has every finding in full. If there are none, it says so and asks to go on with the steps that are left.
+A subagent returns the list to the session that built the change. A review in its own session ends with the closing block of `docs/seams/workflow.md`: next is to fix the findings, in the session that built the change, and this one can be closed. The text to paste has every finding in full. If there are none, it says so and asks to go on with the steps that are left.
