@@ -153,7 +153,7 @@ In a new project, the brief splits the work into slices, and each slice into use
 
 ![The project is a list of slices, in order. One slice is a few use cases that end in something you can try, for example place-order, cancel-order and list-orders. One use case has one spec, one branch and one pull request. Session 1 is the spec, with you: the agent asks and drafts, and you approve the spec. Session 2 is the build, without you: code and tests, gates, review and fixes. On GitHub, the pull request is ready, with its decisions, and you approve and merge. Then open a new session and say Continue for the next use case.](docs/images/one-use-case.svg)
 
-When a session ends, open a new one and say **"Continue"**. The state of the project is in its files, so you don't have to explain anything.
+Every session ends by telling you what comes next. Usually, you open a new one and say **"Continue"**: the state of the project is in its files, so you don't have to explain anything.
 
 ### At the start: you approve a spec
 
