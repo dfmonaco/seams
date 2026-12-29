@@ -42,7 +42,7 @@ When the gates command is green, confirm that no test expectation changed (`git 
 
 When the checks of the draft are green, get it reviewed without waiting for the human:
 
-1. **Run `seams-review` in a subagent with a clean context.** Give it only the pull request and the skill, with no explanation of your own. For critical logic, or if your tool has no subagents, end here instead, with the closing block of `docs/seams/workflow.md`: next is the review, in a new session, and this one stays open for its findings.
+1. **Run `seams-review` in a subagent with a clean context.** Give it only the pull request and the skill, with no explanation of your own. Do this for critical logic too. Only if your tool has no subagents, end here instead, with the closing block of `docs/seams/workflow.md`: next is the review, in a new session, and this one stays open for its findings.
 2. **Fix the findings, and answer its questions.** If you disagree with a finding, or it is a question, decide it as `docs/seams/workflow.md` says ("Stop and ask"), and write it under "Decisions" in the pull request. A serious finding that you don't fix always goes first there. Then run the gates command until it is green.
 3. **Get the serious fixes reviewed once more.** A finding is serious when it could lose or expose data, break a rule of the spec or stop the application. Run the review again with another clean context, the same way as in step 1, on those fixes only. Do it once: you fix or decide what it finds, with no third review.
 4. **Mark the pull request ready for review** once the gates are green on the last commit, only with the ready command of `AGENTS.md`, which adds the map first.

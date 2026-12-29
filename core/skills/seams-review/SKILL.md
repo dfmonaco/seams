@@ -11,7 +11,7 @@ description: Independent review of a seams change in a fresh context, producing 
 **Done when:** every finding is fixed in Refine, or is a decision in the pull request with its reason.
 **Never:** edit the code under review, or review work written in the same context.
 
-If you wrote this code in this context, stop: this review needs a fresh context. Run it in a subagent, and give it only the pull request and this skill. For critical logic, or if your tool has no subagents, ask the human to run it in a new session.
+If you wrote this code in this context, stop: this review needs a fresh context. Run it in a subagent, and give it only the pull request and this skill. Only if your tool has no subagents, ask the human to run it in a new session.
 
 ## Gather
 
