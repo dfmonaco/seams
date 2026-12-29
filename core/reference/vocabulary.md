@@ -49,6 +49,7 @@ One word per concept. Use these terms in code, specs, tests, commit messages and
 | Report | A check that only informs |
 | Constitution | What is never negotiable: `AGENTS.md` |
 | Skill | Instructions for one phase |
+| Session | One conversation with an agent, which starts with nothing but the files |
 | Context scope | What must be understood |
 | Change scope | What must be edited |
 | Blast radius | What a mistake can break |

@@ -51,6 +51,8 @@ specify → human approves the spec → implement → refine → verify → revi
 
 Scale the workflow to the risk before you start (see `docs/seams/workflow.md`).
 
+A use case takes three sessions: specify, build (implement, refine, verify) and review. End each one with the closing block of `docs/seams/workflow.md`, so the human knows when to stop using it.
+
 A new project starts with a brief: `seams-brief` proposes the modules and the slices to build them in, for the human to approve before the first spec.
 
 Existing code is migrated, never rewritten: `seams-assess` writes a migration plan for the human to approve, then `seams-migrate` moves one slice per run (see `docs/seams/migration.md`).

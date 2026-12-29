@@ -42,7 +42,7 @@ Run it once, after stage 1 of `seams-init`. An existing application uses `seams-
 5. **Write the brief** with the template below. Keep it short: the details of each rule belong in the feature files.
 6. **Present it for approval.** Show it in full. Say which cut between modules you are least sure of, the closest alternative, and why you didn't choose it. Write every assumption the human hasn't confirmed in the brief, under `To confirm`, and move each answer to the section it belongs to. Revise until that list is empty and the human says it is approved, remove the section, set the status, and commit it on its own.
 
-Then go on with stage 2 of `seams-init`, and `seams-specify` for the first use case.
+End the session with the closing block of `docs/seams/workflow.md`. Next is stage 2 of `seams-init`, in a new session, and after it `seams-specify` for the first use case.
 
 ## Template
 

@@ -15,7 +15,7 @@ Read first: `AGENTS.md`, `docs/seams/architecture.md`, `docs/seams/testing.md`, 
 
 ## Before you start
 
-- Confirm the spec is approved. If it isn't, stop and use `seams-specify`.
+- Go to the branch that has the spec's commit, and read that commit, its message too. If there is no approved spec, stop and use `seams-specify`.
 - State the focused task: target module, its interfaces, files to follow, allowed edit scope, approved spec, gates command. Anything outside the scope is reported, not changed.
 - For each need, check whether `fakeable.json` allows a fake. If the tests need one that isn't listed, stop and ask.
 
@@ -30,7 +30,7 @@ A technical piece with a list of behaviors has no feature file, so it skips step
 3. **Use case.** Write `use-cases/<use-case>.<ext>`: the steps, in order. The domain decides.
 4. **Domain.** For each `Rule:`, write domain tests named after its sentence, see them fail, then write the rule in `domain/`, by concept (`order.<ext>`), not by use case.
 5. **Outbound adapters.** For each new need, write the real adapter (`adapters/outbound/<technology>-<need>.<ext>`) and its test, which runs the contract suite. Write the fake the same way, if it is listed. A table the module owns gets its definition in `<name>-table.<ext>`; reading another module's table follows the Data section of `docs/seams/architecture.md`. A call over a network has a time limit, and a lost answer is a result of its own. A test that makes real calls waits longer than the limits of all its calls together, so a slow provider fails as the adapter's result and not as the test's. If an AI model answers the need, read `docs/seams/evals.md`, write the script that runs its approved eval, run it, and improve the prompt, never the cases.
-6. **Inbound adapter.** For each one in the spec, write `adapters/inbound/<channel>-<use-case>.<ext>` and its test: a real request, a fake use case. Each sentence of its approved list is the name of a test: see it fail first. The list is in the message of the commit that added the spec; for an inbound adapter added later, it is the one the human just approved, and it goes in the message of the commit that adds these tests. Refuse input it can't read. If an inbound adapter has no approved list, stop and use `seams-specify`.
+6. **Inbound adapter.** For each one in the spec, write `adapters/inbound/<channel>-<use-case>.<ext>` and its test: a real request, a fake use case. Each sentence of its approved list is the name of a test: see it fail first. The list is in the message of the spec's commit. Refuse input it can't read. If an inbound adapter has no approved list, stop and use `seams-specify`.
 7. **Wire it.** Test composition root: fast wiring with fakes for external services only, full wiring with real adapters only, never wrapped. Then the application's composition root. A framework's entry point gets one line that forwards to the inbound adapter.
 8. **Green.** Make the smallest change that passes each test, until all pass.
 
@@ -56,4 +56,4 @@ It never removes what seams requires: the sets of four, the wiring, a failing te
 
 ## Handoff
 
-When everything is green, move to `seams-refine`. If this is the project's first module, name it in `AGENTS.md` as the reference module, in place of the example. Report the files you created, the fakes you used, each eval's result against its goal, and anything you deferred. End with one or two lines on what you didn't check, such as an adapter that hasn't run against its real provider.
+When everything is green, go on with `seams-refine` in the same session. If this is the project's first module, name it in `AGENTS.md` as the reference module, in place of the example. Report the files you created, the fakes you used, each eval's result against its goal, and anything you deferred. End with one or two lines on what you didn't check, such as an adapter that hasn't run against its real provider.

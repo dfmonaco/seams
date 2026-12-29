@@ -44,4 +44,4 @@ Run it after stage 1 of `seams-init` (the agent layer), so this skill and the re
 
 ## Handoff
 
-Once the plan is approved, run stage 2 of `seams-init` (decision files, test tooling and gates, adapted to the plan), so the first slice lands under gates. Then migration proceeds one slice at a time with `seams-migrate`.
+Once the plan is approved, commit it and end the session with the closing block of `docs/seams/workflow.md`. Next, in a new session, is stage 2 of `seams-init` (decision files, test tooling and gates, adapted to the plan), so the first slice lands under gates. After it, migration proceeds one slice at a time with `seams-migrate`.

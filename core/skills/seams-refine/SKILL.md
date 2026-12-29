@@ -36,4 +36,8 @@ Read first: `AGENTS.md`, `docs/seams/architecture.md`, `docs/seams/gates.md`.
 
 ## Handoff
 
-When the gates command is green, write the "Architecture impact" note of the pull request: what is new or different between the parts, or "None". Never draw the map: a script makes it and puts it above the note. Open the pull request as a draft. When the checks are green and the review is done, mark it ready for review only with the ready command of `AGENTS.md`, which adds the map first. Then move to `seams-review` in a fresh context. Report what you changed and why, and confirm no test expectation changed (show `git diff --stat` on test and feature files). End with one or two lines on what you skipped or did not check.
+When the gates command is green, write the "Architecture impact" note of the pull request: what is new or different between the parts, or "None". Never draw the map: a script makes it and puts it above the note. Open the pull request as a draft. Report what you changed and why, and confirm no test expectation changed (show `git diff --stat` on test and feature files). Add one or two lines on what you skipped or did not check.
+
+When the checks of the draft are green, end with the closing block of `docs/seams/workflow.md`: next is `seams-review` of this pull request, in a new session, and this one stays open until the merge.
+
+When the human brings the findings, fix them or let the human dismiss them. Then mark the pull request ready for review, only with the ready command of `AGENTS.md`, which adds the map first. After the merge, end with the closing block again: next is `seams-specify` for the next use case, and this session can be closed.
