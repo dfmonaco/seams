@@ -41,7 +41,7 @@ Read first: `docs/seams/specifications.md`, `docs/seams/vocabulary.md`.
 7. **List the behaviors of each new way in.** A way in is how a request arrives: a web form, an API, a chat, a queue. Write one plain sentence for each behavior: what it asks for, what it refuses before the use case runs, and what the person gets for each result. What holds for every way in is a rule, and goes in the feature file.
 8. **Present the spec for approval,** always with these four headings:
    1. **What it does:** the feature file in full.
-   2. **What it needs:** each need by name, with the behaviors of its contract suite in plain words, whether tests use a fake, and each eval's cases and goal. List the needs that already have a contract too, by name only.
+   2. **What it needs:** each need by name, with the behaviors of its contract suite in plain words, whether tests use a fake, and each eval's cases and goal. A need whose contract doesn't change is listed by name only; if it changes, show the behaviors that are new or different.
    3. **How people reach it:** the list of each way in.
    4. **For you to decide:** each open question and each assumption you couldn't confirm, with your recommendation.
 
