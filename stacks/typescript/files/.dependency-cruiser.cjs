@@ -155,6 +155,14 @@ module.exports = {
       from: {},
       to: { circular: true },
     },
+    {
+      name: "no-cycle-between-modules",
+      comment: "Two modules that need each other form a cycle even when no file does.",
+      severity: "error",
+      scope: "folder",
+      from: { path: "^src/[^/]+$" },
+      to: { circular: true },
+    },
   ],
   required: [
     {
