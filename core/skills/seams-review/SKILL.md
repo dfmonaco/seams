@@ -41,7 +41,7 @@ The gates already prove types, lint, imports, the sets of four, tests and mutati
     - **Leave nothing behind:** `git worktree remove --force <folder>`, also when you stop early. If something can't be removed, say what and where at the end of your list.
 11. **Test honesty.** Assertions that cannot fail, steps that assert nothing, tests that mirror the implementation instead of the rule.
 12. **Evals** (`docs/seams/evals.md`). If the change adds or alters what an AI model answers: is there an eval, did its cases or its goal change after the human approved them, is a case copied into the prompt, and does the pull request show the result against the goal? Do the cases include the mistakes that would do the most harm?
-13. **Excess code.** Hand-rolled code that the codebase, the standard library a dependency the project already has or a row of `docs/seams/foundations.md` does; a dependency used outside its adapter; a clever one-liner where a named concept or interface would be clearer. The list in `seams-implement` is the yardstick. Interfaces, contract suites, fakes and wiring that `docs/seams/architecture.md` requires are never excess, and never suggest cutting validation, error handling or security.
+13. **Excess code.** Hand-rolled code that the codebase, the standard library, a dependency the project already has or a row of `docs/seams/foundations.md` does; a dependency used outside its adapter; a clever one-liner where a named concept or interface would be clearer. The list in `seams-implement` is the yardstick. Interfaces, contract suites, fakes and wiring that `docs/seams/architecture.md` requires are never excess, and never suggest cutting validation, error handling or security.
 
 ## The note for the pull request
 
