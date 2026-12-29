@@ -29,7 +29,9 @@ Python 3.9+ and the standard library only, so it runs in any CI image. Its tests
 
 The first draws the modules a change touches, with the status of each part (new, changed, removed, untouched) and the dependencies between modules. It compares the file names and imports with the target branch. The second puts the picture in the pull request's description, under "Architecture impact". It informs and never blocks.
 
-The picture is 720 units wide and as tall as its parts need; touched parts take more height than untouched ones. The description shows it 480 pixels wide (`WIDTH` in the second script), and a phone shrinks it to its screen.
+An arrow means "depends on". Parts of one kind are stacked with no gap, and one arrow stands for the whole stack. The use cases have an arrow to every outbound interface, and the picture doesn't say which one needs which: their code does. The adapters of an interface are below it, the fake last.
+
+All the outbound interfaces of a module are in one row, so the picture gets wider after the third one, and the description shows it wider too, with text of the same size. A module with more than six shows only the ones the change touches. The picture is as tall as its parts need, and a phone shrinks it to its screen.
 
 ```
 python3 scripts/architecture_map.py --base origin/main      # only draws: writes architecture-map.svg

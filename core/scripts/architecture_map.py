@@ -230,11 +230,14 @@ COLORS = {
     UNTOUCHED: ("#eef1f6", "#5b6a80"),
 }
 INK, SOFT = "#1b2533", "#44546a"
-WIDTH = 720  # shown at half this width on a phone, so nothing goes below size 18
-CARD_LEFT, CARD_RIGHT = 20, 660  # the space to the right is for arrows between modules
-LEFT, RIGHT = CARD_LEFT + 18, CARD_RIGHT - 18
+# A phone shows a map of up to three interfaces in a row at half its size, so no text goes below size 18.
+CARD_LEFT, LEAST_CARD_WIDTH = 20, 640  # a card grows with its interfaces, which stay in one row
+MARGIN = 60  # to the right of the cards, for arrows between modules
+LEFT = CARD_LEFT + 18
+STACK_WIDTH, DOMAIN_WIDTH = 340, 218
+INTERFACE_WIDTH, INTERFACE_GAP = 192, 14
 MOST_LISTED = 8
-TOUCHED_HEIGHT, UNTOUCHED_HEIGHT, GAP = 52, 38, 8  # the picture is read without scrolling much
+TOUCHED_HEIGHT, UNTOUCHED_HEIGHT = 52, 38  # the picture is read without scrolling much
 
 
 class Picture:
@@ -257,7 +260,7 @@ class Picture:
         label = note or (status if status != UNTOUCHED else None)
         height = TOUCHED_HEIGHT if label else UNTOUCHED_HEIGHT
         self.items.append(
-            f'<rect x="{x:g}" y="{y:g}" width="{width:g}" height="{height}" rx="10" '
+            f'<rect x="{x:g}" y="{y:g}" width="{width:g}" height="{height}" rx="6" '
             f'fill="{fill}" stroke="{line}" stroke-width="2.5"/>'
         )
         middle = x + width / 2
@@ -280,7 +283,29 @@ def shown(parts):
     return touched, len(parts) - len(touched)
 
 
-def draw_module(picture, module, y, users):
+def interfaces_of(module):
+    """The outbound interfaces to draw, how many are left out, the adapters of each one, and the tables."""
+    of_kind = lambda kind: {name: s for (k, name), s in module["parts"].items() if k == kind}  # noqa: E731
+    interfaces, tables = of_kind("need"), of_kind("outbound adapter")
+    adapters = {interface: {} for interface in interfaces}
+    for name in sorted(tables, key=lambda name: (name.startswith(("fake-", "fake_")), name)):  # the fake goes last
+        ends = [i for i in interfaces if name.endswith(("-" + i, "_" + i))]
+        if ends:
+            adapters[max(ends, key=len)][name] = tables.pop(name)
+    listed = interfaces
+    if len(interfaces) > 6:
+        listed = {i: s for i, s in interfaces.items() if {s, *adapters[i].values()} != {UNTOUCHED}}
+    return listed, len(interfaces) - len(listed), adapters, tables
+
+
+def card_right_of(modules):
+    """Where every card ends: the module with the most interfaces decides."""
+    most = max((len(interfaces_of(module)[0]) for module in modules), default=0)
+    row = most * (INTERFACE_WIDTH + INTERFACE_GAP) - INTERFACE_GAP
+    return CARD_LEFT + max(LEAST_CARD_WIDTH, row + 2 * (LEFT - CARD_LEFT))
+
+
+def draw_module(picture, module, y, users, card_right):
     """Draws one module as a card. Returns its bottom."""
     of_kind = lambda kind: {name: s for (k, name), s in module["parts"].items() if k == kind}  # noqa: E731
     linked = lambda a, b: any(x[0] == a and y[0] == b for x, y in module["links"])  # noqa: E731
@@ -294,10 +319,8 @@ def draw_module(picture, module, y, users):
         label = f"index file {index}"
     if label:
         state = module["status"] if module["status"] in (NEW, REMOVED) else index
-        picture.text(RIGHT, y + 31, label, 20, 600, COLORS[state][1], "end")
+        picture.text(card_right - 18, y + 31, label, 20, 600, COLORS[state][1], "end")
     y += 44
-
-    left_width, domain_left = 340, LEFT + 340 + 46
 
     def note_for(kind, name):
         used, status = users.get((kind, name)), module["parts"][(kind, name)]
@@ -305,84 +328,73 @@ def draw_module(picture, module, y, users):
             return None
         return ("" if status == UNTOUCHED else f"{status} ") + "→ " + ", ".join(used)
 
-    def column(kind, y):
-        parts, hidden = shown(of_kind(kind))
+    def stack(kind, parts, x, y, width, cut=0):
+        """Boxes of one kind, with no gap between them, so they read as one group. Returns their bottom."""
         for name, status in parts.items():
-            y = picture.box(LEFT, y, left_width, status, name, note_for(kind, name)) + GAP
+            y = picture.box(x, y, width, status, name[: len(name) - cut], note_for(kind, name))
+        return y
+
+    def group(title, kind, parts, x, y, width):
+        """A stack with its title. Returns its bottom."""
+        listed, hidden = shown(parts)
+        picture.text(x, y + 16, title, 19, color=SOFT)
+        y = stack(kind, listed, x, y + 24, width)
         if hidden:
-            picture.text(LEFT, y + 18, f"and {hidden} untouched", 19, color=SOFT)
+            picture.text(x, y + 22, f"and {hidden} untouched", 19, color=SOFT)
             y += 28
         return y
 
     inbound, use_cases, domain = of_kind("inbound adapter"), of_kind("use case"), of_kind("domain")
-    needs, adapters = of_kind("need"), of_kind("outbound adapter")
+    interfaces, left_out, adapters, tables = interfaces_of(module)
+    down = LEFT + 250  # where the arrows go down, clear of the titles
 
     if inbound:
-        picture.text(LEFT, y + 16, "Inbound adapters", 19, color=SOFT)
-        y = column("inbound adapter", y + 24)
+        y = group("Inbound adapters", "inbound adapter", inbound, LEFT, y, STACK_WIDTH)
         if linked("inbound adapter", "use case"):
-            picture.arrow([(LEFT + 250, y - GAP), (LEFT + 250, y + 26)])
-        y += 6
+            picture.arrow([(down, y), (down, y + 35)])
+        y += 14
     middle = y
     if use_cases:
-        picture.text(LEFT, y + 16, "Use cases", 19, color=SOFT)
-        y = column("use case", y + 24)
-    use_cases_bottom = y - GAP
+        y = group("Use cases", "use case", use_cases, LEFT, y, STACK_WIDTH)
+    use_cases_bottom = y
     if domain:
-        dy = middle
-        picture.text(domain_left, dy + 16, "Domain", 19, color=SOFT)
-        dy += 24
-        parts, hidden = shown(domain)
-        for name, status in parts.items():
-            dy = picture.box(domain_left, dy, RIGHT - domain_left, status, name) + GAP
-        if hidden:
-            picture.text(domain_left, dy + 18, f"and {hidden} untouched", 19, color=SOFT)
-            dy += 28
-        if linked("use case", "domain") and parts:
-            picture.arrow([(LEFT + left_width, middle + 43), (domain_left - 3, middle + 43)])
-        y = max(y, dy)
+        x = LEFT + STACK_WIDTH + 46
+        y = max(y, group("Domain", "domain", domain, x, middle, DOMAIN_WIDTH))
+        if linked("use case", "domain") and shown(domain)[0]:
+            picture.arrow([(LEFT + STACK_WIDTH, middle + 43), (x - 3, middle + 43)])
+    y += 14
 
-    if needs:
-        if linked("use case", "need"):
-            picture.arrow([(LEFT + 250, use_cases_bottom), (LEFT + 250, y + 26)])
-        y += 6
-        picture.text(LEFT, y + 16, "Needs and adapters", 19, color=SOFT)
+    columns = {name: LEFT + i * (INTERFACE_WIDTH + INTERFACE_GAP) for i, name in enumerate(interfaces)}
+    if interfaces:
+        picture.text(LEFT, y + 16, "Outbound interfaces", 19, color=SOFT)
+        y += 26
+        if linked("use case", "need"):  # the arrows share their first part, so they look like one line that splits
+            for x in columns.values():
+                middle = x + INTERFACE_WIDTH / 2
+                picture.arrow([(down, use_cases_bottom), (down, y), (middle, y), (middle, y + 21)])
         y += 24
-        providers = {need: {} for need in needs}
-        for name, status in list(adapters.items()):
-            ends = [n for n in needs if name.endswith(("-" + n, "_" + n))]
-            if ends:
-                providers[max(ends, key=len)][name] = adapters.pop(name)
-        touched = {n: s for n, s in needs.items() if s != UNTOUCHED or set(providers[n].values()) - {UNTOUCHED}}
-        listed = needs if len(needs) <= 6 else touched
-        width = (RIGHT - LEFT - 2 * 14) / 3
-        names = list(listed)
-        for start in range(0, len(names), 3):
-            bottom = y
-            for i, need in enumerate(names[start : start + 3]):
-                x = LEFT + i * (width + 14)
-                below = picture.box(x, y, width, needs[need], need) + GAP
-                if providers[need]:
-                    picture.arrow([(x + width / 2, below + 18), (x + width / 2, below - GAP + 3)])
-                    below += 18
-                for name, status in providers[need].items():
-                    note = note_for("outbound adapter", name)
-                    below = picture.box(x, below, width, status, name[: -len(need) - 1], note) + GAP
-                bottom = max(bottom, below)
-            y = bottom + 4
-        if len(listed) < len(needs):
-            picture.text(LEFT, y + 14, f"and {len(needs) - len(listed)} untouched needs", 19, color=SOFT)
-            y += 30
-    if adapters:  # tables, which provide no need
-        picture.text(LEFT, y + 16, "Tables", 19, color=SOFT)
-        y += 24
-        for name, status in adapters.items():
-            y = picture.box(LEFT, y, left_width, status, name, note_for("outbound adapter", name)) + GAP
+        bottoms = {name: picture.box(x, y, INTERFACE_WIDTH, interfaces[name], name) for name, x in columns.items()}
+        y = max(bottoms.values()) + 14
+        if any(adapters[name] for name in interfaces):
+            picture.text(LEFT, y + 16, "Outbound adapters", 19, color=SOFT)
+            y += 24
+            below = y
+            for name, x in columns.items():
+                if adapters[name]:
+                    up = x + INTERFACE_WIDTH - 14  # clear of the title
+                    picture.arrow([(up, y), (up, bottoms[name] + 3)])
+                    cut = len(name) + 1  # "postgres", not "postgres-orders"
+                    below = max(below, stack("outbound adapter", adapters[name], x, y, INTERFACE_WIDTH, cut))
+            y = below + 14
+    if left_out:
+        picture.text(LEFT, y + 14, f"and {left_out} untouched interfaces", 19, color=SOFT)
+        y += 30
+    if tables:
+        y = group("Tables", "outbound adapter", tables, LEFT, y, STACK_WIDTH) + 14
 
-    y += 4
     line = COLORS[module["status"]][1]
     picture.items[card] = (
-        f'<rect x="{CARD_LEFT}" y="{top}" width="{CARD_RIGHT - CARD_LEFT}" height="{y - top:g}" rx="16" '
+        f'<rect x="{CARD_LEFT}" y="{top}" width="{card_right - CARD_LEFT}" height="{y - top:g}" rx="16" '
         f'fill="#fff" stroke="{line}" stroke-width="3"/>'
     )
     return y
@@ -391,6 +403,8 @@ def draw_module(picture, module, y, users):
 def draw(change):
     picture = Picture()
     y = 4
+    card_right = card_right_of(change["modules"])
+    width = card_right + MARGIN
 
     spans = {}  # where each module's card starts and ends
     for module in change["modules"]:
@@ -399,24 +413,24 @@ def draw(change):
             for part in d["through"]:
                 if d["from"] == module["name"]:
                     users.setdefault(part[1:], []).append(d["to"])
-        bottom = draw_module(picture, module, y, users)
+        bottom = draw_module(picture, module, y, users, card_right)
         spans[module["name"]] = (y, bottom)
         y = bottom + 16
     for name in change["reached"]:
-        bottom = picture.box(CARD_LEFT, y, CARD_RIGHT - CARD_LEFT, UNTOUCHED, name)
+        bottom = picture.box(CARD_LEFT, y, card_right - CARD_LEFT, UNTOUCHED, name)
         spans[name] = (y, bottom)
         y = bottom + 16
 
     # Arrows between modules run down the right side, one lane each.
     lanes = max(1, len(change["dependencies"]))
-    step = min(14, (WIDTH - CARD_RIGHT - 14) / lanes)
+    step = min(14, (MARGIN - 14) / lanes)
     for i, d in enumerate(change["dependencies"]):
         color = COLORS[d["status"]][1]
-        lane = CARD_RIGHT + 12 + i * step
+        lane = card_right + 12 + i * step
         (start, end), (target, _) = spans[d["from"]], spans[d["to"]]
         leave = min(start + 50 + i * 12, end - 10)
         arrive = target + 11 + (i % 3) * 8
-        picture.arrow([(CARD_RIGHT, leave), (lane, leave), (lane, arrive), (CARD_RIGHT + 3, arrive)], color)
+        picture.arrow([(card_right, leave), (lane, leave), (lane, arrive), (card_right + 3, arrive)], color)
 
     if change["modules"]:
         y += 14
@@ -444,12 +458,12 @@ def draw(change):
             fill, line = COLORS[state]
             height = 12 + 26 * len(lines)
             picture.items.append(
-                f'<rect x="{CARD_LEFT}" y="{y}" width="{WIDTH - 2 * CARD_LEFT}" height="{height}" rx="10" '
+                f'<rect x="{CARD_LEFT}" y="{y}" width="{width - 2 * CARD_LEFT}" height="{height}" rx="10" '
                 f'fill="{fill}" stroke="{line}" stroke-width="2"/>'
             )
             for i, text in enumerate(lines):
                 picture.text(CARD_LEFT + 16, y + 25 + 26 * i, text.removeprefix("src/"), 20, width=540)
-            picture.text(WIDTH - CARD_LEFT - 16, y + 25, state, 19, 600, line, "end")
+            picture.text(width - CARD_LEFT - 16, y + 25, state, 19, 600, line, "end")
             y += height + 8
         y += 8
 
@@ -470,7 +484,7 @@ def draw(change):
         for name, color in heads.items()
     )
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{y:g}" viewBox="0 0 {WIDTH} {y:g}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{y:g}" viewBox="0 0 {width} {y:g}" '
         f'font-family="Arial, Liberation Sans, Helvetica, sans-serif"><defs>{markers}</defs>'
         f'<rect width="100%" height="100%" fill="#fff"/>{"".join(picture.items)}</svg>\n'
     )
