@@ -37,7 +37,7 @@ The gates already prove types, lint, imports, the sets of four, tests and mutati
 9. **Scope.** Did the change leave its module, or touch a shared rule, a transaction, a migration or security? If so, flag it for human review regardless of the risk column.
 10. **Break it on purpose, in a throwaway copy.** Make the mistakes that mutation doesn't: swap two results, skip a step, answer with somebody else's data, make a call hang or fail late. A mistake that no test notices is a finding.
     - **The copy is a Git worktree in a temporary folder,** at the commit you review: `git worktree add --detach <folder> <commit>`. Link the installed packages into it, and copy the files Git ignores that the tests need, such as `.env` or what a framework generates.
-    - **The tests there use the project's own test database.** Create no other one: nothing else uses it while you review.
+    - **The tests there use the project's own test database.** Create no other one. The session that built the change waits for you, so it is free; if another agent works in parallel, take turns.
     - **Leave nothing behind:** `git worktree remove --force <folder>`, also when you stop early. If something can't be removed, say what and where at the end of your list.
 11. **Test honesty.** Assertions that cannot fail, steps that assert nothing, tests that mirror the implementation instead of the rule.
 12. **Evals** (`docs/seams/evals.md`). If the change adds or alters what an AI model answers: is there an eval, did its cases or its goal change after the human approved them, is a case copied into the prompt, and does the pull request show the result against the goal? Do the cases include the mistakes that would do the most harm?
