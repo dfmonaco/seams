@@ -49,7 +49,7 @@ Install one gate at a time, in the order of `docs/seams/gates.md`: the tool, its
 4. **Existing application:** do not move code. Keep legacy folders out of the module rules (list them in `notModules` in `seams.json`), put legacy code on the relaxed configs the plan names, and install the test tooling the first slice needs (test runners, a database for use case tests). A formatter applied to legacy code for the first time is its own mechanical commit.
 5. **Reference module.** Agents need a finished module to imitate. Don't copy the stack profile's example into the project: it would be dead code that someone has to delete. Fill in its line in `AGENTS.md` instead. New project: where to read the example in the seams repository. Existing application: none yet, because the first slice of the plan becomes the reference module.
 6. **The architecture map.** Check that this machine has what the map needs: `gh` 2.99 or later, logged in, and Chrome or Chromium (see `scripts/README.md`).
-7. **Branch protection.** Show the command that enables it; run it only after the human confirms, since it changes repository settings.
+7. **Repository settings.** Show the command that enables branch protection, and the one that makes GitHub delete a branch when its pull request is merged (`gh api -X PATCH repos/<owner>/<repo> -F delete_branch_on_merge=true`). Run them only after the human confirms.
 8. **Verify.** Run the gates command once and report the result. In an existing application it must be green on the legacy code as it is.
 
 ## Report
