@@ -42,7 +42,7 @@ Run it once, after stage 1 of `seams-init`. An existing application uses `seams-
 5. **Write the brief** with the template below. Keep it short: the details of each rule belong in the feature files.
 6. **Present it for approval.** Show it in full. Say which cut between modules you are least sure of, the closest alternative, and why you didn't choose it. Write every assumption the human hasn't confirmed in the brief, under `To confirm`, and move each answer to the section it belongs to. Revise until that list is empty and the human says it is approved, remove the section, set the status, and commit it on its own.
 
-End the session with the closing block of `docs/seams/workflow.md`. Next is stage 2 of `seams-init`, in a new session, and after it `seams-specify` for the first use case.
+End the session with the closing block of `docs/seams/workflow.md`. Next is stage 2 of `seams-init`, in a new session: the foundations, which say what the application is built on, and the gates. After it comes `seams-specify` for the first use case.
 
 ## Template
 
@@ -128,4 +128,4 @@ The brief says where to start, and the feature files say what is built. A new mo
 - You wrote a rule or a fact that the human never said: turn it into a question.
 - The first slice ends in nothing that someone can try: find a shorter path.
 - The brief has no diagram, or a use case is in the slices and not in the diagram: finish it before you present it.
-- The brief names an interface, a table column or a library: leave it for the spec or the gates.
+- The brief names an interface, a table column or a library: leave it for the spec or the foundations.

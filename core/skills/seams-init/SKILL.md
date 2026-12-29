@@ -1,6 +1,6 @@
 ---
 name: seams-init
-description: Set up the seams framework in a new or existing project in two stages, the agent layer (constitution, skills, reference docs) and the gates (decision files, stack profile, tool configs, test tooling, CI). Use when the user asks to add, install, adopt or initialize seams in a project, or to install the gates once a brief or a migration plan is approved.
+description: Set up the seams framework in a new or existing project in two stages, the agent layer (constitution, skills, reference docs) and the gates (decision files, stack profile, tool configs, test tooling, CI). Use when the user asks to add, install, adopt or initialize seams in a project, to install the gates once a brief or a migration plan is approved, or to choose the foundations (stack, hosting, libraries, outside services) of a new project.
 ---
 
 # Init
@@ -14,7 +14,7 @@ description: Set up the seams framework in a new or existing project in two stag
 
 | Project | Order |
 |---|---|
-| New (greenfield) | Stage 1 → `seams-brief` → the human approves the brief → stage 2 → first use case with `seams-specify` |
+| New (greenfield) | Stage 1 → `seams-brief` → the human approves the brief → stage 2: the foundations, the human approves them, the gates → first use case with `seams-specify` |
 | Existing (brownfield) | Stage 1 → `seams-assess` → the human approves the plan → stage 2 → first slice with `seams-migrate` |
 
 In an existing application, the gate configs depend on what the assessment finds (how the framework maps onto the module tree, which gates legacy code can meet, what test tooling is missing), so stage 2 waits for the approved plan. Stage 1 needs no decisions and makes the skills available, so `seams-assess` runs from the installed skill. In a new project, stage 2 waits for the approved brief, because the brief says what the stack has to run: pages, background work, outside services.
@@ -32,13 +32,39 @@ Each stage ends in its own commit (or pull request), so the installation can be 
    If the project already has an `AGENTS.md` or `CLAUDE.md`, merge: keep the project's content, put the seams sections in `AGENTS.md`, and make `CLAUDE.md` import it. Show the merge before writing. Leave the `Commands` table with its `TODO` entries; stage 2 fills it.
 3. **Stop here and hand over** to `seams-brief` in a new project, or to `seams-assess` in an existing application. Report what was installed and that no gates run yet. End the session with the closing block of `docs/seams/workflow.md`.
 
-## Stage 2: gates
+## Stage 2, first part: foundations
 
-Input in an existing application: the approved `docs/seams/migration-plan.md`. Install exactly the gates of its section 2b with their tools, scopes and legacy handling, and apply its setup decisions (2c) and framework mapping. In a new project, start from the approved `docs/seams/brief.md`. Match `detect` in the `stack.json` manifests yourself; in an empty folder nothing matches, so propose a profile and overlay that fit the brief, and let the human choose. Then ask the standard questions of `docs/seams/stacks.md` and of the chosen manifests before installing, and save the answers in `docs/seams/setup-decisions.md`: for each one, its ID, the question, the answer, the date and one line of reasoning.
+Only in a new project. An existing one already has its foundations, and its plan covers them.
+
+The brief says what the application does. The foundations say what it is built on, before anyone writes by hand what already exists. **We write what makes this application different. For what almost every application needs, we use a library or a service,** unless the table gives a reason not to.
+
+1. **List what this application needs,** from the brief: the language and framework, the database and how the code reaches it, sign-in, hosting, background work, protection from floods and bots, backups, errors and logs, and each outside service. Leave out what it doesn't need, and add what the brief asks for.
+2. **Recommend one answer for each,** and check that it is maintained and fits the others. For the language and framework, match `detect` in the `stack.json` manifests of the seams repository; in an empty folder nothing matches, so propose a profile and overlay that fit the brief. Size it for this application: a first version doesn't need the infrastructure of a bank.
+3. **Decide now only what is expensive to change later, or what the first slice needs.** The other rows say when to decide: before a slice, before real data, before going public.
+4. **Present the table for approval,** once, in full. Say which row you are least sure of, and the closest alternative. When the human approves it, save it as `docs/seams/foundations.md` and commit it on its own.
+
+````markdown
+# Foundations: <application>
+
+**Status:** approved <date>
+
+| What we need | Who does it | Choice | Why | When |
+|---|---|---|---|---|
+| Language and framework | a framework | <name> | <one line, with the option left out> | now |
+| Sign-in and sessions | a library | <name> | <one line> | now, for slice 1 |
+| Stop floods and bots | a service | to decide, such as a firewall in front of the application | <one line> | before going public |
+| <The rules of the business> | us | our own code | it is what makes this application different | always |
+````
+
+If the gates are already installed, stop here: end with the closing block of `docs/seams/workflow.md`, and next is `seams-specify`. Code that already does the job of a row stays, and its row says so. Replacing it is a change of its own, only if the human asks.
+
+## Stage 2, second part: gates
+
+Input in an existing application: the approved `docs/seams/migration-plan.md`. Install exactly the gates of its section 2b with their tools, scopes and legacy handling, and apply its setup decisions (2c) and framework mapping. In a new project, start from the approved `docs/seams/brief.md` and `docs/seams/foundations.md`, which names the stack. Ask the standard questions of `docs/seams/stacks.md` and of the chosen manifests before installing, and save the answers in `docs/seams/setup-decisions.md`: for each one, its ID, the question, the answer, the date and one line of reasoning.
 
 Install one gate at a time, in the order of `docs/seams/gates.md`: the tool, its config, its step in the gates command and in CI. In a new project, all the gates go in one pull request, with one commit for each gate. In an existing application, each gate has its own pull request, because legacy code can fail it. Prove each rule with a deliberate, uncommitted violation before calling the gate done.
 
-1. **Pick the profile and overlay** from `stacks/` in the seams repository (the plan names them). If it fits only partly (the plan says so), adapt its configs to the plan's framework mapping and record each adaptation in the report; if none fits, install only the stack-neutral parts.
+1. **Pick the profile and overlay** from `stacks/` in the seams repository (the plan or the foundations name them). If it fits only partly, adapt its configs to the framework mapping and record each adaptation in the report; if none fits, install only the stack-neutral parts.
 2. **Human decision files and gates.** Copy:
    - `core/decisions/fakeable.json`, `fakeable.schema.json`, `journeys.yml` → project root; ask the human to replace the example entries (an empty list is valid; in a migration, start from the plan's proposal for `fakeable.json`)
    - `core/decisions/CODEOWNERS` → `.github/CODEOWNERS`, with `@OWNER` set to the human who approves specs; add `docs/seams/migration-plan.md` in an existing application
@@ -54,6 +80,6 @@ Install one gate at a time, in the order of `docs/seams/gates.md`: the tool, its
 
 ## Report
 
-For each stage: every file created or changed, every legacy violation a gate relaxed or baselined (in an existing application, also appended to `docs/seams/FINDINGS.md` with the gate that caught it), every merge decision, the commands filled in, every adaptation of the stack profile, and anything skipped and why. A new project has no `FINDINGS.md`: its setup choices are in `docs/seams/setup-decisions.md`, and what is left for later goes in an issue.
+For each stage: every file created or changed, every legacy violation a gate relaxed or baselined (in an existing application, also appended to `docs/seams/FINDINGS.md` with the gate that caught it), every merge decision, the commands filled in, every adaptation of the stack profile, and anything skipped and why. A new project has no `FINDINGS.md`: its choices are in `docs/seams/foundations.md` and `docs/seams/setup-decisions.md`, and what is left for later goes in an issue.
 
 Once the pull requests of stage 2 are merged, end with the closing block of `docs/seams/workflow.md` too: next is `seams-specify` for the first use case or, in an existing application, `seams-migrate` for the first slice.

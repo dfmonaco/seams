@@ -55,7 +55,7 @@ Scale the workflow to the risk before you start (see `docs/seams/workflow.md`).
 
 A use case takes two sessions: specify, and build (implement, refine, verify and review, which runs in a subagent). End each one with the closing block of `docs/seams/workflow.md`, so the human knows when to stop using it.
 
-A new project starts with a brief: `seams-brief` proposes the modules and the slices to build them in, for the human to approve before the first spec.
+A new project starts with a brief: `seams-brief` proposes the modules and the slices to build them in, for the human to approve before the first spec. Then `seams-init` proposes the foundations, what the application is built on: we write what makes it different, and use a library or a service for the rest.
 
 Existing code is migrated, never rewritten: `seams-assess` writes a migration plan for the human to approve, then `seams-migrate` moves one slice per run (see `docs/seams/migration.md`).
 
@@ -71,8 +71,9 @@ When the human asks **"What's next?"**, say it in a line or two and stop. When t
 | Any other open pull request, or a branch with unfinished code | Finish it: `seams-implement` until the tests pass, then `seams-refine` to the end |
 | A branch with an approved spec and no code | Build it with `seams-implement` |
 | A migration plan with slices left | The next slice, with `seams-migrate` |
+| An approved brief, and no `docs/seams/foundations.md` | The foundations, with stage 2 of `seams-init` |
 | A brief with use cases that aren't built | The next use case, with `seams-specify` |
-| None of these | Say that everything planned is built, and ask what they want |
+| None of these | Say that everything planned is built, list the foundations still to decide, and ask what they want |
 
 If a branch has uncommitted changes, another session may be working there. Say so, and don't take it over until the human confirms.
 
@@ -99,6 +100,7 @@ If a branch has uncommitted changes, another session may be working there. Say s
 - `docs/seams/migration.md`: bringing an existing application under seams, one slice at a time
 - `docs/seams/stacks.md`: language profiles, framework overlays and the setup questions
 - `docs/seams/brief.md`: the approved brief, if this project started with seams
+- `docs/seams/foundations.md`: what the application is built on, and what a library or a service does for it, if this project started with seams
 - `docs/seams/setup-decisions.md`: the answers to the setup questions, if this project started with seams
 - `docs/seams/migration-plan.md`: the approved migration plan, if this project is being migrated
 - The reference module, the one to imitate: `TODO` (filled in by `seams-init`). The project's first module takes its place here, in the pull request that adds it

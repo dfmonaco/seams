@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 416" width="880" height="416" role="img" aria-labelledby="title desc">
 <title id="title">How the architecture gets into a project</title>
-<desc id="desc">New project: install the rules and skills; the agent asks you about the application and proposes the modules in a brief; you approve the brief; the gates go in, strict from the start; then the agent builds one use case at a time, after you approve its spec, and you approve each change. Existing project: install the rules and skills; the agent assesses the code and proposes the modules; you approve the plan; the gates go in, strict for modules only; then the agent moves one slice at a time, after you approve its spec, and you approve each change.</desc>
+<desc id="desc">New project: install the rules and skills; the agent asks you about the application and proposes the modules in a brief; you approve the brief, and then the foundations, what to build it on; the gates go in, strict from the start; then the agent builds one use case at a time, after you approve its spec, and you approve each change. Existing project: install the rules and skills; the agent assesses the code and proposes the modules; you approve the plan; the gates go in, strict for modules only; then the agent moves one slice at a time, after you approve its spec, and you approve each change.</desc>
 <style>
 text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #344454; }
 .h { font-size: 16px; font-weight: 700; fill: #17232e; }
@@ -21,8 +21,9 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 <text class="s" x="227.0" y="129.0" text-anchor="middle">the modules</text>
 <path d="M146 104H164" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
 <rect x="308" y="52" width="122" height="104" rx="10" fill="#d6edda" stroke="#236b3c" stroke-width="1.8"/>
-<text class="m" x="369.0" y="99.0" text-anchor="middle">You approve</text>
-<text class="m" x="369.0" y="119.0" text-anchor="middle">the brief</text>
+<text class="m" x="369.0" y="91.0" text-anchor="middle">You approve</text>
+<text class="s" x="369.0" y="111.0" text-anchor="middle">the brief, and</text>
+<text class="s" x="369.0" y="129.0" text-anchor="middle">the foundations</text>
 <path d="M288 104H306" fill="none" stroke="#45596b" stroke-width="2.2" marker-end="url(#a)"/>
 <rect x="450" y="52" width="122" height="104" rx="10" fill="#ffebbb" stroke="#8a520d" stroke-width="1.8"/>
 <text class="m" x="511.0" y="91.0" text-anchor="middle">Gates go in</text>
