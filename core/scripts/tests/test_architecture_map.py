@@ -3,6 +3,7 @@
 Run: python3 -m unittest discover -s core/scripts/tests
 """
 
+import itertools
 import json
 import pathlib
 import subprocess
@@ -13,7 +14,7 @@ import unittest
 SCRIPTS = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(SCRIPTS), str(SCRIPTS / "gates")]
 
-from architecture_map import build_map, describe, draw  # noqa: E402
+from architecture_map import build_map, describe, draw, maps_of  # noqa: E402
 from conventions import DEFAULTS  # noqa: E402
 
 PLACE_ORDER = "src/orders/use-cases/place-order.ts"
@@ -117,7 +118,7 @@ class BuildMap(unittest.TestCase):
 class Draw(unittest.TestCase):
     def test_the_picture_names_every_touched_part(self):
         svg = draw(build_map(DEFAULTS, ORDERS_CAN_CHARGE, BEFORE, AFTER))
-        for text in ("orders", "place-order", "payment-gateway", "in-process", "new → payments", "orders → payments"):
+        for text in ("orders: place-order", "place-order", "payment-gateway", "in-process", "new → payments", "orders → payments"):
             self.assertIn(f">{text}<", svg)
 
     def with_interfaces(self, count):
@@ -127,40 +128,94 @@ class Draw(unittest.TestCase):
         files = {PLACE_ORDER, *needs, *adapters}
         return draw(build_map(DEFAULTS, {path: "new" for path in files}, (set(), set()), (files, imports)))
 
-    def test_every_interface_has_an_arrow_from_the_use_cases_and_one_from_its_adapters(self):
+    def test_every_interface_has_an_arrow_from_the_use_case_and_one_from_its_adapters(self):
         self.assertEqual(2 * 5, self.with_interfaces(5).count("marker-end"))
 
     def test_the_real_adapter_is_above_the_fake(self):
         svg = self.with_interfaces(1)
         self.assertLess(svg.index(">real<"), svg.index(">fake<"))
 
-    def test_the_picture_gets_wider_only_after_three_interfaces(self):
-        one, three, five = (int(self.with_interfaces(n).split('width="')[1].split('"')[0]) for n in (1, 3, 5))
-        self.assertEqual(one, three)
-        self.assertGreater(five, three)
-
-    def with_use_cases(self, names, adapters):
-        files = [f"src/orders/use-cases/{name}.ts" for name in names]
-        files += [f"src/orders/adapters/inbound/{adapter}.ts" for adapter in adapters]
-        return draw(build_map(DEFAULTS, {path: "new" for path in files}, (set(), set()), (set(files), set())))
-
-    def test_an_inbound_adapter_is_above_its_own_use_case_and_says_only_its_channel(self):
-        svg = self.with_use_cases(["cancel-order", "order"], ["http-cancel-order", "chat-cancel-order", "queue-order"])
-        for text in ("http", "chat", "queue"):
-            self.assertIn(f">{text}<", svg)
-        self.assertEqual(2, svg.count("marker-end"))
-        self.assertLess(svg.index(">queue<"), svg.index(">cancel-order<"))
-
-    def test_an_inbound_adapter_of_no_use_case_is_still_drawn(self):
-        svg = self.with_use_cases(["place-order"], ["http-lost"])
-        self.assertIn(">Inbound adapters of no use case<", svg)
-        self.assertIn(">http-lost<", svg)
+    def test_the_picture_gets_wider_only_after_two_interfaces(self):
+        one, two, three = (int(self.with_interfaces(n).split('width="')[1].split('"')[0]) for n in (1, 2, 3))
+        self.assertEqual(one, two)
+        self.assertGreater(three, two)
 
     def test_a_long_name_is_cut_instead_of_leaving_its_box(self):
         name = "a-very-long-name-" * 6
         path = f"src/orders/use-cases/{name[:-1]}.ts"
         svg = draw(build_map(DEFAULTS, {path: "new"}, (set(), set()), ({path}, set())))
         self.assertIn("…", svg)
+
+
+class Maps(unittest.TestCase):
+    """Which use cases get a map, and what each one shows: three use cases that share one interface and one concept."""
+
+    CANCEL, EXPIRE = "src/orders/use-cases/cancel-order.ts", "src/orders/use-cases/expire-order.ts"
+    HTTP = "src/orders/adapters/inbound/http-cancel-order.ts"
+    PRICE, CLOCK = "src/orders/domain/price.ts", "src/orders/interfaces/outbound/clock.ts"
+    ORDERS, POSTGRES = "src/orders/interfaces/outbound/orders.ts", "src/orders/adapters/outbound/postgres-orders.ts"
+    TABLE = "src/orders/adapters/outbound/orders-table.ts"
+    IMPORTS = {
+        (PLACE_ORDER, ORDER),
+        (PLACE_ORDER, ORDERS),
+        (CANCEL, ORDER),
+        (CANCEL, ORDERS),
+        (EXPIRE, ORDER),
+        (EXPIRE, ORDERS),
+        (CANCEL, CLOCK),
+        (ORDER, PRICE),
+        (POSTGRES, ORDERS),
+        (POSTGRES, TABLE),
+    }
+    CODE = ({*itertools.chain(*IMPORTS), HTTP}, IMPORTS)
+
+    def maps(self, changes, before=CODE, after=CODE):
+        return maps_of(module(build_map(DEFAULTS, changes, before, after), "orders"))
+
+    def drawn(self, changes):
+        return [drawn["use case"] for drawn in self.maps(changes)[0]]
+
+    def test_a_map_shows_only_what_its_use_case_needs(self):
+        (drawn,), _ = self.maps({self.CANCEL: "changed"})
+        self.assertEqual(
+            {
+                "use case": "cancel-order",
+                "inbound": ["http-cancel-order"],
+                "domain": ["order", "price"],
+                "adapters": {"clock": [], "orders": ["postgres-orders"]},
+                "tables": {"clock": [], "orders": ["orders-table"]},
+            },
+            drawn,
+        )
+        (drawn,), _ = self.maps({PLACE_ORDER: "changed"})
+        self.assertEqual(([], ["orders"]), (drawn["inbound"], list(drawn["adapters"])))
+
+    def test_each_touched_use_case_has_a_map_also_when_only_its_inbound_adapter_changed(self):
+        self.assertEqual(["cancel-order", "place-order"], self.drawn({self.HTTP: "changed", PLACE_ORDER: "changed"}))
+
+    def test_a_changed_part_names_the_other_use_cases_that_use_it(self):
+        _, lines = self.maps({PLACE_ORDER: "changed", self.PRICE: "changed"})
+        self.assertEqual(
+            ["price: also used by cancel-order, expire-order", "Untouched use cases: cancel-order, expire-order"], lines
+        )
+
+    def test_a_shared_part_that_changed_alone_is_drawn_in_one_use_case(self):
+        self.assertEqual(["cancel-order"], self.drawn({self.TABLE: "changed"}))
+
+    def test_a_concept_that_only_an_inbound_adapter_imports_belongs_to_its_use_case(self):
+        reason = "src/orders/domain/reason.ts"
+        code = (self.CODE[0] | {reason}, self.IMPORTS | {(self.HTTP, reason)})
+        self.assertEqual(["cancel-order"], [m["use case"] for m in self.maps({reason: "changed"}, code, code)[0]])
+
+    def test_a_changed_part_that_no_use_case_uses_is_named(self):
+        lost = "src/orders/adapters/inbound/http-lost.ts"
+        _, lines = self.maps({lost: "new"}, after=(self.CODE[0] | {lost}, self.IMPORTS))
+        self.assertIn("Used by no use case: new inbound adapter http-lost", lines)
+
+    def test_an_interface_the_use_case_stopped_using_leaves_its_map(self):
+        after = (self.CODE[0], self.IMPORTS - {(self.CANCEL, self.CLOCK)})
+        (drawn,), _ = self.maps({self.CANCEL: "changed"}, after=after)
+        self.assertEqual(["orders"], list(drawn["adapters"]))
 
 
 class CommandLine(unittest.TestCase):

@@ -7,8 +7,9 @@ compare it with the agent's note in the pull request. It informs and never block
     python3 scripts/architecture_map.py --base origin/main --out architecture-map.svg
 
 It draws parts, not files: a use case is its feature file, interface and use case; a need
-is its interface and contract suite. A part is new, changed, removed or untouched. A
-module the change only reaches, through a dependency, is drawn as a title.
+is its interface and contract suite. A part is new, changed, removed or untouched. Each
+use case the change touches has a map of its own. A module the change only reaches,
+through a dependency, is drawn as a title.
 
 This script works in any stack. The stack profile provides one command, "listImports" in
 seams.json, that takes a project folder and prints its imports as JSON:
@@ -30,6 +31,7 @@ import shlex
 import subprocess
 import sys
 import tempfile
+import textwrap
 from html import escape
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "gates"))
@@ -159,6 +161,7 @@ def build_map(config, changes, before, after):
         return {(a, b[0]) for a, b in links if a[0] != b[0]}
 
     links_before, links_after = part_links(imports_before), part_links(imports_after)
+    links = links_after | {link for link in links_before if REMOVED in (status[link[0]], status[link[1]])}
     dependencies = []
     pairs_before = {(a[0], b) for a, b in module_links(links_before)}
     pairs_after = {(a[0], b) for a, b in module_links(links_after)}
@@ -186,7 +189,7 @@ def build_map(config, changes, before, after):
                 "name": name,
                 "status": status_of(state for part, state in status.items() if part[0] == name),
                 "parts": {part[1:]: state for part, state in sorted(status.items()) if part[0] == name},
-                "links": {(a[1:], b[1:]) for a, b in links_after | links_before if a[0] == b[0] == name},
+                "links": {(a[1:], b[1:]) for a, b in links if a[0] == b[0] == name},
             }
             for name in touched
         ],
@@ -194,6 +197,84 @@ def build_map(config, changes, before, after):
         "dependencies": dependencies,
         "outside": outside,
     }
+
+
+def owned_by(module, kind, name):
+    """The adapters of a use case or a need, found by their name. The fake goes last."""
+    names = [n for k, n in module["parts"] if k == ("use case" if kind == "inbound adapter" else "need")]
+    owner = lambda adapter: max((n for n in names if adapter.endswith(("-" + n, "_" + n))), key=len, default=None)  # noqa: E731
+    adapters = [n for k, n in module["parts"] if k == kind and owner(n) == name]
+    return sorted(adapters, key=lambda n: (n.startswith(("fake-", "fake_")), n))
+
+
+def use_case_map(module, use_case):
+    """What the map of a use case shows, as names. An outbound adapter that no need owns is a table."""
+    links = module["links"]
+    tables = set(owned_by(module, "outbound adapter", None))
+
+    def reached(kind, starts):
+        """The domain concepts, or the tables, that these parts import, directly or through others."""
+        found, todo = set(), list(starts)
+        while todo:
+            part = todo.pop()
+            new = {b for a, b in links if a == part and (b[0] == "domain" or b[1] in tables)} - found
+            found |= new
+            todo += new
+        return sorted(name for k, name in found if k == kind)
+
+    needs = sorted(b[1] for a, b in links if a == ("use case", use_case) and b[0] == "need")
+    adapters = {need: owned_by(module, "outbound adapter", need) for need in needs}
+    outbound = [("outbound adapter", name) for names in adapters.values() for name in names]
+    inbound = owned_by(module, "inbound adapter", use_case)
+    in_map = [("use case", use_case), *(("inbound adapter", n) for n in inbound), *(("need", n) for n in needs), *outbound]
+    return {
+        "use case": use_case,
+        "inbound": inbound,
+        "domain": reached("domain", in_map),
+        "adapters": adapters,
+        "tables": {
+            need: reached("outbound adapter", [("outbound adapter", name) for name in names])
+            for need, names in adapters.items()
+        },
+    }
+
+
+def parts_in(drawn):
+    """Every part a use case's map shows."""
+    outbound = [name for names in (*drawn["adapters"].values(), *drawn["tables"].values()) for name in names]
+    return {
+        ("use case", drawn["use case"]),
+        *(("inbound adapter", name) for name in drawn["inbound"]),
+        *(("domain", name) for name in drawn["domain"]),
+        *(("need", name) for name in drawn["adapters"]),
+        *(("outbound adapter", name) for name in outbound),
+    }
+
+
+def maps_of(module):
+    """The maps to draw for a module, and the lines that go below them. Together they name every touched part."""
+    maps = {name: use_case_map(module, name) for kind, name in module["parts"] if kind == "use case"}
+    shows = {name: parts_in(drawn) for name, drawn in maps.items()}
+    touched = [part for part, state in module["parts"].items() if state != UNTOUCHED and part[0] != "index"]
+    drawn = {n for n in maps if any(p in shows[n] and p[0] in ("use case", "inbound adapter") for p in touched)}
+    also_used_by, unused = {}, []
+    for part in touched:
+        users = [name for name in maps if part in shows[name]]
+        if not users:
+            unused.append(f"{module['parts'][part]} {part[0]} {part[1]}")
+        elif not drawn & set(users):  # a shared part changed alone: one use case is enough to show it
+            drawn.add(users[0])
+    for part in touched:
+        others = tuple(name for name in maps if part in shows[name] and name not in drawn)
+        if others:
+            also_used_by.setdefault(others, []).append(part[1])
+    lines = [f"{', '.join(names)}: also used by {', '.join(others)}" for others, names in also_used_by.items()]
+    if unused:
+        lines.append(f"Used by no use case: {', '.join(unused)}")
+    untouched = [name for name in maps if name not in drawn]
+    if untouched:
+        lines.append(f"Untouched use cases: {', '.join(untouched)}")
+    return [maps[name] for name in maps if name in drawn], lines
 
 
 def describe(change):
@@ -230,13 +311,15 @@ COLORS = {
     UNTOUCHED: ("#eef1f6", "#5b6a80"),
 }
 INK, SOFT = "#1b2533", "#44546a"
+BAND = "#f7f8fb"
 # A phone shows the narrowest map at half its size, so no text goes below size 18.
-CARD_LEFT, LEAST_CARD_WIDTH = 20, 640  # a card grows with its use cases and interfaces, each in one row
+CARD_LEFT, LEAST_CARD_WIDTH = 20, 640  # a card grows with its interfaces, which are in one row
 MARGIN = 60  # to the right of the cards, for arrows between modules
-LEFT = CARD_LEFT + 18
-COLUMN, WIDEST_COLUMN = 192, 300  # a column is as wide as its name needs, between these two
-DOMAIN_GAP, INTERFACE_GAP = 28, 14
-MOST_LISTED, MOST_COLUMNS = 8, 6
+BAND_LEFT, BAND_GAP, PADDING = CARD_LEFT + 14, 24, 10
+LEFT = BAND_LEFT + 112  # where the boxes start: the name of each band is on its left
+COLUMN, WIDEST_COLUMN = 210, 300  # a column is as wide as its names need, between these two
+COLUMN_GAP, DOMAIN_GAP = 14, 30
+MOST_LISTED = 8
 TOUCHED_HEIGHT, UNTOUCHED_HEIGHT = 52, 38  # the picture is read without scrolling much
 
 
@@ -266,7 +349,7 @@ class Picture:
         middle = x + width / 2
         self.text(middle, y + (24 if label else height / 2 + 8), name, 23, 600, anchor="middle", width=width - 16)
         if label:
-            self.text(middle, y + 44, label, 18, 400, line, "middle", width - 16)
+            self.text(middle, y + 44, label, 18, 400, line, "middle", width - 4)
         return y + height
 
     def arrow(self, points, color=SOFT):
@@ -275,166 +358,166 @@ class Picture:
         self.items.append(f'<path d="M{path}" stroke="{color}" stroke-width="3" fill="none" marker-end="url(#{marker})"/>')
 
 
-def shown(parts):
-    """The touched parts, and a word about the rest when there are many."""
-    if len(parts) <= MOST_LISTED:
-        return parts, 0
-    touched = {k: v for k, v in parts.items() if v != UNTOUCHED}
-    return touched, len(parts) - len(touched)
+def width_for(names):
+    """A column's width, so that its longest name fits at the smallest size."""
+    return min(WIDEST_COLUMN, max(COLUMN, int(18 * 0.6 * max(map(len, names))) + 18))
 
 
-def parts_of(module, kind):
-    return {name: status for (k, name), status in module["parts"].items() if k == kind}
+def columns_of(drawn):
+    """How wide the use case is, where the column of each interface starts and how wide it is, and where they end.
 
-
-def columns_of(module, kind, adapter_kind):
-    """The use cases, or the outbound interfaces, to draw as columns, and how many are left out.
-
-    Then the adapters of each one, found by name, and the adapters that belong to none.
+    The first column is as wide as the use case, so that one line goes straight down.
     """
-    columns, others = parts_of(module, kind), parts_of(module, adapter_kind)
-    adapters = {name: {} for name in columns}
-    for adapter in sorted(others, key=lambda name: (name.startswith(("fake-", "fake_")), name)):  # the fake goes last
-        ends = [name for name in columns if adapter.endswith(("-" + name, "_" + name))]
-        if ends:
-            adapters[max(ends, key=len)][adapter] = others.pop(adapter)
-    listed = columns
-    if len(columns) > MOST_COLUMNS:
-        listed = {name: s for name, s in columns.items() if {s, *adapters[name].values()} != {UNTOUCHED}}
-    return listed, len(columns) - len(listed), adapters, others
-
-
-def places_of(columns, gap):
-    """Where each column starts and how wide it is, and where the row ends."""
+    first = [drawn["use case"]]
     places, x = {}, LEFT
-    for name in columns:
-        width = min(WIDEST_COLUMN, max(COLUMN, int(18 * 0.6 * len(name)) + 18))  # the name at the smallest size
-        places[name] = (x, width)
-        x += width + gap
-    return places, x - gap if places else LEFT
+    for need, adapters in drawn["adapters"].items():
+        short = [adapter[: -len(need) - 1] for adapter in adapters]
+        places[need] = (x, width_for([need, *short, *drawn["tables"][need], *first]))
+        first = []
+        x += places[need][1] + COLUMN_GAP
+    use_case = next(iter(places.values()))[1] if places else width_for(first)
+    return use_case, places, x - COLUMN_GAP
 
 
 def card_right_of(modules):
-    """Where every card ends: the module with the widest row decides."""
-    right = CARD_LEFT + LEAST_CARD_WIDTH - 18
-    for module in modules:
-        use_cases = places_of(columns_of(module, "use case", "inbound adapter")[0], 0)[1]
-        interfaces = places_of(columns_of(module, "need", "outbound adapter")[0], INTERFACE_GAP)[1]
-        domain = DOMAIN_GAP + COLUMN if parts_of(module, "domain") else 0
-        right = max(right, use_cases + domain, interfaces)
-    return right + 18
+    """Where every card ends: the widest map decides."""
+    right = CARD_LEFT + LEAST_CARD_WIDTH
+    for drawn in (drawn for module in modules for drawn in maps_of(module)[0]):
+        use_case_width, _, columns_right = columns_of(drawn)
+        middle = LEFT + use_case_width
+        if drawn["domain"]:
+            middle += PADDING + DOMAIN_GAP + PADDING + width_for(drawn["domain"])
+        right = max(right, middle + PADDING + 14, columns_right + PADDING + 14)
+    return right
 
 
-def draw_module(picture, module, y, users, card_right):
-    """Draws one module as a card. Returns its bottom.
+def draw_use_case(picture, module, drawn, y, used_modules, right):
+    """Draws the map of one use case, a band for each group, always in the same order. Returns its bottom.
 
-    The two sides mirror each other: the inbound adapters are above their use case, and the
-    outbound ones are below their interface.
+    Every arrow goes from the middle of a box, or of a stack, to the next band.
     """
-    linked = lambda a, b: any(x[0] == a and y[0] == b for x, y in module["links"])  # noqa: E731
-    top = y
-    card = len(picture.items)
-    picture.items.append("")
-    picture.text(LEFT, y + 32, module["name"], 26, 700, width=360)
-    index = parts_of(module, "index").get("index", UNTOUCHED)
-    label = module["status"] if module["status"] in (NEW, REMOVED) else ""
-    if not label and index != UNTOUCHED:
-        label = f"index file {index}"
-    if label:
-        state = module["status"] if module["status"] in (NEW, REMOVED) else index
-        picture.text(card_right - 18, y + 31, label, 20, 600, COLORS[state][1], "end")
-    y += 44
 
-    def note_for(kind, name):
-        used, status = users.get((kind, name)), module["parts"][(kind, name)]
+    def note_for(part):
+        used, status = used_modules.get(part), module["parts"][part]
         if not used:
             return None
         return ("" if status == UNTOUCHED else f"{status} ") + "→ " + ", ".join(used)
 
-    def height_of(kind, name):
-        plain = module["parts"][(kind, name)] == UNTOUCHED and not note_for(kind, name)
-        return UNTOUCHED_HEIGHT if plain else TOUCHED_HEIGHT
+    def height_of(kind, names):
+        plain = lambda part: module["parts"][part] == UNTOUCHED and not note_for(part)  # noqa: E731
+        return sum(UNTOUCHED_HEIGHT if plain((kind, name)) else TOUCHED_HEIGHT for name in names)
 
-    def title(text, y, x=LEFT):
-        picture.text(x, y + 16, text, 19, color=SOFT)
-        return y + 24
+    def band(title, y, height, x=BAND_LEFT, end=right):
+        """The background of a group, with its name on the left. Returns where its boxes start."""
+        height += 2 * PADDING
+        picture.items.append(f'<rect x="{x}" y="{y:g}" width="{end - x:g}" height="{height:g}" rx="8" fill="{BAND}"/>')
+        words = title.split()
+        for i, word in enumerate(words):
+            picture.text(x + 10, y + height / 2 + 6 + 22 * (i - (len(words) - 1) / 2), word, 18, color=SOFT)
+        return y + PADDING
 
-    def stack(kind, parts, x, y, width, cut=0):
+    def stack(kind, names, x, y, width, cut=0, height=None):
         """Boxes of one kind, with no gap between them, so they read as one group. Returns their bottom."""
-        for name, status in parts.items():
-            y = picture.box(x, y, width, status, name[: len(name) - cut], note_for(kind, name))
+        for name in names:
+            part = (kind, name)
+            y = picture.box(x, y, width, module["parts"][part], name[: len(name) - cut], note_for(part), height)
         return y
 
-    def group(text, kind, parts, y, x=LEFT, width=COLUMN):
-        """A stack with its title. Returns its bottom."""
-        listed, hidden = shown(parts)
-        y = stack(kind, listed, x, title(text, y, x), width)
-        if hidden:
-            picture.text(x, y + 22, f"and {hidden} untouched", 19, color=SOFT)
-            y += 28
-        return y
+    use_case, domain = drawn["use case"], drawn["domain"]
+    use_case_width, places, _ = columns_of(drawn)
+    center = LEFT + use_case_width / 2
+    next_band = PADDING + BAND_GAP
 
-    def row(kind, columns, places, y):
-        """The columns' own boxes, side by side and all of one height. Returns their bottom."""
-        height = max(height_of(kind, name) for name in columns)
-        for name, (x, width) in places.items():
-            picture.box(x, y, width, columns[name], name, note_for(kind, name), height)
-        return y + height
-
-    use_cases, use_cases_left_out, inbound, lost = columns_of(module, "use case", "inbound adapter")
-    interfaces, interfaces_left_out, outbound, tables = columns_of(module, "need", "outbound adapter")
-    use_case_places, use_cases_right = places_of(use_cases, 0)  # they touch, because one line leaves them all
-    interface_places, _ = places_of(interfaces, INTERFACE_GAP)
-    side = lambda x, width: x + width - 14  # the arrows of adapters, clear of the titles  # noqa: E731
-
-    if any(inbound[name] for name in use_cases):
-        y = title("Inbound adapters", y)
-        heights = {name: sum(height_of("inbound adapter", a) for a in inbound[name]) for name in use_cases}
-        bottom = y + max(heights.values())
-        for name, (x, width) in use_case_places.items():
-            if inbound[name]:
-                x, width = x + INTERFACE_GAP / 2, width - INTERFACE_GAP  # apart from the stack beside it
-                stack("inbound adapter", inbound[name], x, bottom - heights[name], width, len(name) + 1)
-                picture.arrow([(side(x, width), bottom), (side(x, width), bottom + 35)])
-        y = bottom + 14
-    middle = y
-    if use_cases:
-        y = row("use case", use_cases, use_case_places, title("Use cases", y))
-    use_cases_bottom = y
-    domain = parts_of(module, "domain")
+    if drawn["inbound"]:
+        top = band("Inbound adapters", y, height_of("inbound adapter", drawn["inbound"]))
+        bottom = stack("inbound adapter", drawn["inbound"], LEFT, top, use_case_width, len(use_case) + 1)
+        y = bottom + next_band
+    # The domain is beside the use case, in a band of its own with the name on top.
+    use_case_height, domain_height = height_of("use case", [use_case]), 26 + height_of("domain", domain)
+    height = max(use_case_height, domain_height) if domain else use_case_height
+    use_case_right = LEFT + use_case_width
+    top = band("Use case", y, height, end=use_case_right + PADDING if domain else right)
+    if drawn["inbound"]:
+        picture.arrow([(center, bottom), (center, top - 3)])
+    use_case_bottom = stack("use case", [use_case], LEFT, top, use_case_width)
     if domain:
-        x = use_cases_right + DOMAIN_GAP if use_cases else LEFT
-        y = max(y, group("Domain", "domain", domain, middle, x))
-        if linked("use case", "domain") and use_cases and shown(domain)[0]:
-            picture.arrow([(use_cases_right, middle + 43), (x - 3, middle + 43)])
-    y += 14
+        x = use_case_right + PADDING + DOMAIN_GAP
+        band("", y, height, x)
+        picture.text(x + PADDING, top + 14, "Domain", 18, color=SOFT)
+        stack("domain", domain, x + PADDING, top + 26, min(WIDEST_COLUMN, right - x - 2 * PADDING))
+        if any(a == ("use case", use_case) and b[0] == "domain" for a, b in module["links"]):
+            picture.arrow([(use_case_right, top + 19), (x - 3, top + 19)])
+    y = top + height + PADDING
 
-    if interfaces:
-        title("Outbound interfaces", y)
-        y += 26
-        if linked("use case", "need") and use_cases:  # the arrows share their first part, like one line that splits
-            down = max(LEFT + 182, (LEFT + use_cases_right) / 2)  # clear of the title
-            for x, width in interface_places.values():
-                center = x + width / 2
-                picture.arrow([(down, use_cases_bottom), (down, y), (center, y), (center, y + 21)])
-        bottom = row("need", interfaces, interface_places, y + 24)
-        y = bottom + 14
-        if any(outbound[name] for name in interfaces):
-            y = below = title("Outbound adapters", y)
-            for name, (x, width) in interface_places.items():
-                if outbound[name]:
-                    picture.arrow([(side(x, width), y), (side(x, width), bottom + 3)])
-                    below = max(below, stack("outbound adapter", outbound[name], x, y, width, len(name) + 1))
-            y = below + 14
-    counts = [(use_cases_left_out, "use cases"), (interfaces_left_out, "interfaces")]
-    left_out = ", ".join(f"{count} {what}" for count, what in counts if count)
-    if left_out:
-        picture.text(LEFT, y + 14, f"Untouched, not drawn: {left_out}", 19, color=SOFT)
-        y += 30
-    if lost:  # the conventions gate stops these; the map only shows them
-        y = group("Inbound adapters of no use case", "inbound adapter", lost, y, width=WIDEST_COLUMN) + 14
-    if tables:
-        y = group("Tables", "outbound adapter", tables, y, width=WIDEST_COLUMN) + 14
+    needs = drawn["adapters"]
+    middle = {need: x + width / 2 for need, (x, width) in places.items()}
+    if needs:  # the arrows share their first part, like one line that splits
+        y += BAND_GAP
+        height = max(height_of("need", [need]) for need in needs)
+        top = band("Outbound interfaces", y, height)
+        for need, (x, width) in places.items():
+            split = y - BAND_GAP / 2
+            points = [(center, use_case_bottom), (center, split), (middle[need], split), (middle[need], top - 3)]
+            picture.arrow(points)
+            stack("need", [need], x, top, width, height=height)
+        interfaces_bottom = top + height
+        y = interfaces_bottom + PADDING
+
+    if any(needs.values()):
+        y += BAND_GAP
+        height = max(height_of("outbound adapter", names) for names in needs.values())
+        top = band("Outbound adapters", y, height)
+        bottoms = {}
+        for need, (x, width) in places.items():
+            if needs[need]:
+                picture.arrow([(middle[need], top), (middle[need], interfaces_bottom + 3)])
+            bottoms[need] = stack("outbound adapter", needs[need], x, top, width, len(need) + 1)
+        y = top + height + PADDING
+
+    column_of = {}  # a table is drawn once, below the first interface whose adapters use it
+    for need, tables in drawn["tables"].items():
+        for table in tables:
+            column_of.setdefault(table, need)
+    if column_of:
+        y += BAND_GAP
+        columns = {need: [table for table in column_of if column_of[table] == need] for need in needs}
+        height = max(height_of("outbound adapter", tables) for tables in columns.values())
+        top = band("Tables", y, height)
+        for need, (x, width) in places.items():
+            stack("outbound adapter", columns[need], x, top, width)
+            for column in sorted({column_of[table] for table in drawn["tables"][need]}):
+                start, end, turn = middle[need], middle[column], y - BAND_GAP / 2
+                picture.arrow([(start, bottoms[need]), (start, turn), (end, turn), (end, top - 3)])
+        y = top + height + PADDING
+    return y
+
+
+def draw_module(picture, module, y, used_modules, card_right):
+    """Draws one module as a card, with a map for each use case the change touches. Returns its bottom."""
+    top = y
+    card = len(picture.items)
+    picture.items.append("")
+    maps, lines = maps_of(module)
+    right = card_right - 14
+    state, label = module["status"], f"{module['status'].capitalize()} module"
+    if state not in (NEW, REMOVED):
+        state = module["parts"].get(("index", "index"), UNTOUCHED)
+        label = f"Index file {state}"
+    for i, title in enumerate([f"{module['name']}: {drawn['use case']}" for drawn in maps] or [module["name"]]):
+        y += 34
+        picture.text(BAND_LEFT, y, title, 25, 700, width=right - BAND_LEFT)
+        if i == 0 and state != UNTOUCHED:
+            y += 27
+            picture.text(BAND_LEFT, y, label, 20, 600, COLORS[state][1])
+        y += 12
+        if maps:
+            y = draw_use_case(picture, module, maps[i], y, used_modules, right) + 8
+    for text in lines:
+        for i, line in enumerate(textwrap.wrap(text, int((right - BAND_LEFT) / (0.5 * 19)), break_on_hyphens=False)):
+            y += 24
+            picture.text(BAND_LEFT + (16 if i else 0), y, line, 19, color=SOFT)
+        y += 4
+    y += 10
 
     line = COLORS[module["status"]][1]
     picture.items[card] = (
@@ -452,12 +535,12 @@ def draw(change):
 
     spans = {}  # where each module's card starts and ends
     for module in change["modules"]:
-        users = {}
+        used_modules = {}
         for d in change["dependencies"]:
             for part in d["through"]:
                 if d["from"] == module["name"]:
-                    users.setdefault(part[1:], []).append(d["to"])
-        bottom = draw_module(picture, module, y, users, card_right)
+                    used_modules.setdefault(part[1:], []).append(d["to"])
+        bottom = draw_module(picture, module, y, used_modules, card_right)
         spans[module["name"]] = (y, bottom)
         y = bottom + 16
     for name in change["reached"]:
