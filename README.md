@@ -117,7 +117,7 @@ You can start without them. Then the agent's instructions say never to merge a p
 
 ![What is real and what is faked in a test. External services, such as payments, email or an AI model: faked, because they are slow, cost money or change their answer. The clock and randomness: faked, because every run would be different. Your database and files: real, because a fake would hide real mistakes, such as a wrong query. Your other modules: real, because a fake would hide that the two don't fit. The use case: faked only in the test of its inbound adapter, because its own scenarios already prove it.](docs/images/fakes.svg)
 
-**You decide what may be faked.** When a spec needs a new service, the agent proposes an entry with its reason, and you add it to `fakeable.json`. A fake that isn't on the list doesn't pass the gates:
+**You decide what may be faked.** When a spec needs a new service, the agent proposes a fake with its reason, and it goes into `fakeable.json` only if you approve it. A fake that isn't on the list doesn't pass the gates:
 
 ```json
 {

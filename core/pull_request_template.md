@@ -1,6 +1,9 @@
 ## What changes
 
-<!-- One or two sentences, in the words of the spec. -->
+<!--
+One or two sentences, in the words of the spec. Then the approved list of each new way in, word for
+word.
+-->
 
 ## Architecture impact
 

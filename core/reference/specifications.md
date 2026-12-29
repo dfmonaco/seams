@@ -4,13 +4,16 @@ An instruction always leaves gaps, and an agent fills them with plausible guesse
 
 **The human owns what correct means; the agent owns how to build it.** The agent drafts, the human approves, and once approved the agent never edits a spec to make it pass.
 
-## Two kinds of spec
+## Three questions, one spec
 
-| | Feature file | Contract suite |
-|---|---|---|
-| Specifies | What a module offers: one use case | What a module needs: one outbound interface |
-| Written as | Gherkin: rules, with a scenario for each | A test suite in the project's language |
-| Run against | The real use case | Every adapter, the fake included |
+| | What does it do? | What does it need? | How do people reach it? |
+|---|---|---|---|
+| Part of the spec | Feature file | Contract suite, one per need | List of behaviors, one per way in |
+| Specifies | What a module offers: one use case | One outbound interface | One inbound adapter: a web form, an API, a chat, a queue |
+| Written as | Gherkin: rules, with a scenario for each | A test suite in the project's language | Plain sentences, which become the names of its tests |
+| Run against | The real use case | Every adapter, the fake included | The inbound adapter, with a fake use case |
+
+The human sees the three parts together and approves them once. A way in that is added later needs only its own list.
 
 ## One name, four files
 
@@ -63,6 +66,12 @@ One suite per need, in the module's words. It states what types can't:
 - **Each failure, as a result:** never the provider's own error.
 - **No answer:** a result of its own, because the work may have been done.
 - **The same request twice:** done once, if the operation changes something.
+
+## Ways in
+
+A web form refuses a text that is too long; a chat has no form. Details like these belong to one way in, so they never go in the feature file. The test: **would it change if the request arrived another way?** If not, it is a rule.
+
+The list says, in one plain sentence each, what this way in asks for, what it refuses before the use case runs, and what the person gets for each result. It is approved with the spec, goes in the message of the commit that adds it, and then its sentences name the tests of the inbound adapter. The pull request's description repeats it.
 
 ## When there is no business rule
 
