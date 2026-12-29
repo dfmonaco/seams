@@ -221,6 +221,8 @@ Seams is not tied to one AI tool: the rules live in `AGENTS.md` and the skills i
 
 In a new project, two or three sentences about what you want to build are enough to start.
 
+From then on, open a new session and say **"What's next?"** to know where the project is, or **"Continue"** to go on from there.
+
 In an existing application, this first step changes none of your code.
 
 The core works with any stack. The tools that run the gates come from a stack profile, and today there is one: [TypeScript](stacks/typescript/README.md), with an addition for [SvelteKit](stacks/typescript/sveltekit/README.md).

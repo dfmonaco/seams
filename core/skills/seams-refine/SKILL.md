@@ -57,4 +57,4 @@ When the checks of the draft are green, get it reviewed without waiting for the 
    - **Expect to dismiss some.** An automated reviewer doesn't know the spec or the trade-offs. A comment that would change the spec isn't fixed: write it under "Decisions".
    - **Reply on each thread, then resolve it:** the verdict, and the commit that fixes it or the reason. No thread stays open.
    - **Do one round.** If your fixes bring new comments, fix only real bugs, and give the others their verdict.
-6. **When all the checks are green on the last commit, end with the closing block.** Keep it to that block: the pull request is ready, with its link, and no questions. Next is the human: read it, and merge it or ask for a change. The text to paste, for after the merge, starts the next use case with `seams-specify`.
+6. **When all the checks are green on the last commit, end with the closing block.** Keep it to that block: the pull request is ready, with its link, and no questions. Next is the human: read it, and merge it or ask for a change. After the merge, "Continue" in a new session starts the next use case.
