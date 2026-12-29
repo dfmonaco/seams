@@ -29,9 +29,11 @@ Python 3.9+ and the standard library only, so it runs in any CI image. Its tests
 
 The first draws the modules a change touches, with the status of each part (new, changed, removed, untouched) and the dependencies between modules. It compares the file names and imports with the target branch. The second puts the picture in the pull request's description, under "Architecture impact". It informs and never blocks.
 
-An arrow means "depends on". Parts of one kind are stacked with no gap, and one arrow stands for the whole stack. The use cases have an arrow to every outbound interface, and the picture doesn't say which one needs which: their code does. The adapters of an interface are below it, the fake last.
+An arrow means "depends on". The two sides of a module mirror each other: the inbound adapters are above their use case, and the outbound ones below their interface, the fake last. An adapter's box says only its channel or its technology, because the column says the rest. A use case with nothing above it is called by other modules.
 
-All the outbound interfaces of a module are in one row, so the picture gets wider after the third one, and the description shows it wider too, with text of the same size. A module with more than six shows only the ones the change touches. The picture is as tall as its parts need, and a phone shrinks it to its screen.
+The use cases touch, because one line leaves them all, with an arrow to every outbound interface. The picture doesn't say which one needs which: their code does.
+
+The use cases are in one row, and so are the outbound interfaces, so the picture gets wider with them. The description shows it wider too, with text of the same size. A module with more than six of either shows only the ones the change touches. The picture is as tall as its parts need, and a phone shrinks it to its screen.
 
 ```
 python3 scripts/architecture_map.py --base origin/main      # only draws: writes architecture-map.svg

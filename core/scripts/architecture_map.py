@@ -230,13 +230,13 @@ COLORS = {
     UNTOUCHED: ("#eef1f6", "#5b6a80"),
 }
 INK, SOFT = "#1b2533", "#44546a"
-# A phone shows a map of up to three interfaces in a row at half its size, so no text goes below size 18.
-CARD_LEFT, LEAST_CARD_WIDTH = 20, 640  # a card grows with its interfaces, which stay in one row
+# A phone shows the narrowest map at half its size, so no text goes below size 18.
+CARD_LEFT, LEAST_CARD_WIDTH = 20, 640  # a card grows with its use cases and interfaces, each in one row
 MARGIN = 60  # to the right of the cards, for arrows between modules
 LEFT = CARD_LEFT + 18
-STACK_WIDTH, DOMAIN_WIDTH = 340, 218
-INTERFACE_WIDTH, INTERFACE_GAP = 192, 14
-MOST_LISTED = 8
+COLUMN, WIDEST_COLUMN = 192, 300  # a column is as wide as its name needs, between these two
+DOMAIN_GAP, INTERFACE_GAP = 28, 14
+MOST_LISTED, MOST_COLUMNS = 8, 6
 TOUCHED_HEIGHT, UNTOUCHED_HEIGHT = 52, 38  # the picture is read without scrolling much
 
 
@@ -254,17 +254,17 @@ class Picture:
             f'text-anchor="{anchor}">{escape(text)}</text>'
         )
 
-    def box(self, x, y, width, status, name, note=None):
-        """Draws one part and returns its bottom. Without a status to say, it takes less height."""
+    def box(self, x, y, width, status, name, note=None, height=None):
+        """Draws one part and returns its bottom. Without a status to say, it takes less height, unless told."""
         fill, line = COLORS[status]
         label = note or (status if status != UNTOUCHED else None)
-        height = TOUCHED_HEIGHT if label else UNTOUCHED_HEIGHT
+        height = height or (TOUCHED_HEIGHT if label else UNTOUCHED_HEIGHT)
         self.items.append(
             f'<rect x="{x:g}" y="{y:g}" width="{width:g}" height="{height}" rx="6" '
             f'fill="{fill}" stroke="{line}" stroke-width="2.5"/>'
         )
         middle = x + width / 2
-        self.text(middle, y + (24 if label else 27), name, 23, 600, anchor="middle", width=width - 16)
+        self.text(middle, y + (24 if label else height / 2 + 8), name, 23, 600, anchor="middle", width=width - 16)
         if label:
             self.text(middle, y + 44, label, 18, 400, line, "middle", width - 16)
         return y + height
@@ -283,37 +283,60 @@ def shown(parts):
     return touched, len(parts) - len(touched)
 
 
-def interfaces_of(module):
-    """The outbound interfaces to draw, how many are left out, the adapters of each one, and the tables."""
-    of_kind = lambda kind: {name: s for (k, name), s in module["parts"].items() if k == kind}  # noqa: E731
-    interfaces, tables = of_kind("need"), of_kind("outbound adapter")
-    adapters = {interface: {} for interface in interfaces}
-    for name in sorted(tables, key=lambda name: (name.startswith(("fake-", "fake_")), name)):  # the fake goes last
-        ends = [i for i in interfaces if name.endswith(("-" + i, "_" + i))]
+def parts_of(module, kind):
+    return {name: status for (k, name), status in module["parts"].items() if k == kind}
+
+
+def columns_of(module, kind, adapter_kind):
+    """The use cases, or the outbound interfaces, to draw as columns, and how many are left out.
+
+    Then the adapters of each one, found by name, and the adapters that belong to none.
+    """
+    columns, others = parts_of(module, kind), parts_of(module, adapter_kind)
+    adapters = {name: {} for name in columns}
+    for adapter in sorted(others, key=lambda name: (name.startswith(("fake-", "fake_")), name)):  # the fake goes last
+        ends = [name for name in columns if adapter.endswith(("-" + name, "_" + name))]
         if ends:
-            adapters[max(ends, key=len)][name] = tables.pop(name)
-    listed = interfaces
-    if len(interfaces) > 6:
-        listed = {i: s for i, s in interfaces.items() if {s, *adapters[i].values()} != {UNTOUCHED}}
-    return listed, len(interfaces) - len(listed), adapters, tables
+            adapters[max(ends, key=len)][adapter] = others.pop(adapter)
+    listed = columns
+    if len(columns) > MOST_COLUMNS:
+        listed = {name: s for name, s in columns.items() if {s, *adapters[name].values()} != {UNTOUCHED}}
+    return listed, len(columns) - len(listed), adapters, others
+
+
+def places_of(columns, gap):
+    """Where each column starts and how wide it is, and where the row ends."""
+    places, x = {}, LEFT
+    for name in columns:
+        width = min(WIDEST_COLUMN, max(COLUMN, int(18 * 0.6 * len(name)) + 18))  # the name at the smallest size
+        places[name] = (x, width)
+        x += width + gap
+    return places, x - gap if places else LEFT
 
 
 def card_right_of(modules):
-    """Where every card ends: the module with the most interfaces decides."""
-    most = max((len(interfaces_of(module)[0]) for module in modules), default=0)
-    row = most * (INTERFACE_WIDTH + INTERFACE_GAP) - INTERFACE_GAP
-    return CARD_LEFT + max(LEAST_CARD_WIDTH, row + 2 * (LEFT - CARD_LEFT))
+    """Where every card ends: the module with the widest row decides."""
+    right = CARD_LEFT + LEAST_CARD_WIDTH - 18
+    for module in modules:
+        use_cases = places_of(columns_of(module, "use case", "inbound adapter")[0], 0)[1]
+        interfaces = places_of(columns_of(module, "need", "outbound adapter")[0], INTERFACE_GAP)[1]
+        domain = DOMAIN_GAP + COLUMN if parts_of(module, "domain") else 0
+        right = max(right, use_cases + domain, interfaces)
+    return right + 18
 
 
 def draw_module(picture, module, y, users, card_right):
-    """Draws one module as a card. Returns its bottom."""
-    of_kind = lambda kind: {name: s for (k, name), s in module["parts"].items() if k == kind}  # noqa: E731
+    """Draws one module as a card. Returns its bottom.
+
+    The two sides mirror each other: the inbound adapters are above their use case, and the
+    outbound ones are below their interface.
+    """
     linked = lambda a, b: any(x[0] == a and y[0] == b for x, y in module["links"])  # noqa: E731
     top = y
     card = len(picture.items)
     picture.items.append("")
     picture.text(LEFT, y + 32, module["name"], 26, 700, width=360)
-    index = of_kind("index").get("index", UNTOUCHED)
+    index = parts_of(module, "index").get("index", UNTOUCHED)
     label = module["status"] if module["status"] in (NEW, REMOVED) else ""
     if not label and index != UNTOUCHED:
         label = f"index file {index}"
@@ -328,69 +351,90 @@ def draw_module(picture, module, y, users, card_right):
             return None
         return ("" if status == UNTOUCHED else f"{status} ") + "→ " + ", ".join(used)
 
+    def height_of(kind, name):
+        plain = module["parts"][(kind, name)] == UNTOUCHED and not note_for(kind, name)
+        return UNTOUCHED_HEIGHT if plain else TOUCHED_HEIGHT
+
+    def title(text, y, x=LEFT):
+        picture.text(x, y + 16, text, 19, color=SOFT)
+        return y + 24
+
     def stack(kind, parts, x, y, width, cut=0):
         """Boxes of one kind, with no gap between them, so they read as one group. Returns their bottom."""
         for name, status in parts.items():
             y = picture.box(x, y, width, status, name[: len(name) - cut], note_for(kind, name))
         return y
 
-    def group(title, kind, parts, x, y, width):
+    def group(text, kind, parts, y, x=LEFT, width=COLUMN):
         """A stack with its title. Returns its bottom."""
         listed, hidden = shown(parts)
-        picture.text(x, y + 16, title, 19, color=SOFT)
-        y = stack(kind, listed, x, y + 24, width)
+        y = stack(kind, listed, x, title(text, y, x), width)
         if hidden:
             picture.text(x, y + 22, f"and {hidden} untouched", 19, color=SOFT)
             y += 28
         return y
 
-    inbound, use_cases, domain = of_kind("inbound adapter"), of_kind("use case"), of_kind("domain")
-    interfaces, left_out, adapters, tables = interfaces_of(module)
-    down = LEFT + 250  # where the arrows go down, clear of the titles
+    def row(kind, columns, places, y):
+        """The columns' own boxes, side by side and all of one height. Returns their bottom."""
+        height = max(height_of(kind, name) for name in columns)
+        for name, (x, width) in places.items():
+            picture.box(x, y, width, columns[name], name, note_for(kind, name), height)
+        return y + height
 
-    if inbound:
-        y = group("Inbound adapters", "inbound adapter", inbound, LEFT, y, STACK_WIDTH)
-        if linked("inbound adapter", "use case"):
-            picture.arrow([(down, y), (down, y + 35)])
-        y += 14
+    use_cases, use_cases_left_out, inbound, lost = columns_of(module, "use case", "inbound adapter")
+    interfaces, interfaces_left_out, outbound, tables = columns_of(module, "need", "outbound adapter")
+    use_case_places, use_cases_right = places_of(use_cases, 0)  # they touch, because one line leaves them all
+    interface_places, _ = places_of(interfaces, INTERFACE_GAP)
+    side = lambda x, width: x + width - 14  # the arrows of adapters, clear of the titles  # noqa: E731
+
+    if any(inbound[name] for name in use_cases):
+        y = title("Inbound adapters", y)
+        heights = {name: sum(height_of("inbound adapter", a) for a in inbound[name]) for name in use_cases}
+        bottom = y + max(heights.values())
+        for name, (x, width) in use_case_places.items():
+            if inbound[name]:
+                x, width = x + INTERFACE_GAP / 2, width - INTERFACE_GAP  # apart from the stack beside it
+                stack("inbound adapter", inbound[name], x, bottom - heights[name], width, len(name) + 1)
+                picture.arrow([(side(x, width), bottom), (side(x, width), bottom + 35)])
+        y = bottom + 14
     middle = y
     if use_cases:
-        y = group("Use cases", "use case", use_cases, LEFT, y, STACK_WIDTH)
+        y = row("use case", use_cases, use_case_places, title("Use cases", y))
     use_cases_bottom = y
+    domain = parts_of(module, "domain")
     if domain:
-        x = LEFT + STACK_WIDTH + 46
-        y = max(y, group("Domain", "domain", domain, x, middle, DOMAIN_WIDTH))
-        if linked("use case", "domain") and shown(domain)[0]:
-            picture.arrow([(LEFT + STACK_WIDTH, middle + 43), (x - 3, middle + 43)])
+        x = use_cases_right + DOMAIN_GAP if use_cases else LEFT
+        y = max(y, group("Domain", "domain", domain, middle, x))
+        if linked("use case", "domain") and use_cases and shown(domain)[0]:
+            picture.arrow([(use_cases_right, middle + 43), (x - 3, middle + 43)])
     y += 14
 
-    columns = {name: LEFT + i * (INTERFACE_WIDTH + INTERFACE_GAP) for i, name in enumerate(interfaces)}
     if interfaces:
-        picture.text(LEFT, y + 16, "Outbound interfaces", 19, color=SOFT)
+        title("Outbound interfaces", y)
         y += 26
-        if linked("use case", "need"):  # the arrows share their first part, so they look like one line that splits
-            for x in columns.values():
-                middle = x + INTERFACE_WIDTH / 2
-                picture.arrow([(down, use_cases_bottom), (down, y), (middle, y), (middle, y + 21)])
-        y += 24
-        bottoms = {name: picture.box(x, y, INTERFACE_WIDTH, interfaces[name], name) for name, x in columns.items()}
-        y = max(bottoms.values()) + 14
-        if any(adapters[name] for name in interfaces):
-            picture.text(LEFT, y + 16, "Outbound adapters", 19, color=SOFT)
-            y += 24
-            below = y
-            for name, x in columns.items():
-                if adapters[name]:
-                    up = x + INTERFACE_WIDTH - 14  # clear of the title
-                    picture.arrow([(up, y), (up, bottoms[name] + 3)])
-                    cut = len(name) + 1  # "postgres", not "postgres-orders"
-                    below = max(below, stack("outbound adapter", adapters[name], x, y, INTERFACE_WIDTH, cut))
+        if linked("use case", "need") and use_cases:  # the arrows share their first part, like one line that splits
+            down = max(LEFT + 182, (LEFT + use_cases_right) / 2)  # clear of the title
+            for x, width in interface_places.values():
+                center = x + width / 2
+                picture.arrow([(down, use_cases_bottom), (down, y), (center, y), (center, y + 21)])
+        bottom = row("need", interfaces, interface_places, y + 24)
+        y = bottom + 14
+        if any(outbound[name] for name in interfaces):
+            y = below = title("Outbound adapters", y)
+            for name, (x, width) in interface_places.items():
+                if outbound[name]:
+                    picture.arrow([(side(x, width), y), (side(x, width), bottom + 3)])
+                    below = max(below, stack("outbound adapter", outbound[name], x, y, width, len(name) + 1))
             y = below + 14
+    counts = [(use_cases_left_out, "use cases"), (interfaces_left_out, "interfaces")]
+    left_out = ", ".join(f"{count} {what}" for count, what in counts if count)
     if left_out:
-        picture.text(LEFT, y + 14, f"and {left_out} untouched interfaces", 19, color=SOFT)
+        picture.text(LEFT, y + 14, f"Untouched, not drawn: {left_out}", 19, color=SOFT)
         y += 30
+    if lost:  # the conventions gate stops these; the map only shows them
+        y = group("Inbound adapters of no use case", "inbound adapter", lost, y, width=WIDEST_COLUMN) + 14
     if tables:
-        y = group("Tables", "outbound adapter", tables, LEFT, y, STACK_WIDTH) + 14
+        y = group("Tables", "outbound adapter", tables, y, width=WIDEST_COLUMN) + 14
 
     line = COLORS[module["status"]][1]
     picture.items[card] = (
