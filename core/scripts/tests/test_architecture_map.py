@@ -139,6 +139,23 @@ class Draw(unittest.TestCase):
         self.assertEqual(one, three)
         self.assertGreater(five, three)
 
+    def with_use_cases(self, names, adapters):
+        files = [f"src/orders/use-cases/{name}.ts" for name in names]
+        files += [f"src/orders/adapters/inbound/{adapter}.ts" for adapter in adapters]
+        return draw(build_map(DEFAULTS, {path: "new" for path in files}, (set(), set()), (set(files), set())))
+
+    def test_an_inbound_adapter_is_above_its_own_use_case_and_says_only_its_channel(self):
+        svg = self.with_use_cases(["cancel-order", "order"], ["http-cancel-order", "chat-cancel-order", "queue-order"])
+        for text in ("http", "chat", "queue"):
+            self.assertIn(f">{text}<", svg)
+        self.assertEqual(2, svg.count("marker-end"))
+        self.assertLess(svg.index(">queue<"), svg.index(">cancel-order<"))
+
+    def test_an_inbound_adapter_of_no_use_case_is_still_drawn(self):
+        svg = self.with_use_cases(["place-order"], ["http-lost"])
+        self.assertIn(">Inbound adapters of no use case<", svg)
+        self.assertIn(">http-lost<", svg)
+
     def test_a_long_name_is_cut_instead_of_leaving_its_box(self):
         name = "a-very-long-name-" * 6
         path = f"src/orders/use-cases/{name[:-1]}.ts"
