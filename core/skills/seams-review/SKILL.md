@@ -8,7 +8,7 @@ description: Independent review of a seams change in a fresh context, producing 
 **Purpose:** independent judgment where gates cannot decide.
 **Input:** the diff, the spec and the constitution, in a fresh context.
 **Output:** a list of findings.
-**Done when:** every finding is fixed in Refine, or waits for the human in the pull request with a recommendation.
+**Done when:** every finding is fixed in Refine, or is a decision in the pull request with its reason.
 **Never:** edit the code under review, or review work written in the same context.
 
 If you wrote this code in this context, stop: this review needs a fresh context. Run it in a subagent, and give it only the pull request and this skill. For critical logic, or if your tool has no subagents, ask the human to run it in a new session.
@@ -20,14 +20,14 @@ If you wrote this code in this context, stop: this review needs a fresh context.
 - `AGENTS.md` and `docs/seams/` (architecture, testing, vocabulary).
 - The reference module, for comparison. If this change is the project's first module, be stricter with it: every later module copies it.
 
-Do not read beyond what the review needs.
+Do not read beyond what the review needs. Comments from an automated reviewer aren't part of it: the session that built the change handles them (see `seams-refine`).
 
 ## What to check
 
 The gates already prove types, lint, imports, the sets of four, tests and mutation. Do not repeat them. Look for what they cannot judge:
 
 1. **The spec.** Did a feature file or contract suite change after its approval commit? In a migration, did the commit that moves the code edit a characterization test? Each is always a finding. Does the code do what each scenario says, and nothing the scenarios don't? Any behavior with no scenario behind it (for a technical piece or an inbound adapter, no sentence of its approved list)?
-2. **Missing edges.** Cases the rules imply but no scenario covers: wrong states, duplicates, concurrency, failure halfway through, idempotency, money units, time zones. These become questions for the human, not new scenarios you write.
+2. **Missing edges.** Cases the rules imply but no scenario covers: wrong states, duplicates, concurrency, failure halfway through, idempotency, money units, time zones. These become questions with the answer you recommend, not new scenarios you write.
 3. **Domain modelling.** Are business rules in the domain, named in the vocabulary? Is a concept missing that would make the rule obvious? Is any rule duplicated?
 4. **Adapters.** Do they only translate, or do they decide? Does a call over a network have a time limit, and is a lost answer kept apart from a refusal? Is any logic left in an entry point?
 5. **Fakes and wiring.** Does each fake fail, and come back empty, the way the real thing does? Does the full wiring run the real adapters without wrapping them or scripting an answer? It may only set the clock, when a scenario needs an exact time.
@@ -46,18 +46,6 @@ If the pull request has an "Architecture impact" note, check it against the diff
 
 If the pull request is already marked ready for review, run `python3 scripts/publish_architecture_map.py --check` from the project's folder. A map that is missing or of an older commit is a finding too.
 
-## Automated review comments
-
-When the pull request also gets comments from an automated reviewer (Copilot or similar), triage every one, once, before merging:
-
-| Verdict | When | Then |
-|---|---|---|
-| **Fix now** | A bug, a gate that can be bypassed, a contradiction between documents, a slice that cannot be executed as written | Fix it in this pull request |
-| **Record** | Right, but it belongs to a later slice or gate | In a migration, add it to the plan or `docs/seams/FINDINGS.md`. In a new project, open an issue in the repository |
-| **Dismiss** | Speculative edge cases, style preferences, anything the scenarios and gates already cover | One line saying why |
-
-Reply on each comment thread with the verdict and, for fixes, the commit. Do not chase new edge cases the comments only hint at: those are questions for the human.
-
 ## Output
 
 A numbered list. For each finding:
@@ -65,7 +53,7 @@ A numbered list. For each finding:
 - **Where:** `path:line`
 - **What:** one sentence
 - **Why it matters:** the concrete failure it could cause
-- **Suggested fix:** one sentence, or "question for the human"
+- **Suggested fix:** one sentence, or the question and the answer you recommend
 
 Order by severity. If there are no findings, say so plainly. Do not pad. End with the commit you reviewed, what you broke on purpose and which test noticed it, and one or two lines on what you did not check. The pull request's "Review" section repeats these.
 

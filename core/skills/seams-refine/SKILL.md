@@ -36,14 +36,25 @@ Read first: `AGENTS.md`, `docs/seams/architecture.md`, `docs/seams/gates.md`.
 
 ## Handoff
 
-When the gates command is green, write the "Architecture impact" note of the pull request: what is new or different between the parts, or "None". Never draw the map: a script makes it and puts it above the note. Open the pull request as a draft. Report what you changed and why, and confirm no test expectation changed (show `git diff --stat` on test and feature files). Add one or two lines on what you skipped or did not check.
+When the gates command is green, confirm that no test expectation changed (`git diff --stat` on the test and feature files), and open the pull request as a draft. Fill in every section of its description: it is the whole report, because the human doesn't read the session. Under "Architecture impact", write what is new or different between the parts, or "None". Never draw the map: a script makes it and puts it above the note.
 
 ## Review and end
 
 When the checks of the draft are green, get it reviewed without waiting for the human:
 
 1. **Run `seams-review` in a subagent with a clean context.** Give it only the pull request and the skill, with no explanation of your own. For critical logic, or if your tool has no subagents, end here instead, with the closing block of `docs/seams/workflow.md`: next is the review, in a new session, and this one stays open for its findings.
-2. **Fix the clear findings.** You can't dismiss one. If you disagree with it, or it is a question for the human, leave it in the pull request's "Review" section with your recommendation. Then run the gates command until it is green.
-3. **Get the serious fixes reviewed once more.** A finding is serious when it could lose or expose data, break a rule of the spec or stop the application. Run the review again with another clean context, the same way as in step 1, on those fixes only. Do it once: what it finds is fixed or left for the human, with no third review.
+2. **Fix the findings, and answer its questions.** If you disagree with a finding, or it is a question, decide it as `docs/seams/workflow.md` says ("Stop and ask"), and write it under "Decisions" in the pull request. A serious finding that you don't fix always goes first there. Then run the gates command until it is green.
+3. **Get the serious fixes reviewed once more.** A finding is serious when it could lose or expose data, break a rule of the spec or stop the application. Run the review again with another clean context, the same way as in step 1, on those fixes only. Do it once: you fix or decide what it finds, with no third review.
 4. **Mark the pull request ready for review** once the gates are green on the last commit, only with the ready command of `AGENTS.md`, which adds the map first.
-5. **When all its checks are green, end with the closing block.** Next is the human: read the pull request, decide the findings that wait, and merge it. The text to paste, for after the merge, starts the next use case with `seams-specify`.
+5. **Handle the automated review**, if the repository has a reviewer such as Copilot (the setup decisions say so, in `docs/seams/setup-decisions.md` or in the migration plan, or earlier pull requests show it). Wait for its review of the last commit, up to 15 minutes. If none arrives, say so in the pull request's "Review" section and go on. Then give each comment a verdict:
+
+   | Verdict | When | Then |
+   |---|---|---|
+   | **Fix now** | The problem is real and likely, and the fix is worth the complexity it adds | Fix it in this pull request, and run the gates command |
+   | **Record** | Right, but it belongs to a later change | In a migration, add it to the plan or `docs/seams/FINDINGS.md`. In a new project, open an issue |
+   | **Dismiss** | Unlikely, a matter of style, already covered by the scenarios and gates, or the first of a chain of edge cases | Nothing |
+
+   - **Expect to dismiss some.** An automated reviewer doesn't know the spec or the trade-offs. A comment that would change the spec isn't fixed: write it under "Decisions".
+   - **Reply on each thread, then resolve it:** the verdict, and the commit that fixes it or the reason. No thread stays open.
+   - **Do one round.** If your fixes bring new comments, fix only real bugs, and give the others their verdict.
+6. **When all the checks are green on the last commit, end with the closing block.** Keep it to that block: the pull request is ready, with its link, and no questions. Next is the human: read it, and merge it or ask for a change. The text to paste, for after the merge, starts the next use case with `seams-specify`.
