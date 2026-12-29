@@ -69,4 +69,4 @@ A numbered list. For each finding:
 
 Order by severity. If there are no findings, say so plainly. Do not pad. End with the commit you reviewed, what you broke on purpose and which test noticed it, and one or two lines on what you did not check. The pull request's "Review" section repeats these.
 
-Then the closing block of `docs/seams/workflow.md`: next is to fix the findings, in the session that built the change, and this one can be closed. The text to paste has every finding in full. If there are none, it says so and asks to mark the pull request ready for review.
+Then the closing block of `docs/seams/workflow.md`: next is to fix the findings, in the session that built the change, and this one can be closed. The text to paste has every finding in full. If there are none, it says so and asks to go on with the steps that are left.

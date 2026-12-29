@@ -56,4 +56,4 @@ Install one gate at a time, in the order of `docs/seams/gates.md`: the tool, its
 
 For each stage: every file created or changed, every legacy violation a gate relaxed or baselined (also appended to `docs/seams/FINDINGS.md` with the gate that caught it), every merge decision, the commands filled in, every adaptation of the stack profile, and anything skipped and why.
 
-Stage 2 ends with the closing block of `docs/seams/workflow.md` too: next is `seams-specify` for the first use case or, in an existing application, `seams-migrate` for the first slice. This session stays open until its pull requests are merged.
+Once the pull requests of stage 2 are merged, end with the closing block of `docs/seams/workflow.md` too: next is `seams-specify` for the first use case or, in an existing application, `seams-migrate` for the first slice.
