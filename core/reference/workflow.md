@@ -12,7 +12,7 @@ A red gate sends the work back to implement. Review findings send it back to ref
 
 | Phase | Output | Done when | Never |
 |---|---|---|---|
-| Specify | A feature file; a contract suite per new need, with an eval if an AI model answers it; a list of behaviors per new way in | The human approves the spec | Write code, or invent a rule without asking |
+| Specify | A feature file; a contract suite per new need, with an eval if an AI model answers it; a list of behaviors per new inbound adapter | The human approves the spec | Write code, or invent a rule without asking |
 | Implement | The missing files of each set of four, test first | Scenarios, contract suites and domain tests pass | Edit the spec, or fake anything inside the module |
 | Refine | Better design, same behavior | The gates are green, and no test expectation changed | Change behavior, or a test to fit the code |
 | Verify | The gates command | Every fast gate is green | Skip a check |
