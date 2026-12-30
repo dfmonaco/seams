@@ -38,15 +38,25 @@ Only in a new project. An existing one already has its foundations, and its plan
 
 The brief says what the application does. The foundations say what it is built on, before anyone writes by hand what already exists. **We write what makes this application different. For what almost every application needs, we use a library or a service,** unless the table gives a reason not to.
 
-1. **List what this application needs,** from the brief: the language and framework, the database and how the code reaches it, sign-in, hosting, background work, protection from floods and bots, backups, errors and logs, and each outside service. Leave out what it doesn't need, and add what the brief asks for.
-2. **Recommend one answer for each,** and check that it is maintained and fits the others. For the language and framework, match `detect` in the `stack.json` manifests of the seams repository; in an empty folder nothing matches, so propose a profile and overlay that fit the brief. Size it for this application: a first version doesn't need the infrastructure of a bank.
-3. **Decide now only what is expensive to change later, or what the first slice needs.** The other rows say when to decide: before a slice, before real data, before going public.
-4. **Present the table for approval,** once, in full. Say which row you are least sure of, and the closest alternative. When the human approves it, save it as `docs/seams/foundations.md` and commit it on its own.
+**Talk about the options first, and write the table after.** The human chooses knowing what each option gives and costs.
+
+1. **Ask what matters in this project,** in one batch, only what the brief doesn't say: what it is for (to learn, a proof of concept, a client, certain to reach production), how many people will use it, what it may cost now and later, what the human already knows or pays for, and how much they want to operate themselves.
+2. **List what the application needs, from every slice of the brief,** not only the first: the language and framework, the database and how the code reaches it, sign-in, hosting, background work, protection from floods and bots, backups, errors and logs, and each outside service. Leave out what it doesn't need, and add what the brief asks for. A later slice can rule out a choice that looks fine today, such as a search by meaning that the database can't do.
+3. **Compare two or three complete options,** and recommend one. An option is a whole set that works together: where it runs, the database, the background work and the rest.
+   - For each one, say what it makes easy, what it makes hard, if it covers every slice, what it costs now, and what would change that cost later. Cost is one more trade-off: how much it weighs depends on the answers of step 1.
+   - Size the options for this application: a first version doesn't need the infrastructure of a bank. If only one is reasonable, say why.
+   - Check that each part is maintained, and take limits and prices from the provider's current documentation. Say what you couldn't confirm.
+   - For the language and framework, match `detect` in the `stack.json` manifests of the seams repository; in an empty folder nothing matches, so propose a profile and overlay that fit the brief.
+   - Plan one real adapter for each need. Its interface already leaves the door open to change it, so a second one needs a reason today.
+4. **Decide now only what is expensive to change later, or what the first slice needs.** The other rows say when to decide: before a slice, before real data, before going public.
+5. **Once the human has chosen an option, present the table for approval,** once, in full. Say which row you are least sure of, and the closest alternative. When the human approves it, save it as `docs/seams/foundations.md` and commit it on its own.
 
 ````markdown
 # Foundations: <application>
 
 **Status:** approved <date>
+
+**What matters here:** <what the project is for, its size, and what it may cost>
 
 | What we need | Who does it | Choice | Why | When |
 |---|---|---|---|---|
@@ -54,9 +64,11 @@ The brief says what the application does. The foundations say what it is built o
 | Sign-in and sessions | a library | <name> | <one line> | now, for slice 1 |
 | Stop floods and bots | a service | to decide, such as a firewall in front of the application | <one line> | before going public |
 | <The rules of the business> | us | our own code | it is what makes this application different | always |
+
+**Left out:** <each option that wasn't chosen, and why, in one line>
 ````
 
-If the gates are already installed, stop here: end with the closing block of `docs/seams/workflow.md`, and next is `seams-specify`. Code that already does the job of a row stays, and its row says so. Replacing it is a change of its own, only if the human asks.
+If the gates are already installed, the options keep what is already chosen and built, and compare only what is still open. After the approval, stop here: end with the closing block of `docs/seams/workflow.md`, and next is `seams-specify`. Code that already does the job of a row stays, and its row says so. Replacing it is a change of its own, only if the human asks.
 
 ## Stage 2, second part: gates
 

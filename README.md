@@ -211,7 +211,7 @@ The boundaries come before the code they protect, in a new project and in an exi
 
 In a new project, the agent first interviews you and writes a short brief: a diagram of the modules, with what each one does and owns, and the slices to build them in. Modules are the most expensive decision to change later, and no gate can tell if they are the right ones. So you approve them before the first spec.
 
-Then it proposes **the foundations**: one table with what the application is built on, from the framework to the hosting, and what a library or a service does for it. You write what makes your application different. You approve that table once, too.
+Then you choose **the foundations** together: what the application is built on, from the framework to the hosting, and what a library or a service does for it. The agent compares two or three options, with what each one gives and costs in your project, and writes your choice in one table. You write only what makes your application different. You approve that table once, too.
 
 In an existing project, old code keeps working under relaxed rules. Each slice pins its current behavior with tests, moves into a module, and from then on follows every rule. The tests pin the bugs too, because while the code moves, every difference is a mistake. The fixes come after the move, as changes you approve.
 
