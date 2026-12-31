@@ -116,7 +116,7 @@ A good example is imitated, and so is a shortcut. Early on, invest in convention
 
 ## Never build for a need you don't have
 
-Add a boundary early; add an abstraction only when it isolates something. An interface earns its place with a single implementation. A second provider, a second deployable, events and a workflow engine need a reason today.
+Add a boundary early; add an abstraction only when it isolates something. An interface earns its place with a single implementation. Each need has one real adapter, because every one has to be written, tested and maintained. A second provider, a second deployable, events and a workflow engine need a reason today.
 
 ## New applications
 

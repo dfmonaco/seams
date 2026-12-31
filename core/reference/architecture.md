@@ -102,7 +102,7 @@ One module offers, another needs, and an adapter joins them. Only that adapter k
 
 - **Must both changes be saved together?** Call, in one transaction. **Does this module need the answer to go on?** Call, and wait. Otherwise it may announce an event.
 - Name it as a fact, in the words of the module that announces it: `OrderPlaced`, never `ArrangeShipment`.
-- Save it in the same transaction as the change it announces, and deliver it afterwards. Inside one deployable, a table and a loop are enough.
+- Save it in the same transaction as the change it announces, and deliver it afterwards, with what the project already uses for background work. Inside one deployable you need no message broker, and no queue written by hand when a library does it.
 - Whoever listens handles a repeated event once. A new version can still read the events that an old one saved.
 
 *Checked by:* the use case tests, on a real database, and review for the name.
